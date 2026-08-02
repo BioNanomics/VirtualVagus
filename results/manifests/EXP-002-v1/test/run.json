@@ -1,0 +1,41 @@
+{
+  "completed_at": "2026-08-02T23:50:18.587759+00:00",
+  "config_sha256": "43837a0a05e6d98555910386bd05c25b74b6a11274b8d35e87bf530d96745ccc",
+  "dataset_sha256": "a3c7e0fc756fcbfda8893d5592f24e152a8558aa436b252a4565bb65a8ff0515",
+  "determinism": {
+    "deterministic_algorithms": true,
+    "seed": 1729,
+    "unavailable_operations": []
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "gate_eligible": true,
+  "git_commit": "619e87f724fc2708479c1b68da0260f405e27091",
+  "git_dirty": false,
+  "model_id": "EleutherAI/pythia-70m",
+  "model_revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+  "n_stimuli": 1500,
+  "outputs": [
+    {
+      "path": "/Users/horner/prj/VirtualVagus/results/summaries/EXP-002-v1/test/summary.json",
+      "sha256": "de83338bea2b0f4c8acac0e442c753b02a818b280a58177f33c81a91672946f0"
+    },
+    {
+      "path": "/Users/horner/prj/VirtualVagus/results/summaries/EXP-002-v1/test/scores.csv",
+      "sha256": "7478465e45c6db46d51a9392d53ded9a98b5a192c000391fcd5fc253d9870b11"
+    }
+  ],
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "protocol_commit": "cfb78a7df20109809199628d9b8edfcdc78e1f9f",
+  "protocol_id": "EXP-002-v1",
+  "python": "3.12.13",
+  "run_id": "sha256:2cb1b1ca09c64df5af8b7b1ac2fd58a4f3547a3e864411382bd5368d788ee2a8",
+  "seed": 1729,
+  "split": "test",
+  "started_at": "2026-08-02T23:46:43.983347+00:00",
+  "status": "COMPLETE",
+  "tokenizer_revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+  "torch": "2.13.0",
+  "transformer_lens": "installed",
+  "transformers": "4.57.6"
+}
