@@ -74,7 +74,10 @@ def grouped_bootstrap(
     if vals.shape[0] != grp.shape[0]:
         raise ValueError("values and groups must have equal length")
     if vals.size == 0:
-        raise ValueError("cannot bootstrap an empty sample")
+        raise ValueError(
+            "cannot bootstrap an empty sample: no paired cells were found for this "
+            "contrast, which usually means the split is missing one arm of the pair"
+        )
 
     unique = np.unique(grp)
     index_by_group = {g: np.flatnonzero(grp == g) for g in unique}

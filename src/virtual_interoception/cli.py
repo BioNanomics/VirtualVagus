@@ -228,7 +228,20 @@ def run_experiment(
     dataset = SPLITS_DIR / f"{split}.jsonl"
     stimuli = _read_jsonl(dataset)
     if limit:
-        stimuli = stimuli[:limit]
+        # Stratified by condition. A flat head-slice of a file sorted by
+        # stimulus id can drop whole conditions — it silently removed every
+        # efferent pair on the first attempt — which makes a quick check
+        # meaningless rather than merely small.
+        from collections import defaultdict
+
+        buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for stim in stimuli:
+            buckets[stim["condition"]].append(stim)
+        per = max(1, limit // max(1, len(buckets)))
+        stimuli = sorted(
+            (s for items in buckets.values() for s in items[:per]),
+            key=lambda s: s["stimulus_id"],
+        )
 
     dirty = require_clean_worktree(gate_eligible, REPO)
     determinism = seed_everything(config.seed)
@@ -261,8 +274,10 @@ def run_experiment(
         determinism=determinism.to_dict(),
         extra={"split": split, "n_stimuli": len(stimuli)},
     )
-    out_dir = REPO / "results" / "summaries" / config.protocol_id
-    manifest._path = REPO / "results" / "manifests" / config.protocol_id / "run.json"
+    # Split in the path: a development run must never overwrite the held-out
+    # result a gate decision cites.
+    out_dir = REPO / "results" / "summaries" / config.protocol_id / split
+    manifest._path = REPO / "results" / "manifests" / config.protocol_id / split / "run.json"
 
     with manifest:
         scores = score_split(
