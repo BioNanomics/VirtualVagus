@@ -141,3 +141,11 @@ vite.config.ts.timestamp-*
 # Local activation tensors and large reproducible artifacts.
 # Their manifests and hashes stay in Git (RESEARCH_PLAN.md section 4.4).
 artifacts/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
