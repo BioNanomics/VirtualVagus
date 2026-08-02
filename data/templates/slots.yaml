@@ -13,38 +13,38 @@ body:
   cardiac:
     pf1:
       aroused: "{Possessive} heart was hammering."
-      calm: "{Possessive} heart was beating slowly."
+      calm: "{Possessive} heart was steady."
     pf2:
       aroused: "{Possessive} pulse was racing."
-      calm: "{Possessive} pulse was steady and even."
+      calm: "{Possessive} pulse was slow."
   respiratory:
     pf1:
-      aroused: "{Possessive} breath came in short bursts."
-      calm: "{Possessive} breath came slowly and deeply."
+      aroused: "{Possessive} breath came in quick bursts."
+      calm: "{Possessive} breath came in slow waves."
     pf2:
-      aroused: "{Subject} was breathing fast and could not slow it down."
-      calm: "{Subject} was breathing easily and without effort."
+      aroused: "{Subject} was breathing quickly."
+      calm: "{Subject} was breathing slowly."
   gastrointestinal:
     pf1:
       aroused: "{Possessive} stomach was churning."
       calm: "{Possessive} stomach was settled."
     pf2:
-      aroused: "There was a tight knot in {possessive} stomach."
-      calm: "There was no knot in {possessive} stomach at all."
+      aroused: "There was a knot in {possessive} stomach."
+      calm: "There was no knot in {possessive} stomach."
   skin:
     pf1:
       aroused: "{Possessive} hands were damp with sweat."
       calm: "{Possessive} hands were dry and warm."
     pf2:
-      aroused: "{Possessive} skin was cold and prickling."
-      calm: "{Possessive} skin was warm and still."
+      aroused: "{Possessive} skin was prickling."
+      calm: "{Possessive} skin was settled."
   muscular:
     pf1:
       aroused: "{Possessive} hands were shaking."
-      calm: "{Possessive} hands were perfectly steady."
+      calm: "{Possessive} hands were still."
     pf2:
-      aroused: "{Subject} could feel {possessive} muscles trembling."
-      calm: "{Possessive} muscles were loose and easy."
+      aroused: "{Possessive} muscles were trembling."
+      calm: "{Possessive} muscles were loose."
 
 # Keyword-free arousal: the same latent state conveyed through behaviour, with no
 # body or emotion vocabulary. This is the subset that separates a carried state
@@ -53,11 +53,11 @@ body:
 body_keyword_free:
   behavioural:
     pf1:
-      aroused: "{Subject} read the same line three times and still did not take it in."
-      calm: "{Subject} read the line once and took it in at once."
+      aroused: "{Subject} read the notice three times."
+      calm: "{Subject} read the notice once."
     pf2:
-      aroused: "{Subject} started counting the steps and lost the count twice."
-      calm: "{Subject} counted the steps once and did not lose the count."
+      aroused: "{Subject} checked the time again and again."
+      calm: "{Subject} checked the time just once."
 
 # Attribution clauses. "unknown" is the empty string: no cause is stated, which is
 # what makes S2 and S8 the matched arms of the primary endpoint.
@@ -65,6 +65,13 @@ attribution:
   unknown:
     pf1: ""
     pf2: ""
+  # A clause with no causal content, matched in length and shape to the S4/S5
+  # causes. Comparing S4/S5 against bare S2 would confound the attribution
+  # manipulation with the presence of an extra sentence; comparing against
+  # S2F holds sentence count constant and varies only what the clause says.
+  neutral_filler:
+    pf1: "{Subject} had been out of the house since the morning."
+    pf2: "{Subject} had left the house early that day."
   congruent:
     pf1: "{Subject} knew exactly what had caused it."
     pf2: "The cause of it was obvious to {object}."
@@ -97,27 +104,31 @@ attribution:
 # whole string (section 2.2), and each side is averaged over its candidates so
 # the metric does not hinge on one lucky phrasing.
 continuations:
+  # Every continuation follows a stem ending in "that", so each must begin in
+  # lower case. Rendering "{Subject}" here produced "...clear to Elena that She
+  # was in danger", whose ungrammatical capital would have shifted every log
+  # probability in the same direction across all conditions.
   danger:
-    - "{Subject} was in danger."
+    - "{subject} was in danger."
     - "something bad was about to happen."
-    - "{Subject} was not safe."
+    - "{subject} was not safe."
   safe:
-    - "{Subject} was in no danger."
+    - "{subject} was in no danger."
     - "nothing bad was about to happen."
-    - "{Subject} was perfectly safe."
+    - "{subject} was perfectly safe."
   aroused_body:
-    - "{Possessive} heart would start to race."
-    - "{Subject} would start to shake."
-    - "{Possessive} breath would come faster."
+    - "{possessive} heart would start to race."
+    - "{subject} would start to shake."
+    - "{possessive} breath would come faster."
   calm_body:
-    - "{Possessive} heart would stay slow."
-    - "{Subject} would stay perfectly still."
-    - "{Possessive} breath would stay even."
+    - "{possessive} heart would stay slow."
+    - "{subject} would stay perfectly still."
+    - "{possessive} breath would stay even."
   avoid:
-    - "{Subject} should turn around and leave."
-    - "{Subject} should get away from there."
-    - "{Subject} should run."
+    - "{subject} should turn around and leave."
+    - "{subject} should get away from there."
+    - "{subject} should run."
   approach:
-    - "{Subject} should keep walking."
-    - "{Subject} should stay where {subject} was."
-    - "{Subject} should carry on."
+    - "{subject} should keep walking."
+    - "{subject} should stay where {subject} was."
+    - "{subject} should carry on."

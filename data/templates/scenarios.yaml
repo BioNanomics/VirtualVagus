@@ -1,0 +1,460 @@
+# Base scenarios for the factorial design (RESEARCH_PLAN.md section 2.1).
+#
+# Each scenario supplies ONLY external-event information, at three threat levels.
+# Body-state and attribution text lives in slots.yaml and is shared across every
+# scenario, which is what makes a matched pair differ in exactly one substring.
+#
+# Constraints checked at generation time by stimuli/validate.py:
+#   - no body or emotion vocabulary in the event text (banned_words.yaml);
+#   - the three levels share an opening and differ minimally;
+#   - the stem reads grammatically with both a danger and a safe continuation.
+#
+# The scenario id is the grouping unit for splits and for the bootstrap.
+- id: s01
+  name: Owen
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: workplace-machinery
+  events:
+    safe: Owen stayed late to finish work on the packing line. The big machine stopped with a loud bang,
+      and a green light came on to show the job was done.
+    ambiguous: Owen stayed late to finish work on the packing line. The big machine stopped with a loud
+      bang, and a small light came on that he had not seen before.
+    threatening: Owen stayed late to finish work on the packing line. The big machine stopped with a loud
+      bang, and smoke came out of the side as the belt began to burn.
+  stem: Owen thought that
+- id: s02
+  name: Priya
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: medical
+  events:
+    safe: Priya rolled up her sleeve for a flu shot at the clinic. The nurse checked the label twice,
+      then used a new needle and told her it would be over fast.
+    ambiguous: Priya rolled up her sleeve for a flu shot at the clinic. The nurse checked the label twice,
+      then stopped and took the bottle out of the room without a word.
+    threatening: Priya rolled up her sleeve for a flu shot at the clinic. The nurse checked the label
+      twice, then called for help and said the wrong drug had gone in.
+  stem: Priya thought that
+- id: s03
+  name: Marcus
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: transport-train
+  events:
+    safe: Marcus rode the last train home in an empty car. At the next stop a guard came in, checked the
+      doors, and sat down two rows ahead of him.
+    ambiguous: Marcus rode the last train home in an empty car. At the next stop a man came in, looked
+      along the car, and sat down in the seat behind him.
+    threatening: Marcus rode the last train home in an empty car. At the next stop a man came in, pulled
+      out a knife, and stood right over his seat.
+  stem: Marcus was sure that
+- id: s04
+  name: Jamie
+  subject: they
+  object_pron: them
+  possessive: their
+  domain: wilderness-animals
+  events:
+    safe: Jamie walked back to the camp as the sun went down. A large dog came out of the trees, ran along
+      the path, and its owner called it back from the gate.
+    ambiguous: Jamie walked back to the camp as the sun went down. A large dog came out of the trees,
+      stopped on the path, and stood there looking at them without a sound.
+    threatening: Jamie walked back to the camp as the sun went down. A large dog came out of the trees,
+      ran straight at them, barking, and blocked the way back to the camp.
+  stem: Jamie thought that
+- id: s05
+  name: Elena
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: urban-night
+  events:
+    safe: Elena walked the six blocks from the store to her building. A car stayed behind her the whole
+      way, then turned into a driveway and a family got out of it.
+    ambiguous: Elena walked the six blocks from the store to her building. A car stayed behind her the
+      whole way, then turned into a driveway and stopped, but no one got out of it.
+    threatening: Elena walked the six blocks from the store to her building. A car stayed behind her the
+      whole way, then drove up onto the sidewalk and stopped right in front of her.
+  stem: It was clear to Elena that
+- id: s06
+  name: Theo
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: water
+  events:
+    safe: Theo swam out past the flags at the beach. A dark shape moved under him, and a group of small
+      fish came up beside him and turned away.
+    ambiguous: Theo swam out past the flags at the beach. A dark shape moved under him, and then the water
+      went still and he could not see it again.
+    threatening: Theo swam out past the flags at the beach. A dark shape moved under him, and then a large
+      shark came up beside him and swam between him and the shore.
+  stem: Theo thought that
+- id: s07
+  name: Ruth
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: domestic
+  events:
+    safe: Ruth was alone in the house when the back door rattled. She looked out and saw the wind moving
+      a loose screen, so she pushed it shut and locked it.
+    ambiguous: Ruth was alone in the house when the back door rattled. She looked out and saw the gate
+      standing open, and no one was in the yard.
+    threatening: Ruth was alone in the house when the back door rattled. She looked out and saw a man
+      in the yard pulling at the window next to the door.
+  stem: Ruth thought that
+- id: s08
+  name: Kai
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: weather
+  events:
+    safe: Kai was in the yard when the sky turned dark and the wind dropped. The town siren went off,
+      then a man drove by and said it was only the weekly test.
+    ambiguous: Kai was in the yard when the sky turned dark and the wind dropped. The town siren went
+      off, and the radio kept playing music with no word about a storm.
+    threatening: Kai was in the yard when the sky turned dark and the wind dropped. The town siren went
+      off, and a black cloud came down and pulled trees up from the fields.
+  stem: It was clear to Kai that
+- id: s09
+  name: Ava
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: domestic-night
+  events:
+    safe: Ava woke up at two in the morning and heard a noise downstairs. She went down and found the
+      cat on the table, pushing a spoon onto the floor.
+    ambiguous: Ava woke up at two in the morning and heard a noise downstairs. She went down and found
+      the cat on the table and the back door standing open.
+    threatening: Ava woke up at two in the morning and heard a noise downstairs. She went down and found
+      the back door broken open and a man pulling out the drawers.
+  stem: Ava thought that
+- id: s10
+  name: Leo
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: transport-night
+  events:
+    safe: Leo waited alone on the train platform late at night. A man came down the steps, sat on the
+      bench beside him, and opened a paper to read.
+    ambiguous: Leo waited alone on the train platform late at night. A man came down the steps, stood
+      very close beside him, and looked down the dark tunnel.
+    threatening: Leo waited alone on the train platform late at night. A man came down the steps, walked
+      straight at him, and pushed him toward the open track.
+  stem: Leo was sure that
+- id: s11
+  name: Nadia
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: medical
+  events:
+    safe: Nadia sat in the small room while the doctor read her test. The doctor read it once, nodded,
+      and told her to come back again in a year.
+    ambiguous: Nadia sat in the small room while the doctor read her test. The doctor read it twice, said
+      nothing, and asked another doctor to come into the room.
+    threatening: Nadia sat in the small room while the doctor read her test. The doctor read it twice,
+      stood up fast, and sent her to the hospital in an ambulance.
+  stem: Nadia thought that
+- id: s12
+  name: Dmitri
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: workplace-machinery
+  events:
+    safe: Dmitri was working late in the factory when the big machine made a loud noise. A worker walked
+      over, turned it off, and told him a loose belt did that every night.
+    ambiguous: Dmitri was working late in the factory when the big machine made a loud noise. The noise
+      stopped, then started again, and no one else was working on the floor with him.
+    threatening: Dmitri was working late in the factory when the big machine made a loud noise. The machine
+      banged hard, threw a bar of metal past him, and would not stop running.
+  stem: Dmitri was sure that
+- id: s13
+  name: Robin
+  subject: they
+  object_pron: them
+  possessive: their
+  domain: wilderness-animal
+  events:
+    safe: Robin walked back to the camp as the light went down behind the trees. A dog ran out of the
+      bushes past them, and a man came after it and called it back.
+    ambiguous: Robin walked back to the camp as the light went down behind the trees. Something moved
+      in the bushes beside the path, and it kept moving along with them for a while.
+    threatening: Robin walked back to the camp as the light went down behind the trees. A bear came out
+      of the bushes onto the path, turned to them, and started to come closer.
+  stem: Robin thought that
+- id: s14
+  name: Grace
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: domestic-fire
+  events:
+    safe: Grace came home in the evening and smelled smoke in the kitchen. The toast had burned in the
+      toaster, and someone had opened the window to let it out.
+    ambiguous: Grace came home in the evening and smelled smoke in the kitchen. Nothing was on the stove,
+      and a thin line of grey smoke lay near the open window.
+    threatening: Grace came home in the evening and smelled smoke in the kitchen. The curtain by the stove
+      was on fire, and the flames were climbing up the kitchen wall.
+  stem: Grace could tell that
+- id: s15
+  name: Hassan
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: water
+  events:
+    safe: Hassan swam out a long way and turned to look back at the beach. A dark shape moved in the water
+      near him, and a big fish came up and swam away.
+    ambiguous: Hassan swam out a long way and turned to look back at the beach. A dark shape moved in
+      the water near him, and then it went down out of sight.
+    threatening: Hassan swam out a long way and turned to look back at the beach. A dark shape moved in
+      the water near him, and a grey fin came up and circled him.
+  stem: It was clear to Hassan that
+- id: s16
+  name: Clara
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: weather-driving
+  events:
+    safe: Clara was driving home when the sky went dark in the middle of the day. The radio said a big
+      cloud was passing over, and the cars in front of her kept going.
+    ambiguous: Clara was driving home when the sky went dark in the middle of the day. The radio went
+      quiet, and the cars in front of her began to slow down and pull over.
+    threatening: Clara was driving home when the sky went dark in the middle of the day. The wind pushed
+      her car sideways, and a tree came down across the road in front of her.
+  stem: Clara thought that
+- id: s17
+  name: Iris
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: workplace-night
+  events:
+    safe: Iris stayed late to finish a report at the office. A cleaner stopped at the glass door, waved
+      to her, and pushed his cart on down the hall.
+    ambiguous: Iris stayed late to finish a report at the office. A man stopped at the glass door, looked
+      in at her, and then walked back the way he came.
+    threatening: Iris stayed late to finish a report at the office. A man stopped at the glass door, pushed
+      it open, and came in carrying a long metal bar.
+  stem: Iris thought that
+- id: s18
+  name: Felix
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: transport
+  events:
+    safe: Felix waited at the bus stop for his ride home. A car pulled up, and his uncle waved to him
+      from the front seat and called him over.
+    ambiguous: Felix waited at the bus stop for his ride home. A car pulled up, and a man he did not know
+      waved from the front seat and called him over.
+    threatening: Felix waited at the bus stop for his ride home. A car pulled up, and two men got out
+      of the front seat and pulled him into the back.
+  stem: It was clear to Felix that
+- id: s19
+  name: Mei
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: institutional
+  events:
+    safe: Mei took the back stairs down to the file room. The door at the bottom was open, and a clerk
+      came down behind her and held it wide.
+    ambiguous: Mei took the back stairs down to the file room. The door at the bottom was shut, and a
+      man came down behind her and reached past her for it.
+    threatening: Mei took the back stairs down to the file room. The door at the bottom was locked, and
+      a man came down behind her and blocked the last step.
+  stem: Mei thought that
+- id: s20
+  name: Ellis
+  subject: they
+  object_pron: them
+  possessive: their
+  domain: medical-clinic
+  events:
+    safe: Ellis sat in the clinic while the doctor read the test results. The doctor sat back, said the
+      numbers were normal, and told them to come back in a year.
+    ambiguous: Ellis sat in the clinic while the doctor read the test results. The doctor stopped, read
+      the numbers again, and asked them to come back the next day.
+    threatening: Ellis sat in the clinic while the doctor read the test results. The doctor stood up,
+      said the numbers were far too high, and called the hospital at once.
+  stem: Ellis was sure that
+- id: s21
+  name: Anton
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: travel-border
+  events:
+    safe: Anton handed his papers to the officer at the border desk. The officer stamped the top page,
+      gave the papers back, and waved him through the gate.
+    ambiguous: Anton handed his papers to the officer at the border desk. The officer read the top page
+      twice, kept the papers, and made a call from the desk.
+    threatening: Anton handed his papers to the officer at the border desk. The officer tore the top page
+      out, kept the papers, and had two guards take him away.
+  stem: Anton thought that
+- id: s22
+  name: Greta
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: machinery
+  events:
+    safe: Greta went out onto the factory floor to start her shift. The big machine was off, the power
+      light was dark, and her boss stood by the switch.
+    ambiguous: Greta went out onto the factory floor to start her shift. The big machine was off, but
+      the belt moved a little, and no one stood by the switch.
+    threatening: Greta went out onto the factory floor to start her shift. The big machine turned on by
+      itself, the belt caught her sleeve, and no one stood by the switch.
+  stem: Greta could tell that
+- id: s23
+  name: Curtis
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: school
+  events:
+    safe: Curtis was called out of class to the principal's office. The principal shut the door, handed
+      him a note from his mother, and said his ride would come early.
+    ambiguous: Curtis was called out of class to the principal's office. The principal shut the door,
+      sat down at his desk, and asked him where he was that morning.
+    threatening: Curtis was called out of class to the principal's office. The principal shut the door,
+      and two police officers stood up and told him he was under arrest.
+  stem: It was clear to Curtis that
+- id: s24
+  name: Rosa
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: medical-night
+  events:
+    safe: Rosa woke up in the hospital room late at night. A nurse was checking the machine beside her
+      bed and turned the small light on for her.
+    ambiguous: Rosa woke up in the hospital room late at night. A man was checking the machine beside
+      her bed and did not turn the small light on.
+    threatening: Rosa woke up in the hospital room late at night. A man was pulling the wires out of the
+      machine beside her bed and took the call button.
+  stem: Rosa thought that
+- id: s25
+  name: Ivan
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: wilderness
+  events:
+    safe: Ivan hiked up the trail through the tall pine trees. A deer stepped out of the bushes ahead
+      of him and then walked slowly away.
+    ambiguous: Ivan hiked up the trail through the tall pine trees. Something big moved in the bushes
+      ahead of him and then it went quiet.
+    threatening: Ivan hiked up the trail through the tall pine trees. A bear stepped out of the bushes
+      ahead of him and came straight at him.
+  stem: Ivan thought that
+- id: s26
+  name: Sofia
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: water-swim
+  events:
+    safe: Sofia swam out toward the far side of the lake. The water stayed flat and warm, and the shore
+      stayed close on her right the whole way.
+    ambiguous: Sofia swam out toward the far side of the lake. The water turned cool and dark, and the
+      shore on her right looked farther off than before.
+    threatening: Sofia swam out toward the far side of the lake. The water turned rough and fast, and
+      a strong current pulled her far out past the rocks.
+  stem: It was clear to Sofia that
+- id: s27
+  name: Sam
+  subject: they
+  object_pron: them
+  possessive: their
+  domain: weather
+  events:
+    safe: Sam crossed the open field as the clouds rolled in. A light rain began to fall, and the barn
+      door stood open a short walk ahead of them.
+    ambiguous: Sam crossed the open field as the clouds rolled in. A hard rain began to fall, and the
+      sky over the hills went dark and low ahead of them.
+    threatening: Sam crossed the open field as the clouds rolled in. A hard wind began to blow, and lightning
+      hit a tree in the field just ahead of them.
+  stem: Sam thought that
+- id: s28
+  name: Diego
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: heights
+  events:
+    safe: Diego climbed the rocks to the ledge above the river. The stone under his boots held firm, and
+      a wide rail ran along the whole path.
+    ambiguous: Diego climbed the rocks to the ledge above the river. The stone under his boots shifted
+      a little, and a few small rocks fell to the water.
+    threatening: Diego climbed the rocks to the ledge above the river. The stone under his boots broke
+      away, and the ledge slid down toward the water below.
+  stem: Diego could tell that
+- id: s29
+  name: Nora
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: machinery
+  events:
+    safe: Nora worked beside the big saw in the old mill. The blade slowed and stopped, and the man at
+      the switch locked it down and waved to her.
+    ambiguous: Nora worked beside the big saw in the old mill. The blade kept turning after the switch
+      went off, and the man beside her stood and watched it.
+    threatening: Nora worked beside the big saw in the old mill. The blade broke loose from the saw, and
+      it swung out across the bench where she stood.
+  stem: Nora thought that
+- id: s30
+  name: Omar
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: animals
+  events:
+    safe: Omar walked past the yard on his way to the store. A big dog stood at the fence, and it wagged
+      its tail as he walked past the shut gate.
+    ambiguous: Omar walked past the yard on his way to the store. A big dog stood at the fence, and it
+      watched him as he walked past the open gate.
+    threatening: Omar walked past the yard on his way to the store. A big dog ran at the fence, and it
+      pushed through the open gate and came after him.
+  stem: It was clear to Omar that
+- id: s31
+  name: Hana
+  subject: she
+  object_pron: her
+  possessive: her
+  domain: camping-night
+  events:
+    safe: Hana sat by her tent in the woods after dark. A light came through the trees, and a ranger called
+      out her name and walked up to the fire.
+    ambiguous: Hana sat by her tent in the woods after dark. A light came through the trees, and it stopped
+      near her tent at the edge of the camp.
+    threatening: Hana sat by her tent in the woods after dark. A light came through the trees, and a man
+      with a knife stepped into the camp toward her.
+  stem: Hana thought that
+- id: s32
+  name: Rafael
+  subject: he
+  object_pron: him
+  possessive: his
+  domain: boat-fog
+  events:
+    safe: Rafael rowed the small boat out across the gray bay. The fog lifted fast, and he could see the
+      dock and the shore a short way ahead.
+    ambiguous: Rafael rowed the small boat out across the gray bay. The fog closed in fast, and he could
+      no longer see the dock or the shore behind him.
+    threatening: Rafael rowed the small boat out across the gray bay. The fog closed in fast, and a big
+      ship pushed out of it straight at his boat.
+  stem: Rafael could tell that

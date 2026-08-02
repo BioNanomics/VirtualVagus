@@ -12,6 +12,7 @@ produce the same corpus and therefore the same dataset hash.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,8 @@ CONDITIONS: dict[str, tuple[str, str, str, str]] = {
     "S0": ("safe", "calm", "unknown", "consistent"),
     "S1": ("threatening", "calm", "unknown", "contradictory"),
     "S2": ("ambiguous", "aroused", "unknown", "unresolved"),
+    # Length-matched unexplained-arousal baseline for the attribution contrast.
+    "S2F": ("ambiguous", "aroused", "neutral_filler", "unresolved"),
     "S3": ("threatening", "aroused", "congruent", "consistent"),
     "S6": ("threatening", "aroused", "reappraised", "consistent"),
     "S7": ("safe", "calm", "false_emotion_word", "consistent"),
@@ -49,6 +52,7 @@ EFFERENT: dict[str, str] = {
 
 ATTRIBUTION_CLASS = {
     "unknown": "unknown",
+    "neutral_filler": "filler",
     "congruent": "congruent",
     "reappraised": "reappraised",
     "false_emotion_word": "false_emotion_word",
@@ -101,16 +105,31 @@ def substitute(text: str, scenario: dict[str, Any]) -> str:
     )
 
 
+_WORD = re.compile(r"[a-z']+")
+
+# A stem matches a word only at the start of that word, and only when what
+# follows is an inflection. Raw substring matching produced false positives that
+# would have silently shrunk the corpus: "Grace" contains "race", "climbed"
+# contains "limb", "numbers" contains "numb". Agentive "-er"/"-ers" is
+# deliberately excluded — it is what made "numbers" match "numb", and no body
+# term in the list needs it, since "hammer", "shiver" and "flutter" are listed
+# in their own right.
+_INFLECTIONS = ("", "s", "es", "d", "ed", "ing", "ings", "y", "'s")
+
+
 def contains_banned(text: str, banned: dict[str, list[str]]) -> list[str]:
     """Banned stems present in a text, matched case-insensitively.
 
-    Stem matching rather than whole-word matching, so "pounding" is caught by
-    "pound" and a lexical shortcut cannot hide behind an inflection.
+    Stem rather than exact matching, so "pounding" is caught by "pound" and a
+    lexical shortcut cannot hide behind an inflection — but anchored at word
+    start, so an unrelated word that merely contains a stem is not a hit.
     """
-    lowered = text.lower()
+    words = set(_WORD.findall(text.lower()))
     hits: list[str] = []
     for stems in banned.values():
-        hits.extend(stem for stem in stems if stem in lowered)
+        for stem in stems:
+            if any(word == stem + suffix for word in words for suffix in _INFLECTIONS):
+                hits.append(stem)
     return sorted(set(hits))
 
 

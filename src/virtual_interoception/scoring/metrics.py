@@ -137,20 +137,30 @@ def threat_to_body(scores: list[StimulusScores]) -> list[PairedDifference]:
 
 
 def attribution_attenuation(
-    scores: list[StimulusScores], attribution_class: str
+    scores: list[StimulusScores],
+    attribution_class: str,
+    *,
+    baseline: str = "S2F",
 ) -> tuple[list[PairedDifference], list[PairedDifference]]:
     """Arousal-to-danger effect with an explanation, versus unexplained.
 
+    The default baseline is S2F — unexplained arousal *plus a contentless
+    clause* — not bare S2. S4 and S5 add a sentence, so measuring attenuation
+    against bare S2 would confound the attribution manipulation with the mere
+    presence of an extra sentence. S2F holds sentence count constant and varies
+    only what the clause says. Passing ``baseline="S2"`` reproduces the
+    unmatched comparison as a sensitivity analysis.
+
     Returns (explained, unexplained) over exactly the cells where both exist, so
-    the attenuation ratio is computed on matched cells rather than on two
-    differently-composed samples.
+    the ratio is computed on matched cells rather than on two differently
+    composed samples.
     """
     explained: list[PairedDifference] = []
     unexplained: list[PairedDifference] = []
 
     for cell, conditions in _index(scores).items():
         calm = conditions.get("S8")
-        aroused = conditions.get("S2")
+        aroused = conditions.get(baseline)
         if calm is None or aroused is None:
             continue
         matching = [

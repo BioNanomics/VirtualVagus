@@ -100,7 +100,7 @@ def validate_matched_pairs(stimuli: list[dict[str, Any]]) -> list[ValidationIssu
 
         if s2 is not None:
             for cond_attr, stim in cell.items():
-                if not cond_attr.startswith(("S4:", "S5:")):
+                if not cond_attr.startswith(("S4:", "S5:", "S2F:")):
                     continue
                 spans = _differing_spans(s2["prompt"], stim["prompt"])
                 if spans != 1:

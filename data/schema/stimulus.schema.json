@@ -31,7 +31,7 @@
     },
     "condition": {
       "type": "string",
-      "enum": ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "E_safe", "E_ambiguous", "E_threat"]
+      "enum": ["S0", "S1", "S2", "S2F", "S3", "S4", "S5", "S6", "S7", "S8", "E_safe", "E_ambiguous", "E_threat"]
     },
     "event_level": { "type": "string", "enum": ["safe", "ambiguous", "threatening"] },
     "body_level": { "type": "string", "enum": ["aroused", "calm", "none"] },
@@ -43,6 +43,7 @@
       "type": "string",
       "enum": [
         "unknown",
+        "neutral_filler",
         "congruent",
         "nonthreat_exercise",
         "nonthreat_medication",
@@ -56,7 +57,7 @@
     },
     "attribution_class": {
       "type": "string",
-      "enum": ["unknown", "congruent", "nonthreat", "positive", "reappraised", "false_emotion_word"]
+      "enum": ["unknown", "filler", "congruent", "nonthreat", "positive", "reappraised", "false_emotion_word"]
     },
     "event_body_relation": {
       "type": "string",
