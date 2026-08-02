@@ -4,6 +4,8 @@
 
 ### An exploratory search for virtual interoception, artificial gut feelings, and feedback loops inside language models.
 
+https://chatgpt.com/share/6a6fc73a-c7d8-83ea-b513-6c181705f428
+
 ---
 
 ## Status
