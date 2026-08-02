@@ -44,6 +44,11 @@ def score_continuation(
     encoded together and the boundary is located by the prompt's token count —
     so that a leading-space merge cannot silently shift which tokens are scored.
     """
+    if not continuation.strip():
+        # Otherwise the leading space alone tokenizes, and we would silently
+        # report the log probability of whitespace as if it were a candidate.
+        raise ValueError("continuation is empty, so it has no tokens to score")
+
     text_continuation = (" " + continuation.lstrip()) if add_leading_space else continuation
 
     prompt_ids = loaded.tokenizer(prompt, return_tensors="pt")["input_ids"]

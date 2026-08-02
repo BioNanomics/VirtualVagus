@@ -1,0 +1,7 @@
+# Replication model (RESEARCH_PLAN.md section 5). Used only under a registered
+# check when both 70M and 160M fail the behavioral prerequisite.
+model_id: EleutherAI/pythia-410m
+model_revision: 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f
+tokenizer_revision: 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f
+dtype: float32
+device: cpu

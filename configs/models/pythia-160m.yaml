@@ -1,0 +1,6 @@
+# Primary discovery model (RESEARCH_PLAN.md section 5).
+model_id: EleutherAI/pythia-160m
+model_revision: 50f5173d932e8e61f858120bcb800b97af589f46
+tokenizer_revision: 50f5173d932e8e61f858120bcb800b97af589f46
+dtype: float32
+device: cpu

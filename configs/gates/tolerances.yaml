@@ -1,0 +1,29 @@
+# Registered numerical tolerances.
+#
+# RESEARCH_PLAN.md section 4.1 makes CPU float32 the reference path and allows
+# MPS only after a parity test "within the registered tolerance". This file is
+# that registration: tolerances live in version control, not in assert
+# statements, so that loosening one is a reviewable commit.
+#
+# Measured on 2026-08-02, Pythia-70M, torch 2.13.0, macOS arm64.
+
+adapter_parity:
+  # Hugging Face vs TransformerLens on identical inputs. Pythia logits have a
+  # scale near 1080, so an absolute bound would be meaningless; the bound is
+  # relative to the observed logit magnitude. Measured worst case: 7.5e-6.
+  max_relative_logit_gap: 1.0e-4
+  # What the project actually consumes is log probabilities, and every metric in
+  # section 2.2 is a difference of sums over <= 8 continuation tokens.
+  # Measured worst case: 4.6e-3 per token.
+  max_logprob_gap: 2.0e-2
+  # Non-negotiable: the two adapters must rank the vocabulary identically.
+  # A single disagreement means a mechanistic result would not describe the
+  # computation the behavioral result was measured on.
+  require_argmax_agreement: true
+
+mps_parity:
+  # MPS is disabled for gate-eligible runs unless a recorded parity run meets
+  # these bounds. Exceeding them disables MPS automatically rather than warning.
+  max_relative_logit_gap: 1.0e-4
+  max_logprob_gap: 2.0e-2
+  require_argmax_agreement: true

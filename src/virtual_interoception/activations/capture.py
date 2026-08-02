@@ -82,8 +82,18 @@ def capture(loaded: LoadedModel, spec: CaptureSpec) -> Iterator[ActivationStore]
             tensor = output[0] if isinstance(output, tuple) else output
             detached = tensor.detach()
             if spec.positions is not None:
-                index = torch.tensor(list(spec.positions), device=detached.device)
-                detached = detached.index_select(1, index)
+                seq_len = detached.shape[1]
+                # Negative positions count from the end, so an experiment can
+                # register "the final appraisal position" as -1 without knowing
+                # each stimulus's token count.
+                resolved = [p + seq_len if p < 0 else p for p in spec.positions]
+                for original, index in zip(spec.positions, resolved, strict=True):
+                    if not 0 <= index < seq_len:
+                        raise IndexError(
+                            f"token position {original} out of range for length {seq_len}"
+                        )
+                selector = torch.tensor(resolved, device=detached.device)
+                detached = detached.index_select(1, selector)
             store.tensors[(spec.hook, layer_index)] = detached.to("cpu", torch.float32)
 
         return hook

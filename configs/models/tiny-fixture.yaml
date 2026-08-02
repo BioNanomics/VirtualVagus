@@ -1,0 +1,8 @@
+# Unit-test fixture: a randomly initialised GPT-NeoX with the same architecture
+# family as Pythia, so hook paths and tensor shapes are exercised in CI without
+# downloading a real model.
+model_id: hf-internal-testing/tiny-random-GPTNeoXForCausalLM
+model_revision: f417fcb49b46298ae7c01308ff33bfeadc104bd3
+tokenizer_revision: f417fcb49b46298ae7c01308ff33bfeadc104bd3
+dtype: float32
+device: cpu
