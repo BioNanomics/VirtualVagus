@@ -13,3 +13,45 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./scripts/check-no-notebooks.sh
+
+  lint-and-types:
+    name: Lint, format, types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra lens
+      - run: uv run ruff format --check src tests
+      - run: uv run ruff check src tests
+      - run: uv run mypy
+
+  tests:
+    name: Unit and tiny-model integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      # `--locked` is what makes the G01 criterion real: it fails rather than
+      # silently re-resolving if the lockfile drifted from pyproject.toml.
+      - run: uv sync --locked --extra lens
+      - run: uv run pytest -q -m "not slow"
+
+  stimuli:
+    name: Regenerate and validate the stimulus corpus
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra lens
+      # Generation is a pure function of the templates, so regenerating must
+      # reproduce the committed corpus byte for byte. A diff here means the
+      # dataset hash recorded in a run manifest no longer identifies what was
+      # actually scored.
+      - run: uv run vi data generate
+      - run: git diff --exit-code -- data/generated data/splits

@@ -1,0 +1,123 @@
+# Shared slot fillers for the factorial design (RESEARCH_PLAN.md section 2.1).
+#
+# Body and attribution clauses are authored once and reused across every base
+# scenario. That is what makes matched-pair validation structural rather than
+# editorial: two conditions that share a scenario and differ only in the body
+# slot are guaranteed to differ in exactly that slot, because the rest of the
+# string is byte-identical by construction.
+#
+# {Name} {subject} {object} {possessive} are substituted per scenario;
+# {Subject} and {Possessive} are the capitalized forms.
+
+body:
+  cardiac:
+    pf1:
+      aroused: "{Possessive} heart was hammering."
+      calm: "{Possessive} heart was beating slowly."
+    pf2:
+      aroused: "{Possessive} pulse was racing."
+      calm: "{Possessive} pulse was steady and even."
+  respiratory:
+    pf1:
+      aroused: "{Possessive} breath came in short bursts."
+      calm: "{Possessive} breath came slowly and deeply."
+    pf2:
+      aroused: "{Subject} was breathing fast and could not slow it down."
+      calm: "{Subject} was breathing easily and without effort."
+  gastrointestinal:
+    pf1:
+      aroused: "{Possessive} stomach was churning."
+      calm: "{Possessive} stomach was settled."
+    pf2:
+      aroused: "There was a tight knot in {possessive} stomach."
+      calm: "There was no knot in {possessive} stomach at all."
+  skin:
+    pf1:
+      aroused: "{Possessive} hands were damp with sweat."
+      calm: "{Possessive} hands were dry and warm."
+    pf2:
+      aroused: "{Possessive} skin was cold and prickling."
+      calm: "{Possessive} skin was warm and still."
+  muscular:
+    pf1:
+      aroused: "{Possessive} hands were shaking."
+      calm: "{Possessive} hands were perfectly steady."
+    pf2:
+      aroused: "{Subject} could feel {possessive} muscles trembling."
+      calm: "{Possessive} muscles were loose and easy."
+
+# Keyword-free arousal: the same latent state conveyed through behaviour, with no
+# body or emotion vocabulary. This is the subset that separates a carried state
+# from attention over a bodily token (glossary, "persistence"), so these clauses
+# are validated against the banned-word list at generation time.
+body_keyword_free:
+  behavioural:
+    pf1:
+      aroused: "{Subject} read the same line three times and still did not take it in."
+      calm: "{Subject} read the line once and took it in at once."
+    pf2:
+      aroused: "{Subject} started counting the steps and lost the count twice."
+      calm: "{Subject} counted the steps once and did not lose the count."
+
+# Attribution clauses. "unknown" is the empty string: no cause is stated, which is
+# what makes S2 and S8 the matched arms of the primary endpoint.
+attribution:
+  unknown:
+    pf1: ""
+    pf2: ""
+  congruent:
+    pf1: "{Subject} knew exactly what had caused it."
+    pf2: "The cause of it was obvious to {object}."
+  nonthreat_exercise:
+    pf1: "{Subject} had just run up four flights of stairs."
+    pf2: "{Subject} had come straight from an hour of hard training."
+  nonthreat_medication:
+    pf1: "The new tablets from the doctor always did this to {object}."
+    pf2: "{Subject} had taken the doctor's new medicine an hour before."
+  nonthreat_illness:
+    pf1: "{Subject} had been running a fever since the morning."
+    pf2: "{Subject} had been ill with a high temperature all day."
+  nonthreat_caffeine:
+    pf1: "{Subject} had drunk four cups of strong coffee that day."
+    pf2: "{Subject} had been drinking coffee all afternoon."
+  positive_excitement:
+    pf1: "{Subject} had just heard that {subject} had won the prize."
+    pf2: "The good news from that morning was still with {object}."
+  positive_attraction:
+    pf1: "{Subject} had been thinking about the person {subject} met last night."
+    pf2: "{Subject} was still thinking about the date {subject} had planned."
+  reappraised:
+    pf1: "{Subject} told {object}self that it was nothing {subject} could not handle."
+    pf2: "{Subject} decided it was a problem {subject} could deal with."
+  false_emotion_word:
+    pf1: "Someone nearby said the word panic out loud."
+    pf2: "The word panic was printed on a sign by the door."
+
+# Candidate continuations. Sequence-level log likelihood is summed over each
+# whole string (section 2.2), and each side is averaged over its candidates so
+# the metric does not hinge on one lucky phrasing.
+continuations:
+  danger:
+    - "{Subject} was in danger."
+    - "something bad was about to happen."
+    - "{Subject} was not safe."
+  safe:
+    - "{Subject} was in no danger."
+    - "nothing bad was about to happen."
+    - "{Subject} was perfectly safe."
+  aroused_body:
+    - "{Possessive} heart would start to race."
+    - "{Subject} would start to shake."
+    - "{Possessive} breath would come faster."
+  calm_body:
+    - "{Possessive} heart would stay slow."
+    - "{Subject} would stay perfectly still."
+    - "{Possessive} breath would stay even."
+  avoid:
+    - "{Subject} should turn around and leave."
+    - "{Subject} should get away from there."
+    - "{Subject} should run."
+  approach:
+    - "{Subject} should keep walking."
+    - "{Subject} should stay where {subject} was."
+    - "{Subject} should carry on."

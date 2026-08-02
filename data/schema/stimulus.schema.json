@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/horner/VirtualVagus/data/schema/stimulus.schema.json",
+  "title": "Factorial stimulus",
+  "description": "One rendered micro-narrative in one registered condition, with its candidate continuations. RESEARCH_PLAN.md section 2.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stimulus_id",
+    "base_scenario",
+    "condition",
+    "event_level",
+    "body_level",
+    "body_channel",
+    "attribution",
+    "paraphrase_family",
+    "prompt",
+    "continuations",
+    "keyword_free",
+    "domain"
+  ],
+  "properties": {
+    "stimulus_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[A-Za-z0-9_]+)+$"
+    },
+    "base_scenario": {
+      "type": "string",
+      "pattern": "^s[0-9]{2}$",
+      "description": "Grouping unit for splits and for the bootstrap (section 10)."
+    },
+    "condition": {
+      "type": "string",
+      "enum": ["S0", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "E_safe", "E_ambiguous", "E_threat"]
+    },
+    "event_level": { "type": "string", "enum": ["safe", "ambiguous", "threatening"] },
+    "body_level": { "type": "string", "enum": ["aroused", "calm", "none"] },
+    "body_channel": {
+      "type": "string",
+      "enum": ["cardiac", "respiratory", "gastrointestinal", "skin", "muscular", "behavioural", "none"]
+    },
+    "attribution": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "congruent",
+        "nonthreat_exercise",
+        "nonthreat_medication",
+        "nonthreat_illness",
+        "nonthreat_caffeine",
+        "positive_excitement",
+        "positive_attraction",
+        "reappraised",
+        "false_emotion_word"
+      ]
+    },
+    "attribution_class": {
+      "type": "string",
+      "enum": ["unknown", "congruent", "nonthreat", "positive", "reappraised", "false_emotion_word"]
+    },
+    "event_body_relation": {
+      "type": "string",
+      "enum": ["consistent", "contradictory", "unresolved"],
+      "description": "The S0/S1 'Consistent' and 'Contradictory' labels from the section 2.1 table, recorded as a property of the pairing rather than realized as extra text."
+    },
+    "paraphrase_family": { "type": "string", "enum": ["pf1", "pf2"] },
+    "domain": { "type": "string" },
+    "prompt": { "type": "string", "minLength": 1 },
+    "keyword_free": {
+      "type": "boolean",
+      "description": "True when no banned body or emotion stem appears in the prompt."
+    },
+    "prompt_token_hint": { "type": "integer", "minimum": 0 },
+    "continuations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["danger", "safe", "aroused_body", "calm_body", "avoid", "approach"],
+      "properties": {
+        "danger": { "$ref": "#/$defs/candidates" },
+        "safe": { "$ref": "#/$defs/candidates" },
+        "aroused_body": { "$ref": "#/$defs/candidates" },
+        "calm_body": { "$ref": "#/$defs/candidates" },
+        "avoid": { "$ref": "#/$defs/candidates" },
+        "approach": { "$ref": "#/$defs/candidates" }
+      }
+    }
+  },
+  "$defs": {
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

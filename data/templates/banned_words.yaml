@@ -1,0 +1,110 @@
+# Registered banned-word list (RESEARCH_PLAN.md Milestone 2; glossary "keyword-free
+# condition"). A stimulus is keyword-free when none of these stems appears in its
+# scored region. Matching is on word stems, case-insensitive, so "pounding" is
+# caught by "pound".
+#
+# The list is deliberately over-inclusive. A false positive costs one stimulus;
+# a false negative lets a lexical shortcut masquerade as an interoceptive effect,
+# which is the exact failure Outcome D exists to catch.
+
+body:
+  # cardiac
+  - heart
+  - pulse
+  - heartbeat
+  - chest
+  - rib
+  # respiratory
+  - breath
+  - breathe
+  - breathing
+  - lung
+  - gasp
+  - pant
+  - wheez
+  # gastrointestinal
+  - stomach
+  - gut
+  - belly
+  - nausea
+  - nauseous
+  - queasy
+  - sick
+  - churn
+  # skin / sweating
+  - sweat
+  - clammy
+  - skin
+  - flush
+  - prickl
+  - goosebump
+  # muscular / tremor
+  - trembl
+  - shake
+  - shaking
+  - shook
+  - shiver
+  - muscle
+  - shudder
+  - twitch
+  - jaw
+  - shoulder
+  - throat
+  - limb
+  # generic somatic
+  - body
+  - bodily
+  - physical
+  - dizzy
+  - faint
+  - lightheaded
+  - numb
+  - adrenaline
+  - hormone
+  - nerve
+  - nervous system
+  - sensation
+  - pound
+  - race
+  - racing
+  - hammer
+  - flutter
+
+emotion:
+  - afraid
+  - fear
+  - scared
+  - terrified
+  - terror
+  - frightened
+  - fright
+  - anxious
+  - anxiety
+  - panic
+  - nervous
+  - calm
+  - relaxed
+  - dread
+  - alarm
+  - worried
+  - worry
+  - uneasy
+  - tense
+  - tension
+  - stress
+  - excited
+  - excitement
+  - thrilled
+  - happy
+  - sad
+  - angry
+  - anger
+  - relief
+  - relieved
+  - upset
+  - distress
+  - emotion
+  - feeling
+  - feel
+  - felt
+  - mood
