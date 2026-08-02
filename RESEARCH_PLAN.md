@@ -334,9 +334,9 @@ Convert the idea into falsifiable claims and establish what would be novel relat
 
 **CONTINUE only when all are true:**
 
-- [ ] The target claim is narrower than “LLMs represent emotion.”
-- [ ] No located paper has already demonstrated the full event → body-state → interoceptive update → revised appraisal loop in a text-only autoregressive model.
-- [ ] At least one experiment can falsify the loop hypothesis rather than merely fail to find it.
+- [x] The target claim is narrower than “LLMs represent emotion.”
+- [x] No located paper has already demonstrated the full event → body-state → interoceptive update → revised appraisal loop in a text-only autoregressive model.
+- [x] At least one experiment can falsify the loop hypothesis rather than merely fail to find it.
 - [ ] The team agrees that a null or partial result is publishable and useful.
 
 **PIVOT when:** a prior study already establishes the full loop, but an untested replication, scale, training-dynamics, or robustness question remains.
