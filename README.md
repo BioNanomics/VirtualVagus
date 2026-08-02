@@ -40,21 +40,20 @@ A character hears footsteps. Her pulse rises. Her stomach tightens. The bodily r
 
 To predict emotionally coherent literature, conversation, behavior, and decisions, a language model may benefit from representing more than the word **fear**. It may learn a compact internal simulation of the causal loop that produces fear-like behavior:
 
-```text
-event
-  ↓
-appraisal
-  ↓
-hormone-like control state
-  ↓
-predicted bodily changes
-  ↓
-interoceptive sensation
-  ↓
-revised appraisal
-  ↓
-attention, action, and next-token prediction
-  ↺
+```mermaid
+flowchart TD
+    Event[Event] --> Appraisal[Appraisal]
+    Appraisal --> Hormone[Hormone-like control state]
+    Hormone --> BodyChange[Predicted bodily changes]
+    BodyChange --> Sensation[Interoceptive sensation]
+    Sensation --> Revised[Revised appraisal]
+    Revised --> Prediction[Attention, action, next-token prediction]
+    Prediction -->|loop| Event
+
+    classDef external fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
+    classDef internal fill:#f7ece8,stroke:#a5654a,color:#41291b
+    class Event,Prediction external
+    class Appraisal,Hormone,BodyChange,Sensation,Revised internal
 ```
 
 Our hypothesis is that some models may contain a **distributed, virtual neuroendocrine–interoceptive circuit**.
@@ -96,18 +95,27 @@ Fear can cause a racing heart, but a racing heart can also make a situation feel
 
 That suggests the artificial analogue should not be:
 
-```text
-danger → fear word
+```mermaid
+flowchart LR
+    Danger[Danger] --> FearWord[Fear word]
+
+    classDef rejected fill:#f5e6e6,stroke:#a54a4a,color:#411b1b
+    class Danger,FearWord rejected
 ```
 
 It should be closer to:
 
-```text
-danger
-  → arousal
-  → virtual body state
-  → sensation of that state
-  → stronger or revised danger appraisal
+```mermaid
+flowchart LR
+    Danger[Danger] --> Arousal[Arousal]
+    Arousal --> VirtualBody[Virtual body state]
+    VirtualBody --> Sensation[Sensation of that state]
+    Sensation --> Reappraisal[Stronger or revised danger appraisal]
+
+    classDef external fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
+    classDef internal fill:#f7ece8,stroke:#a5654a,color:#41291b
+    class Danger external
+    class Arousal,VirtualBody,Sensation,Reappraisal internal
 ```
 
 ### 4. The loop would be virtual, not anatomical
@@ -170,19 +178,26 @@ A shorter version:
 
 ```mermaid
 flowchart LR
-    A[Context tokens] --> B[World-state inference]
-    B --> C[Appraisal]
-    C --> D[Hormone-like control state]
-    D --> E[Virtual body and organ state]
-    E --> F[Interoceptive representation]
-    F --> C
-    F --> G[Attention and interpretation]
-    G --> H[Action tendency and next-token logits]
-    H --> I[Generated or observed tokens]
-    I --> A
+    Context[Context tokens] --> WorldState[World-state inference]
+    WorldState --> Appraisal[Appraisal]
+    Appraisal --> Hormone[Hormone-like control state]
+    Hormone --> VirtualBody[Virtual body and organ state]
+    VirtualBody --> Interoception[Interoceptive representation]
+    Interoception --> Appraisal
+    Interoception --> Attention[Attention and interpretation]
+    Attention --> ActionTendency[Action tendency and next-token logits]
+    ActionTendency --> Tokens[Generated or observed tokens]
+    Tokens --> Context
 
-    D -. persistent modulation .-> G
-    C -. predicts .-> E
+    Hormone -. persistent modulation .-> Attention
+    Appraisal -. predicts .-> VirtualBody
+
+    classDef surface fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
+    classDef latent fill:#f7ece8,stroke:#a5654a,color:#41291b
+    classDef output fill:#e8f2ea,stroke:#4a8a5f,color:#1b3324
+    class Context,Tokens surface
+    class WorldState,Appraisal,Hormone,VirtualBody,Interoception,Attention latent
+    class ActionTendency output
 ```
 
 The labels are provisional. The implementation could be distributed across:
@@ -353,10 +368,19 @@ R = resulting action tendency
 
 A simple version of the proposed flow is:
 
-```text
-T → A → B → I → G → R
-          ↑       |
-          └───────┘
+```mermaid
+flowchart LR
+    Threat[T · External threat] --> Arousal[A · Autonomic arousal]
+    Arousal --> BodyState[B · Predicted bodily state]
+    BodyState --> Interoception[I · Interoceptive sensation]
+    Interoception --> GutAppraisal[G · Integrated gut appraisal]
+    GutAppraisal --> ActionTendency[R · Action tendency]
+    GutAppraisal -->|feedback| BodyState
+
+    classDef forward fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
+    classDef returnPath fill:#f7ece8,stroke:#a5654a,color:#41291b
+    class Threat,Arousal,ActionTendency forward
+    class BodyState,Interoception,GutAppraisal returnPath
 ```
 
 The feedback claim requires evidence for the return path—not just the forward association.
@@ -468,15 +492,22 @@ The causal map matters most.
 
 A useful graph might look like:
 
-```text
-footsteps
-  → anomaly detector
-  → threat appraisal
-  → arousal-like latent state
-  → virtual stomach/pulse representation
-  → integrated unease
-  → increased attention to exits
-  → escape-oriented continuation
+```mermaid
+flowchart TD
+    Footsteps[Footsteps] --> Anomaly[Anomaly detector]
+    Anomaly --> ThreatAppraisal[Threat appraisal]
+    ThreatAppraisal --> ArousalState[Arousal-like latent state]
+    ArousalState --> VirtualOrgans[Virtual stomach and pulse representation]
+    VirtualOrgans --> Unease[Integrated unease]
+    Unease --> ExitAttention[Increased attention to exits]
+    ExitAttention --> Escape[Escape-oriented continuation]
+
+    classDef stimulus fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
+    classDef latent fill:#f7ece8,stroke:#a5654a,color:#41291b
+    classDef behavior fill:#e8f2ea,stroke:#4a8a5f,color:#1b3324
+    class Footsteps stimulus
+    class Anomaly,ThreatAppraisal,ArousalState,VirtualOrgans,Unease latent
+    class ExitAttention,Escape behavior
 ```
 
 Then we perturb each node and edge until the story changes—or stubbornly refuses to.
