@@ -1,0 +1,20 @@
+experiment_id: EXP-002
+protocol_version: v1
+model:
+  model_id: EleutherAI/pythia-70m
+  model_revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+  tokenizer_revision: a39f36b100fe8a5377810d56c3f4789b9c53ac42
+  dtype: float32
+  device: cpu
+dataset:
+  path: data/splits/test.jsonl
+  split: test
+  grouping: base_scenario
+scoring:
+  length_normalize: false
+  add_leading_space: true
+seed: 1729
+batch_size: 1
+max_sequence_tokens: 256
+gate_eligible: true
+bootstrap_resamples: 10000

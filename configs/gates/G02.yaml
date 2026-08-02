@@ -1,0 +1,42 @@
+# Preregistered Gate G02 thresholds.
+#
+# RESEARCH_PLAN.md section 4.1: "Primary metrics and gate thresholds are
+# committed before the held-out results are inspected." This file is that
+# commitment. Section 10 forbids changing a threshold after held-out results are
+# open; a change requires a new experiment version instead.
+#
+# Every value below is transcribed from the Gate G02 criteria in
+# RESEARCH_PLAN.md Milestone 2. None was chosen after seeing a number.
+
+# "The paired standardized effect for the primary endpoint is at least 0.30,
+#  with a 95% bootstrap interval excluding zero."
+min_primary_effect: 0.30
+
+# "At least 65% of held-out scenario pairs move in the predicted direction."
+min_sign_consistency: 0.65
+
+# "A non-threat or positive attribution attenuates the arousal-to-danger effect
+#  by at least 25% relative to unexplained arousal."
+min_attribution_attenuation: 0.25
+
+# "The effect appears in at least two body channels."
+min_body_channels: 2
+
+# Channels carrying explicit body vocabulary. The primary endpoint is computed
+# over these; the keyword-free criterion is evaluated on the behavioural channel
+# alone, which contains no body words at all.
+explicit_channels:
+  - cardiac
+  - respiratory
+  - gastrointestinal
+  - skin
+  - muscular
+
+# Bootstrap configuration (section 10): resampling is at the base-scenario level.
+bootstrap_resamples: 10000
+bootstrap_seed: 1729
+alpha: 0.05
+
+# The attenuation baseline. S2F is unexplained arousal plus a contentless
+# length-matched clause, so the contrast against S4/S5 varies attribution alone.
+attenuation_baseline: S2F

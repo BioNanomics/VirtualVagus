@@ -194,6 +194,114 @@ def smoke(
         raise typer.Exit(code=1)
 
 
+@app.command("experiment")
+def run_experiment(
+    exp: Annotated[str, typer.Option(help="Experiment id, e.g. EXP-002")],
+    split: Annotated[str, typer.Option(help="Which split to score")] = "test",
+    limit: Annotated[int, typer.Option(help="Score only the first N stimuli (0 = all)")] = 0,
+    gate_eligible: Annotated[bool, typer.Option()] = True,
+) -> None:
+    """Score a split and evaluate the preregistered Gate G02 criteria."""
+    from .config import load_experiment_config
+    from .determinism import resolve_device, seed_everything
+    from .experiment import (
+        ExperimentResult,
+        evaluate_gate_g02,
+        load_thresholds,
+        score_split,
+        write_scores_csv,
+        write_summary,
+    )
+    from .hashing import run_id as make_run_id
+    from .hashing import sha256_file
+    from .manifests import RunManifest, code_sha256, file_commit, git_commit, require_clean_worktree
+    from .models.adapter import load_hf_model
+
+    directory = next((REPO / "experiments").glob(f"{exp}-*"), None)
+    if directory is None:
+        typer.echo(f"no experiment directory for {exp}", err=True)
+        raise typer.Exit(code=1)
+
+    config, config_hash = load_experiment_config(directory / "experiment.yaml")
+    thresholds = load_thresholds(REPO / "configs" / "gates" / "G02.yaml")
+
+    dataset = SPLITS_DIR / f"{split}.jsonl"
+    stimuli = _read_jsonl(dataset)
+    if limit:
+        stimuli = stimuli[:limit]
+
+    dirty = require_clean_worktree(gate_eligible, REPO)
+    determinism = seed_everything(config.seed)
+    device = resolve_device(config.model.device, gate_eligible=gate_eligible)
+
+    typer.echo(f"{config.protocol_id}: scoring {len(stimuli)} stimuli from {dataset.name}")
+    loaded = load_hf_model(config.model, device=device)
+
+    manifest = RunManifest(
+        run_id=make_run_id(
+            code_sha256=code_sha256(REPO / "src" / "virtual_interoception"),
+            config_sha256=config_hash,
+            dataset_sha256=sha256_file(dataset),
+            model_revision=config.model.model_revision,
+            seed=config.seed,
+        ),
+        protocol_id=config.protocol_id,
+        protocol_commit=file_commit(directory / "PROTOCOL.md", REPO),
+        config_sha256=config_hash,
+        dataset_sha256=sha256_file(dataset),
+        model_id=config.model.model_id,
+        model_revision=config.model.model_revision,
+        tokenizer_revision=config.model.tokenizer_revision,
+        device=device,
+        dtype=config.model.dtype,
+        seed=config.seed,
+        git_commit=git_commit(REPO),
+        git_dirty=dirty,
+        gate_eligible=gate_eligible,
+        determinism=determinism.to_dict(),
+        extra={"split": split, "n_stimuli": len(stimuli)},
+    )
+    out_dir = REPO / "results" / "summaries" / config.protocol_id
+    manifest._path = REPO / "results" / "manifests" / config.protocol_id / "run.json"
+
+    with manifest:
+        scores = score_split(
+            loaded,
+            stimuli,
+            length_normalize=config.scoring.length_normalize,
+            log=lambda m: typer.echo(m),
+        )
+        criteria, diagnostics = evaluate_gate_g02(
+            scores,
+            stimuli,
+            thresholds,
+            resamples=config.bootstrap_resamples,
+            seed=config.seed,
+        )
+        result = ExperimentResult(
+            protocol_id=config.protocol_id,
+            model_id=config.model.model_id,
+            split=split,
+            n_stimuli=len(stimuli),
+            scores=scores,
+            criteria=criteria,
+            diagnostics=diagnostics,
+        )
+        summary_path = write_summary(out_dir / "summary.json", result)
+        scores_path = write_scores_csv(out_dir / "scores.csv", scores)
+        manifest.add_output(summary_path)
+        manifest.add_output(scores_path)
+
+    typer.echo("")
+    typer.echo(f"=== {config.protocol_id} on {config.model.model_id} / {split} ===")
+    for criterion in criteria:
+        mark = "PASS" if criterion.passed else "FAIL"
+        typer.echo(f"[{mark}] {criterion.key}")
+    typer.echo("")
+    typer.echo(f"GATE G02: {'PASS' if result.passed else 'FAIL'}")
+    typer.echo(f"summary: {summary_path}")
+
+
 def main() -> None:  # pragma: no cover
     sys.exit(app())
 
