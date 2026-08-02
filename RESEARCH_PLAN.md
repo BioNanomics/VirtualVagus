@@ -319,7 +319,7 @@ Convert the idea into falsifiable claims and establish what would be novel relat
 - [x] Search specifically for studies that independently manipulate external events, body states, causal attribution, and later appraisal.
 - [x] Write `docs/claim-boundaries.md` separating functional analogy from phenomenology.
 - [x] Define the claim ladder in Section 3 as the project-wide reporting policy.
-- [ ] Add a protocol-version rule: results under a changed protocol require a new experiment ID.
+- [x] Add a protocol-version rule: results under a changed protocol require a new experiment ID.
 - [ ] Add CI that rejects unapproved `.ipynb` files.
 
 ### Deliverables
@@ -911,46 +911,12 @@ These controls are mandatory before a loop claim.
 
 # 12. Experiment protocol template
 
-Every experiment directory should contain a committed `PROTOCOL.md` with this structure:
+Every experiment directory must contain a committed `PROTOCOL.md` copied from
+[experiments/EXPERIMENT_TEMPLATE.md](experiments/EXPERIMENT_TEMPLATE.md), which is the
+authoritative structure.
 
-```markdown
-# EXP-XXX — Title
-
-## Status
-DRAFT | PREREGISTERED | RUNNING | COMPLETE | SUPERSEDED
-
-## Hypothesis
-
-## Null hypothesis
-
-## Model and pinned revision
-
-## Dataset and hash
-
-## Independent variables
-
-## Primary endpoint
-
-## Secondary endpoints
-
-## Intervention sites
-
-## Controls
-
-## Exclusion rules
-
-## Statistical analysis
-
-## Pass threshold
-
-## Failure interpretation
-
-## Authorized repeat condition
-
-## Commands
-
-## Expected output files
-```
+Protocol versioning — when a change forces a new experiment ID, and how superseded versions are
+retained — is defined in [experiments/README.md](experiments/README.md#protocol-version-rule).
 
 The protocol commit hash must be included in every run manifest.
 
