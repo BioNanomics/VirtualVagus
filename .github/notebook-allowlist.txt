@@ -1,0 +1,7 @@
+# Notebook allowlist — checked by scripts/check-no-notebooks.sh
+#
+# One exact repository-relative path per line. Lines starting with '#' are comments.
+# Adding a path here means the notebook is exploratory scratch, NOT a research artifact:
+# no gate decision, result, figure, or claim may cite it (RESEARCH_PLAN.md section 4.1).
+#
+# Every entry must be justified in a comment directly above it.

@@ -320,7 +320,7 @@ Convert the idea into falsifiable claims and establish what would be novel relat
 - [x] Write `docs/claim-boundaries.md` separating functional analogy from phenomenology.
 - [x] Define the claim ladder in Section 3 as the project-wide reporting policy.
 - [x] Add a protocol-version rule: results under a changed protocol require a new experiment ID.
-- [ ] Add CI that rejects unapproved `.ipynb` files.
+- [x] Add CI that rejects unapproved `.ipynb` files.
 
 ### Deliverables
 
