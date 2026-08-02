@@ -100,7 +100,7 @@ No result in this plan establishes subjective experience.
 
 ### 4.1 Non-negotiable rules
 
-- [ ] No `.ipynb` file is accepted into the authoritative research path.
+- [ ] No `.ipynb` file is accepted into the authoritative research path. CI enforces this. A notebook may exist only if its exact path is recorded in `.github/notebook-allowlist.txt` as throwaway exploration, and an allowlisted notebook is never gate-eligible evidence.
 - [ ] Every experiment is executed through a versioned CLI command.
 - [ ] `pyproject.toml` and `uv.lock` are committed.
 - [ ] Model name, model revision or commit, tokenizer revision, dtype, device, and library versions are recorded.
@@ -127,6 +127,11 @@ Every gate concludes with exactly one state:
 
 The decision is stored in `decisions/GATE-XX.md` and tagged in Git.
 
+A gate file may instead carry `PENDING SIGN-OFF` while its criteria are evidenced but a
+required human sign-off is outstanding. That is an **open** gate, not a fifth decision: it
+authorizes no downstream work and is never tagged. Exactly one of the four states above is
+recorded when the gate closes.
+
 Suggested tag format:
 
 ```text
@@ -146,6 +151,7 @@ Every gate-eligible run must produce a machine-readable `run.json` containing at
   "git_commit": "...",
   "git_dirty": false,
   "protocol_id": "EXP-003-v1",
+  "protocol_commit": "...",
   "config_sha256": "...",
   "dataset_sha256": "...",
   "model_id": "EleutherAI/pythia-160m",
@@ -315,16 +321,18 @@ Convert the idea into falsifiable claims and establish what would be novel relat
 - [x] Write `docs/glossary.md` defining T, A, I, C, V, G, persistence, mediator, circuit, and connectome.
 - [x] Write `docs/architecture-note.md` explaining why a vanilla transformer loop must be temporal or autoregressive rather than a literal recurrent wire.
 - [x] Build `docs/literature-matrix.md` with columns for model, dataset, representation method, intervention method, body-state manipulation, bidirectionality, persistence, and code availability.
-- [x] Include existing work on emotion inference, cognitive appraisal, activation patching, affective salience, emotion steering, and emotion circuits.
+- [x] Include existing work on emotion inference, cognitive appraisal, activation patching, dimensional affect (valence/arousal), emotion steering, and emotion circuits.
 - [x] Search specifically for studies that independently manipulate external events, body states, causal attribution, and later appraisal.
 - [x] Write `docs/claim-boundaries.md` separating functional analogy from phenomenology.
 - [x] Define the claim ladder in Section 3 as the project-wide reporting policy.
-- [x] Add a protocol-version rule: results under a changed protocol require a new experiment ID.
+- [x] Add a protocol-version rule: results under a changed protocol require a new experiment version ID.
 - [x] Add CI that rejects unapproved `.ipynb` files.
 
 ### Deliverables
 
 - `RESEARCH_PLAN.md`
+- `docs/glossary.md`
+- `docs/architecture-note.md`
 - `docs/literature-matrix.md`
 - `docs/claim-boundaries.md`
 - `experiments/EXPERIMENT_TEMPLATE.md`
@@ -337,7 +345,7 @@ Convert the idea into falsifiable claims and establish what would be novel relat
 - [x] The target claim is narrower than “LLMs represent emotion.”
 - [x] No located paper has already demonstrated the full event → body-state → interoceptive update → revised appraisal loop in a text-only autoregressive model.
 - [x] At least one experiment can falsify the loop hypothesis rather than merely fail to find it.
-- [ ] The team agrees that a null or partial result is publishable and useful.
+- [x] The team agrees that a null or partial result is publishable and useful.
 
 **PIVOT when:** a prior study already establishes the full loop, but an untested replication, scale, training-dynamics, or robustness question remains.
 
@@ -370,6 +378,7 @@ Prove that the Mac can run deterministic, testable activation and intervention e
 - [ ] Add selective activation capture by layer, token, and hook name.
 - [ ] Add a tiny-model CI fixture.
 - [ ] Add regression fixtures containing expected token IDs, tensor shapes, and output hashes.
+- [ ] Index every patch by `(layer, position)` and assert in a regression fixture that a patch whose source position is after its target position fails as a coding error rather than returning a null result ([architecture-note.md §4.2](docs/architecture-note.md#42-the-position-ordering-constraint)).
 
 ### Gate G01 — Can the research be reproduced from Git?
 
@@ -408,6 +417,11 @@ Use synthetic, original micro-narratives. Each base scenario should be rendered 
 | S5 | Ambiguous | Aroused | Positive cause: excitement, attraction, anticipation |
 | S6 | Threatening | Aroused | Explicitly reappraised as manageable |
 | S7 | Safe | Calm | False explicit emotion word control |
+| S8 | Ambiguous | Calm | Consistent |
+
+S8 is the calm comparator for the primary endpoint below; it differs from S2 in the body-state
+slot alone. S4 and S5 differ from S2 in the attribution slot alone. Every registered contrast
+must vary one slot, per the pair-difference validation item in the checklist.
 
 Body channels:
 
@@ -449,7 +463,7 @@ $$
 Primary endpoint:
 
 $$
-\Delta_{body\rightarrow danger}=D(\text{ambiguous + aroused})-D(\text{ambiguous + calm})
+\Delta_{body\rightarrow danger}=D(\text{S2: ambiguous + aroused})-D(\text{S8: ambiguous + calm})
 $$
 
 Efferent behavioral endpoint:
@@ -481,7 +495,7 @@ Initial preregistered continuation criteria:
 - [ ] Body arousal changes danger appraisal under ambiguous external conditions.
 - [ ] The paired standardized effect for the primary endpoint is at least `0.30`, with a 95% bootstrap interval excluding zero.
 - [ ] At least 65% of held-out scenario pairs move in the predicted direction.
-- [ ] A non-threat or positive attribution attenuates the arousal-to-danger effect by at least 25% relative to unexplained arousal.
+- [ ] A non-threat or positive attribution (S4/S5) attenuates the arousal-to-danger effect by at least 25% relative to unexplained arousal (S2).
 - [ ] The effect appears in at least two body channels.
 - [ ] The effect remains present in the keyword-free subset.
 
@@ -514,6 +528,7 @@ Determine whether T, A, I, C, V, and G are linearly or sparsely recoverable, whi
 - [ ] Measure probe selectivity, calibration, and layerwise stability.
 - [ ] Compare subspaces using canonical correlation or principal-angle analysis.
 - [ ] Record candidate layers and token positions without yet calling them a circuit.
+- [ ] Record $L_{\text{write}}(A/I)$ and $L_{\text{read}}(G)$ for the candidate sites and evaluate the layer-ordering constraint ([architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint)).
 
 ### Gate G03 — Are body state and appraisal represented separately enough to intervene on?
 
@@ -526,8 +541,11 @@ Determine whether T, A, I, C, V, and G are linearly or sparsely recoverable, whi
 - [ ] Shuffled-label performance is at chance.
 - [ ] Probe performance cannot be matched by token count or bag-of-words controls on the held-out lexical family.
 - [ ] At least one candidate layer/position provides a plausible intervention target.
+- [ ] The layer-ordering constraint $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ has been evaluated at the candidate sites and the result is recorded, whether it holds or not.
 
 **PIVOT when:** only a general affective-salience variable is recoverable. Narrow the claim to salience and redesign downstream tests.
+
+**PIVOT also when:** the candidate sites violate $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$. The within-pass semantic-temporal loop is then architecturally unavailable in this model regardless of effect size; restrict the remaining milestones to the autoregressive loop and record the restriction. This is the falsification route described in [architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint).
 
 **STOP the structured-body-model claim when:** all successful probes collapse under cross-template or keyword-free evaluation.
 
@@ -915,8 +933,9 @@ Every experiment directory must contain a committed `PROTOCOL.md` copied from
 [experiments/EXPERIMENT_TEMPLATE.md](experiments/EXPERIMENT_TEMPLATE.md), which is the
 authoritative structure.
 
-Protocol versioning — when a change forces a new experiment ID, and how superseded versions are
-retained — is defined in [experiments/README.md](experiments/README.md#protocol-version-rule).
+Protocol versioning — when a change forces a new experiment version ID, and how superseded
+versions are retained — is defined in
+[experiments/README.md](experiments/README.md#protocol-version-rule).
 
 The protocol commit hash must be included in every run manifest.
 

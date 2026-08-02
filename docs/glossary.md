@@ -15,7 +15,7 @@ temporal rather than anatomical.
 
 ## 1. Latent variables
 
-These are the six variables named in Section 7 of the research plan. Each definition
+These are the seven variables named in Section 7 of the research plan. Each definition
 specifies what the variable *is*, how it is *operationalized*, and what would *falsify* the
 claim that the model carries it.
 
@@ -126,7 +126,13 @@ threat appraisal.
 
 **Definition.** A low-dimensional state whose influence survives intervening neutral tokens.
 
-See [persistence](#persistence) below for the structural criterion.
+**Operationalization.** Decodability and causal intervention strength measured at each
+registered filler distance $k$ and reported as a decay curve over $k$, not as a single passing
+distance. See [persistence](#persistence) below for the structural criterion.
+
+**Falsified when.** Causal influence decays to the noise floor within the registered filler
+distances, or the surviving influence is explained by affective or physiological language in
+the filler span rather than by a carried state.
 
 **Biological analogy permitted only after validation.** Hormone-like duration.
 

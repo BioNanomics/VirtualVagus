@@ -71,6 +71,11 @@ flowchart LR
 
 ## 3. The three admissible realizations of "loop"
 
+Section 1.1 of the research plan names the first two and requires one or both. §3.3 is this
+note's addition: not a third way to realize the loop behaviorally, but the weight-level
+condition that distinguishes a real shared mediator from two independent mappings that happen
+to co-occur. It is what H3 asserts.
+
 ### 3.1 Semantic-temporal loop (within one forward pass)
 
 An event is represented at early positions. A body-state representation is written at some
@@ -150,9 +155,9 @@ That requires the model to carry the state in the residual stream rather than to
 from the surface.
 
 This is why the keyword-free subset and the latent-injection experiment (EXP-008) carry more
-evidential weight than any effect measured on stimuli containing body vocabulary, and why
-Section 4.1's ban on quantized models as primary causal evidence matters: the claim rests on
-small, targeted subspace edits.
+evidential weight than any effect measured on stimuli containing body vocabulary, and why the
+research plan's Section 4.1 ban on quantized models as primary causal evidence matters: the
+claim rests on small, targeted subspace edits.
 
 ---
 

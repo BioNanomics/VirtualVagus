@@ -94,8 +94,9 @@ Version bumps are governed by the protocol-version rule in [README.md](README.md
 
 ## Authorized repeat condition
 
-> The specific technical or design defect that would justify the single `REPEAT_ONCE` allowed
-> by Section 4.1 of the research plan. Anything not listed here does not qualify.
+> The specific technical or design defect that would justify the single `REPEAT_ONCE`
+> (Section 4.2) permitted by the repeat allowance in Section 4.1 of the research plan.
+> Anything not listed here does not qualify.
 
 ## Commands
 

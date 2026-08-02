@@ -45,14 +45,16 @@ Narrowing is enforced structurally, not rhetorically:
 ### C2 — Novelty boundary
 
 Five arXiv queries were run on 2026-08-02; the protocol, hit counts, and coverage limits are
-recorded in Section 1 of the literature matrix. Twenty-three works were tabulated across five
-bands (emotion localization, steering, appraisal, body/interoception, patching methods).
+recorded in Section 1 of the literature matrix. Twenty-three works were tabulated: eighteen
+affective and appraisal studies (L01–L18) spanning emotion localization, steering, appraisal,
+and body/interoception, plus five patching-method references (M01–M05).
 
 The decisive result is Q3: the intersection of `interoception` and `language model` on arXiv
 is **three papers** (exhaustive), and none is a mechanistic interpretability study. Of those,
 L17 treats interoception as a knowledge-benchmark dimension and L18 as a self-report item.
 
-Section 3 of the matrix records that **no located work** satisfies any of:
+Section 3 tabulates per-study coverage of the body-state, bidirectionality, and persistence
+axes. Section 6 records that **no located work** satisfies any of:
 
 1. body state manipulated as a factor independent of event and emotion label;
 2. the efferent leg (event → body-state prediction before bodily words);
@@ -61,7 +63,8 @@ Section 3 of the matrix records that **no located work** satisfies any of:
 5. persistence measured as a decay curve across neutral tokens.
 
 Section 4 of the matrix records the targeted search for independent manipulation of the four
-factors and its null result, with the nearest five works and the specific factor each lacks.
+factors and its null result, in five nearest-work rows covering six works (L17 and L18 share a
+row), each annotated with the specific factor it lacks.
 
 ### C3 — Falsifiability
 
@@ -73,8 +76,8 @@ not merely an absence of evidence:
 | Layer-ordering constraint $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ | [../docs/architecture-note.md](../docs/architecture-note.md#41-the-layer-ordering-constraint) | The within-pass loop, on architectural grounds, independent of effect size |
 | Keyword-free subset | Milestone 2, Gate G02 | Reduces the phenomenon to lexical association (Outcome D) |
 | Cross-body-channel and cross-cause probe transfer | Milestone 3, Gate G03 | Body-state representation as a channel-specific word detector |
-| Attribution manipulation (S4/S5 vs S3) | Milestone 2 | H1's C variable; a pure word-association model predicts no attenuation |
-| Selectivity control matched in rank and norm | All causal milestones | Intervention effects attributable to perturbation magnitude rather than content |
+| Attribution manipulation (S4/S5 vs S2) | Milestone 2, Gate G02 | H1's C variable; a pure word-association model predicts no attenuation |
+| Selectivity control matched in rank and norm | [../docs/glossary.md](../docs/glossary.md#selectivity-control), all causal milestones | Intervention effects attributable to perturbation magnitude rather than content |
 | Latent injection without body words (EXP-008) | Milestone 5 | The distinction between a carried state and attention over a visible token |
 
 Outcome D in Section 15 of the plan is a stated, publishable falsification of the biological
@@ -106,14 +109,20 @@ Risks to this gate's own conclusion, not to the research hypothesis:
 2. **Abstract-level assessment.** Coverage judgements in Section 3 of the matrix were made
    from abstracts and metadata. A full-text pass on L01, L03, L05, L06, and L10 could
    reclassify a cell — most plausibly the persistence column for L05 and L06.
-3. **Moving target.** L03, L04, L05, L06, L10, and L11 are all recent. The novelty boundary
-   can be occupied while this project runs; Section 7 of the matrix requires re-opening this
-   gate if it is.
+3. **Moving target.** L02–L07, L10–L12, L15, and L18 are all 2025 or 2026 work — including
+   L12, an emotion-circuits paper directly adjacent to the boundary. The novelty boundary can
+   be occupied while this project runs; Section 7 of the matrix requires re-opening this gate
+   if it is.
 4. **Construct risk.** A and I may prove empirically inseparable, collapsing the loop to a
    single body-state variable. This weakens the framing but not the gate: the glossary already
    requires reporting a fused variable if no experiment separates them.
 5. **Motivated framing.** The novelty search was conducted by the same party that benefits
    from a novelty finding. Mitigation is the recorded, re-runnable query protocol.
+6. **Unrecorded Q3 hit.** Q3 is the load-bearing exhaustive query and returned three papers,
+   but only L17 and L18 are tabulated. The third hit is not identified anywhere in the matrix.
+   It must be tabulated, or its exclusion recorded with a reason, before this gate closes. The
+   C2 verdict does not turn on it — the matrix asserts of all three that none is a mechanistic
+   interpretability study — but the audit trail is incomplete until it is named.
 
 ---
 
@@ -143,6 +152,11 @@ patching experiment, or claim about the models.
 
 **Tier 0.** No empirical work has been run. The project may state a hypothesis and a design.
 It may not state any finding about any model.
+
+Tier 0 is named here as a **ceiling**, not a licence. The claim ladder's own Tier 0 statement
+— "no reliable phenomenon in the tested models" — is itself a finding whose minimum evidence
+is a failed behavioral gate. No behavioral gate has run, so that statement is not permitted
+either.
 
 ---
 

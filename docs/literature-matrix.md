@@ -30,6 +30,9 @@ currently **three papers**, none of which is a mechanistic interpretability stud
 
 **Known coverage limits of this pass.** arXiv only; no ACL Anthology, PubMed, or
 psychology-venue search; no citation-graph expansion from the anchor papers; English only.
+No query targeted **affective salience** as its own band, so the salience literature invoked by
+the Gate G03 `PIVOT` clause is not represented below; L09 covers dimensional valence/arousal,
+which is adjacent but not the same construct.
 These are recorded as open risks in [decisions/GATE-00.md](../decisions/GATE-00.md) and are
 the first thing to extend if a reviewer challenges the novelty claim.
 
@@ -113,7 +116,7 @@ design transplanted into a language model.
 
 The unoccupied cell is a **2×2×k factorial** in which external threat, body arousal, and the
 stated *cause* of that arousal vary independently, scored by later threat appraisal and action
-tendency — exactly the S0–S7 design in Section 2.1 of the research plan.
+tendency — exactly the S0–S8 design in Milestone 2 §2.1 of the research plan.
 
 ---
 

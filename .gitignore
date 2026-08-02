@@ -137,3 +137,7 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Local activation tensors and large reproducible artifacts.
+# Their manifests and hashes stay in Git (RESEARCH_PLAN.md section 4.4).
+artifacts/

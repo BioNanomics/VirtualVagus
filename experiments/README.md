@@ -66,7 +66,8 @@ Rules attached to this lifecycle:
 2. Preregistered thresholds are committed before held-out inspection. A version whose
    thresholds were set after seeing its own held-out results is void
    (see [claim-boundaries.md](../docs/claim-boundaries.md#44-preregistration-coupling)).
-3. `REPEAT_ONCE` under Section 4.1 of the plan authorizes exactly one corrected re-run, and
+3. `REPEAT_ONCE` (a decision state defined in Section 4.2 of the plan, exercising the repeat
+   allowance granted by Section 4.1) authorizes exactly one corrected re-run, and
    that re-run is always a **new version**. The repeat allowance is consumed per experiment,
    not per version.
 4. A gate decision cites run IDs; each run ID resolves to exactly one `protocol_id`. A gate
