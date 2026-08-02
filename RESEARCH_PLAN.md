@@ -317,8 +317,8 @@ Convert the idea into falsifiable claims and establish what would be novel relat
 - [x] Build `docs/literature-matrix.md` with columns for model, dataset, representation method, intervention method, body-state manipulation, bidirectionality, persistence, and code availability.
 - [x] Include existing work on emotion inference, cognitive appraisal, activation patching, affective salience, emotion steering, and emotion circuits.
 - [x] Search specifically for studies that independently manipulate external events, body states, causal attribution, and later appraisal.
-- [ ] Write `docs/claim-boundaries.md` separating functional analogy from phenomenology.
-- [ ] Define the claim ladder in Section 3 as the project-wide reporting policy.
+- [x] Write `docs/claim-boundaries.md` separating functional analogy from phenomenology.
+- [x] Define the claim ladder in Section 3 as the project-wide reporting policy.
 - [ ] Add a protocol-version rule: results under a changed protocol require a new experiment ID.
 - [ ] Add CI that rejects unapproved `.ipynb` files.
 
