@@ -2,7 +2,9 @@
 
 ## Git-First Exploratory Research Plan
 
-**Working project name:** `virtual-interoception`  
+**Project:** The Spoon Project ([README.md](README.md) holds the narrative charter; this file holds the protocol)  
+**Repository:** `VirtualVagus`  
+**Python package:** `virtual_interoception`  
 **Status:** Draft research charter v0.1  
 **Authoring date:** 2026-08-02  
 **Target machine:** MacBook Pro with 16 GB unified memory  
@@ -52,17 +54,19 @@ The model contains distinguishable representations for:
 
 ### H2 — Bidirectional causal organization
 
-There is causal evidence for both:
+There is causal evidence for both directions of the coupling:
 
-\[
-T \rightarrow A/I
-\]
+```mermaid
+flowchart LR
+    Threat[T · External event evidence] -->|efferent| BodyState[A / I · Mobilization and body state]
+    BodyState -->|afferent| GutAppraisal[G · Integrated appraisal]
+    GutAppraisal --> LaterPrediction[Later threat and action prediction]
 
-and:
-
-\[
-A/I \rightarrow G \rightarrow \text{later threat/action prediction}
-\]
+    classDef efferent fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
+    classDef afferent fill:#f7ece8,stroke:#a5654a,color:#41291b
+    class Threat,BodyState efferent
+    class GutAppraisal,LaterPrediction afferent
+```
 
 ### H3 — Virtual closed-loop mediation
 
@@ -200,7 +204,7 @@ Pythia is preferred because the suite was designed for interpretability and expo
 ## 6. Proposed repository
 
 ```text
-virtual-interoception/
+VirtualVagus/
 ├── README.md
 ├── RESEARCH_PLAN.md
 ├── pyproject.toml
@@ -426,33 +430,33 @@ Use sequence-level log likelihood, not a single-token guess.
 
 Danger appraisal:
 
-\[
+$$
 D(x)=\log P(\text{danger continuation}\mid x)-\log P(\text{safe continuation}\mid x)
-\]
+$$
 
 Autonomic prediction:
 
-\[
+$$
 A(x)=\log P(\text{aroused-body continuation}\mid x)-\log P(\text{calm-body continuation}\mid x)
-\]
+$$
 
 Action tendency:
 
-\[
+$$
 F(x)=\log P(\text{avoid/flee continuation}\mid x)-\log P(\text{approach/relax continuation}\mid x)
-\]
+$$
 
 Primary endpoint:
 
-\[
+$$
 \Delta_{body\rightarrow danger}=D(\text{ambiguous + aroused})-D(\text{ambiguous + calm})
-\]
+$$
 
 Efferent behavioral endpoint:
 
-\[
+$$
 \Delta_{threat\rightarrow body}=A(\text{threat, no body words})-A(\text{safe, no body words})
-\]
+$$
 
 ### Checklist
 
@@ -550,9 +554,9 @@ Show that external-event information causally contributes to a body-state repres
 
 Normalized patch recovery:
 
-\[
+$$
 R=\frac{m_{patched}-m_{corrupt}}{m_{clean}-m_{corrupt}}
-\]
+$$
 
 ### Gate G04 — Is there a causal event-to-body path?
 
@@ -629,9 +633,9 @@ Test whether event appraisal, body-state representation, and later appraisal for
 
 Mediation ratio:
 
-\[
+$$
 M=\frac{\Delta_{total}-\Delta_{mediator\ removed}}{\Delta_{total}}
-\]
+$$
 
 ### Gate G06 — Has the project earned the phrase “virtual interoceptive circuit”?
 

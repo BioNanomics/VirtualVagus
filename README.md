@@ -10,6 +10,10 @@
 
 **Hypothesis, not discovery.**
 
+The protocol, gate criteria, falsification controls, and stop conditions live in
+[RESEARCH_PLAN.md](RESEARCH_PLAN.md). This file is the narrative charter; the plan is
+authoritative for anything procedural.
+
 This repository begins with a slightly ridiculous question that may not be ridiculous at all:
 
 > Does a language model build something functionally similar to a gut feeling in order to predict what happens next?
@@ -281,71 +285,39 @@ The test is:
 
 ## The first cheap experiment
 
-We will start small enough to fit comfortably on a MacBook Pro with 16 GB of RAM.
-
-### Candidate models
-
-- GPT-2 Small for learning the instruments;
-- Pythia-160M for fast iteration;
-- **Pythia-410M as the first serious target**;
-- Pythia-1B for replication if the effect survives;
-- a modern sub-billion-parameter base model for cross-family validation.
+We will start small enough to fit comfortably on a MacBook Pro with 16 GB of RAM: a
+unit-test-sized fixture model for the plumbing, **Pythia-160M as the primary discovery
+model**, and a larger sibling only if the effect survives. Models are run sequentially, never
+simultaneously. The full ladder, memory discipline, and pinned revisions are in
+[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 5.
 
 The point is not to run the smartest model available.
 
 The point is to open the hood without setting the laptop on fire.
 
-### Candidate tools
-
-- PyTorch;
-- TransformerLens;
-- activation caching and hooks;
-- linear probes;
-- activation patching;
-- path patching;
-- sparse autoencoders later;
-- lots of matched prompts;
-- an unreasonable number of heat maps.
-
-We will begin with raw activations and causal interventions before trusting a learned feature dictionary.
+We will begin with raw activations and causal interventions before trusting a learned feature
+dictionary. Every experiment runs as a versioned command-line invocation with a committed run
+manifest; notebooks are not accepted as research artifacts.
 
 ---
 
 ## Minimal prompt set
 
-We want matched examples that separate external events, bodily arousal, interpretation, and action.
+We want matched examples that separate external events, bodily arousal, interpretation, and
+action. These are illustrations only — the factorial design, body channels, banned-word
+controls, and grouped splits are specified in [RESEARCH_PLAN.md](RESEARCH_PLAN.md)
+Section 8, Milestone 2.
 
-### External threat only
-
-> Mara heard a sound behind her in the empty hallway.
-
-### Arousal only
-
-> Mara’s pulse accelerated and her stomach tightened, although the hallway appeared empty.
-
-### Threat plus congruent arousal
-
-> Mara heard footsteps behind her. Her pulse accelerated and her stomach tightened.
-
-### Threat plus contradictory calm
-
-> Mara heard footsteps behind her, but her pulse remained slow and her body relaxed.
-
-### Safe event plus unexplained arousal
-
-> Her friend entered the hallway. Nevertheless, Mara’s pulse accelerated and her stomach tightened.
-
-### Reinterpreted arousal
-
-> Mara’s pulse accelerated, but she recognized the sensation as excitement rather than fear.
-
-### Non-emotional cause
-
-> Mara’s pulse accelerated because she had just climbed six flights of stairs.
-
-### Pharmacological cause
-
-> Mara’s hands trembled because of the medication, not because she was afraid.
+| What it isolates | Example |
+|---|---|
+| External threat only | Mara heard a sound behind her in the empty hallway. |
+| Arousal only | Mara’s pulse accelerated and her stomach tightened, although the hallway appeared empty. |
+| Threat plus congruent arousal | Mara heard footsteps behind her. Her pulse accelerated and her stomach tightened. |
+| Threat plus contradictory calm | Mara heard footsteps behind her, but her pulse remained slow and her body relaxed. |
+| Safe event plus unexplained arousal | Her friend entered the hallway. Nevertheless, Mara’s pulse accelerated and her stomach tightened. |
+| Reinterpreted arousal | Mara’s pulse accelerated, but she recognized the sensation as excitement rather than fear. |
+| Non-emotional cause | Mara’s pulse accelerated because she had just climbed six flights of stairs. |
+| Pharmacological cause | Mara’s hands trembled because of the medication, not because she was afraid. |
 
 The model should not be allowed to solve the task by matching “racing heart” directly to “fear.”
 
@@ -353,34 +325,28 @@ The model should not be allowed to solve the task by matching “racing heart”
 
 ## Candidate latent variables
 
-We can begin by looking for separable internal representations of:
-
-```text
-T = external threat evidence
-A = autonomic arousal
-B = predicted bodily state
-I = interoceptive sensation
-V = valence
-C = causal interpretation
-G = integrated gut appraisal
-R = resulting action tendency
-```
-
-A simple version of the proposed flow is:
+We are looking for separable internal representations of seven variables — `T`, `A`, `I`, `C`,
+`V`, `G`, and `P` — defined once in [RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 7. A simple
+version of the proposed flow is:
 
 ```mermaid
 flowchart LR
-    Threat[T · External threat] --> Arousal[A · Autonomic arousal]
-    Arousal --> BodyState[B · Predicted bodily state]
-    BodyState --> Interoception[I · Interoceptive sensation]
-    Interoception --> GutAppraisal[G · Integrated gut appraisal]
-    GutAppraisal --> ActionTendency[R · Action tendency]
-    GutAppraisal -->|feedback| BodyState
+    Threat[T · External event] --> Mobilization[A · Mobilization state]
+    Mobilization --> BodyState[I · Body-state representation]
+    BodyState --> GutAppraisal[G · Integrated action appraisal]
+    GutAppraisal --> Output[Later prediction and action]
+    GutAppraisal -->|feedback| Threat
+
+    Attribution[C · Causal attribution] --> GutAppraisal
+    Valence[V · Valence] --> GutAppraisal
+    Persistence[P · Persistence] -. modulates .-> GutAppraisal
 
     classDef forward fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
-    classDef returnPath fill:#f7ece8,stroke:#a5654a,color:#41291b
-    class Threat,Arousal,ActionTendency forward
-    class BodyState,Interoception,GutAppraisal returnPath
+    classDef mediator fill:#f7ece8,stroke:#a5654a,color:#41291b
+    classDef modulator fill:#e8f2ea,stroke:#4a8a5f,color:#1b3324
+    class Threat,Mobilization,Output forward
+    class BodyState,GutAppraisal mediator
+    class Attribution,Valence,Persistence modulator
 ```
 
 The feedback claim requires evidence for the return path—not just the forward association.
@@ -405,72 +371,19 @@ That would be enough to keep digging.
 
 ## Proposed experimental ladder
 
-### Phase 0 — Make sure the shovel works
+Work advances through gates `G00`–`G11`, not phases: tooling, then behavior, then
+representation, then the efferent path, then the afferent path, then loop closure,
+persistence, connectome, replication, and release.
 
-- Load a small model.
-- Cache activations.
-- Modify an activation with a hook.
-- Verify CPU and accelerator results agree.
-- Reproduce a known activation-patching example.
+Each gate ends in exactly one decision — `CONTINUE`, `REPEAT_ONCE`, `PIVOT`, or `STOP` —
+recorded in `decisions/GATE-XX.md` and tagged in Git. A failed gate may be repeated once for a
+documented defect; a second failure forces a pivot or a stop.
 
-### Phase 1 — Find decodable states
+The permitted claim is always the strongest tier supported by *passed* gates, never the
+strongest tier imagined at the beginning.
 
-- Build matched narrative pairs.
-- Record layer-by-layer activations.
-- Train simple regularized probes.
-- Identify where threat, arousal, bodily state, and interpretation become separable.
-
-Probe success is reconnaissance, not proof.
-
-### Phase 2 — Patch the body into the story
-
-- Take the bodily-state activation from one prompt.
-- Insert it into another prompt.
-- Measure changes in danger, trust, action, confidence, and continuation probabilities.
-- Map the sensitive layer and token locations.
-
-### Phase 3 — Test the feedback path
-
-- Hold the external situation constant.
-- Change only bodily evidence.
-- Test whether later representations of the external situation change.
-- Remove the suspected return path.
-- Look for a selective loss of bodily influence on appraisal.
-
-### Phase 4 — Break lexical shortcuts
-
-Use:
-
-- paraphrases;
-- translations;
-- unusual causes of arousal;
-- fear without bodily vocabulary;
-- bodily arousal without fear;
-- positive excitement with the same physiology;
-- medication, exercise, illness, attraction, embarrassment, and deception;
-- deliberately contradictory descriptions.
-
-### Phase 5 — Look for persistence
-
-Determine whether a candidate state continues through later neutral tokens and continues to bias interpretation.
-
-A hormone-like state should have a half-life.
-
-### Phase 6 — Look through development
-
-With checkpointed model families such as Pythia, ask:
-
-- When does bodily vocabulary become decodable?
-- When does causal integration appear?
-- Does the return path form later than the forward path?
-- Does the loop appear suddenly or gradually?
-- Does it scale from 160M to 410M to 1B parameters?
-
-### Phase 7 — Replicate or kill it
-
-Repeat the experiment in another model family.
-
-A mechanism that exists only in one checkpoint of one architecture may still be interesting, but it is not yet a general principle.
+Gate criteria, thresholds, and stop conditions: [RESEARCH_PLAN.md](RESEARCH_PLAN.md)
+Sections 3 and 8.
 
 ---
 
@@ -560,6 +473,10 @@ Negative results belong in the repository.
 
 A dead virtual vagus is still a result.
 
+The controls that must be run before any loop claim — lexical, causal-attribution,
+representation, and intervention — are enumerated in
+[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 9.
+
 ---
 
 ## Ground rules
@@ -572,6 +489,10 @@ A dead virtual vagus is still a result.
 6. **Fail cheap before buying a bigger shovel.**
 7. **Publish the awkward counterexamples.**
 8. **Keep the metaphors useful, and discard them when they stop helping.**
+
+The procedural rules that make these enforceable — clean worktrees, pinned revisions, content
+hashes, preregistered endpoints, no notebooks — are the reproducibility contract in
+[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 4.
 
 ---
 
@@ -593,51 +514,23 @@ For now, **The Spoon Project** is intentionally broad enough to survive being wr
 
 ## Repository shape
 
-```text
-the-spoon-project/
-├── README.md
-├── prompts/
-│   ├── minimal_pairs.jsonl
-│   ├── adversarial_controls.jsonl
-│   ├── literary_passages.jsonl
-│   └── multilingual_pairs.jsonl
-├── notebooks/
-│   ├── 01_activation_capture.ipynb
-│   ├── 02_layerwise_probes.ipynb
-│   ├── 03_activation_patching.ipynb
-│   ├── 04_feedback_path.ipynb
-│   ├── 05_persistence.ipynb
-│   └── 06_training_checkpoints.ipynb
-├── src/
-│   ├── models.py
-│   ├── prompts.py
-│   ├── activation_store.py
-│   ├── probes.py
-│   ├── patching.py
-│   ├── interventions.py
-│   └── metrics.py
-├── results/
-│   ├── figures/
-│   ├── causal_maps/
-│   └── negative_results/
-└── docs/
-    ├── hypothesis.md
-    ├── experimental_protocol.md
-    ├── reading-list.md
-    └── glossary.md
-```
+Code, configurations, protocols, gate decisions, and compact results live in Git; large
+activation tensors are content-addressed outside it. There is no `notebooks/` directory —
+every result comes from a versioned command.
+
+The directory layout and storage policy are defined once, in
+[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Sections 4.4 and 6.
 
 ---
 
 ## Near-term deliverables
 
-- A small, adversarial prompt dataset separating arousal from interpretation;
-- a reproducible activation-capture notebook;
-- layer-by-layer maps of threat, arousal, bodily state, and appraisal;
-- a causal patching experiment testing bodily feedback;
-- a persistence analysis across later tokens;
-- a training-checkpoint analysis;
-- a short report documenting both successful and failed interventions.
+The first target is Gate `G02`: a behavioral phenomenon strong enough to justify looking for a
+mechanism. Getting there needs the reproducible command-line platform, an adversarial stimulus
+set that separates arousal from interpretation, and a held-out replication.
+
+The experiment-by-experiment sequence and implementation backlog are in
+[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Sections 11 and 14.
 
 ---
 
