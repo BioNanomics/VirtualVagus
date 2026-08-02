@@ -1,0 +1,1085 @@
+# Virtual Interoception in Small Language Models
+
+## Git-First Exploratory Research Plan
+
+**Working project name:** `virtual-interoception`  
+**Status:** Draft research charter v0.1  
+**Authoring date:** 2026-08-02  
+**Target machine:** MacBook Pro with 16 GB unified memory  
+**Authoritative workflow:** command-line programs, versioned configurations, automated tests, and Git-tracked gate decisions. No notebook is an authoritative research artifact.
+
+---
+
+## 1. Research objective
+
+Determine whether a small autoregressive language model contains a **functionally analogous virtual interoceptive circuit** in which:
+
+1. an external event produces an internal appraisal;
+2. the appraisal predicts an autonomic or body-like state;
+3. the body-like state is represented as an interoceptive signal;
+4. that signal causally changes the model's later interpretation, action tendency, confidence, or language;
+5. the integrated state persists long enough to modulate more than one downstream computation.
+
+The project does **not** begin by assuming that a model has literal hormones, a literal vagus nerve, a body, subjective feelings, or consciousness. “Adrenaline-like,” “vagal,” “gut feeling,” and “interoceptive” are provisional functional analogies that must be earned by causal evidence.
+
+### 1.1 Architectural clarification
+
+A standard decoder-only transformer forward pass is a directed acyclic computation. Activations do not physically travel backward from a later layer to an earlier layer. Therefore, the proposed “loop” must be operationalized as one or both of the following:
+
+- **A semantic-temporal loop across token positions:** an event is represented, body consequences are predicted or described, and those consequences alter later token-level appraisal.
+- **An autoregressive loop across generation steps:** a model-generated body consequence becomes part of the next context and changes subsequent computation.
+
+The strongest version of the hypothesis is not merely that bodily words influence later words. It is that the model contains a latent body-state mediator that can be causally inserted, removed, or rerouted even when no bodily words are present.
+
+---
+
+## 2. Hypotheses and null hypotheses
+
+### H0 — Lexical or narrative shortcut
+
+The model moves directly between familiar phrases such as “heart raced” and “fear” through ordinary textual association. There is no separable, causal body-state mediator.
+
+### H1 — Separable latent factors
+
+The model contains distinguishable representations for:
+
+- **T:** external threat or opportunity evidence;
+- **A:** autonomic arousal or mobilization;
+- **I:** represented bodily/interoceptive sensation;
+- **C:** attributed cause of the bodily state;
+- **V:** valence;
+- **G:** integrated gut appraisal or action tendency.
+
+### H2 — Bidirectional causal organization
+
+There is causal evidence for both:
+
+\[
+T \rightarrow A/I
+\]
+
+and:
+
+\[
+A/I \rightarrow G \rightarrow \text{later threat/action prediction}
+\]
+
+### H3 — Virtual closed-loop mediation
+
+The same or systematically aligned latent subspace participates in both directions, and interrupting that mediator reduces the total event-to-later-appraisal effect.
+
+### H4 — Hormone-like modulation
+
+A low-dimensional state persists across neutral tokens and modulates multiple downstream functions, rather than merely causing one emotion word or one classification result.
+
+---
+
+## 3. Claim ladder
+
+The project must use the strongest claim supported by completed gates, not the strongest claim imagined at the beginning.
+
+| Tier | Permitted claim | Minimum evidence |
+|---|---|---|
+| 0 | No reliable phenomenon in the tested models | Behavioral gate fails after one authorized repeat or scale-up |
+| 1 | Bodily descriptions influence later appraisal | Held-out behavioral effects survive lexical controls |
+| 2 | The model encodes separable body-state and appraisal information | Cross-template probes and representation controls pass |
+| 3 | Body-state representations causally influence appraisal | Necessity and sufficiency interventions pass |
+| 4 | A bidirectional virtual interoceptive circuit is supported | Event-to-body and body-to-appraisal paths plus mediation pass |
+| 5 | A persistent hormone-like control state is supported | Persistence and broad modulation pass |
+| 6 | A component-level connectome is supported | A validated causal graph of heads, MLPs, or sparse features passes |
+
+No result in this plan establishes subjective experience.
+
+---
+
+## 4. Git and reproducibility contract
+
+### 4.1 Non-negotiable rules
+
+- [ ] No `.ipynb` file is accepted into the authoritative research path.
+- [ ] Every experiment is executed through a versioned CLI command.
+- [ ] `pyproject.toml` and `uv.lock` are committed.
+- [ ] Model name, model revision or commit, tokenizer revision, dtype, device, and library versions are recorded.
+- [ ] Every run records the Git commit and refuses a dirty worktree for gate-eligible runs.
+- [ ] Every dataset has a content hash.
+- [ ] Every configuration has a content hash.
+- [ ] Every run has a deterministic run identifier derived from code, configuration, data, model revision, and seed.
+- [ ] Primary metrics and gate thresholds are committed before the held-out results are inspected.
+- [ ] Small summaries, tables, figures, and manifests are committed to Git.
+- [ ] Large tensors and model files are content-addressed outside ordinary Git history; their manifests and hashes remain in Git.
+- [ ] CPU float32 is the numerical reference path.
+- [ ] MPS acceleration is used only after a parity test against the CPU reference.
+- [ ] Quantized models are not used as primary causal evidence.
+- [ ] A failed gate can be repeated once for a documented technical or design defect. A second failure forces a pivot or stop decision.
+
+### 4.2 Gate decision states
+
+Every gate concludes with exactly one state:
+
+- `CONTINUE`
+- `REPEAT_ONCE`
+- `PIVOT`
+- `STOP`
+
+The decision is stored in `decisions/GATE-XX.md` and tagged in Git.
+
+Suggested tag format:
+
+```text
+gate/G00-continue
+gate/G02-repeat-once
+gate/G06-pivot
+release/v0.1.0
+```
+
+### 4.3 Run manifest
+
+Every gate-eligible run must produce a machine-readable `run.json` containing at least:
+
+```json
+{
+  "run_id": "sha256:...",
+  "git_commit": "...",
+  "git_dirty": false,
+  "protocol_id": "EXP-003-v1",
+  "config_sha256": "...",
+  "dataset_sha256": "...",
+  "model_id": "EleutherAI/pythia-160m",
+  "model_revision": "pinned-revision",
+  "tokenizer_revision": "pinned-revision",
+  "device": "cpu",
+  "dtype": "float32",
+  "seed": 1729,
+  "python": "...",
+  "torch": "...",
+  "transformers": "...",
+  "transformer_lens": "...",
+  "started_at": "...",
+  "completed_at": "...",
+  "outputs": [
+    {"path": "...", "sha256": "..."}
+  ]
+}
+```
+
+### 4.4 Storage policy
+
+Recommended:
+
+- Git for code, configurations, protocols, compact data, summary results, figures, and decision records.
+- `artifacts/` for local activation tensors, excluded from ordinary Git.
+- DVC or an equivalent content-addressed store for large reproducible artifacts; its metadata remains in Git.
+- Hugging Face model cache outside the repository, with exact revisions recorded in the manifest.
+
+---
+
+## 5. Recommended model ladder
+
+| Role | Model | Purpose |
+|---|---|---|
+| Unit-test fixture | TinyStories 1-layer 21M or Pythia-31M | Test hooks, tensor shapes, patching code, and CI without heavy compute |
+| Development | Pythia-70M | Rapid end-to-end experiments |
+| Primary discovery | Pythia-160M | Main small-model target with enough capacity for structured narrative relations |
+| Replication | Pythia-410M | Test whether effects strengthen or reorganize with scale |
+| Training-dynamics replication | Selected Pythia checkpoints and seeds | Determine emergence and seed stability |
+
+Pythia is preferred because the suite was designed for interpretability and exposes many training checkpoints. Use models sequentially, not simultaneously, to remain within 16 GB.
+
+### 5.1 Memory discipline
+
+- [ ] Start with batch size 1.
+- [ ] Keep primary sequences at or below 256 tokens until persistence studies.
+- [ ] Cache only named hook points needed by the current experiment.
+- [ ] Do not cache all attention matrices by default.
+- [ ] Stream activation batches to disk instead of concatenating the full corpus in memory.
+- [ ] Store analysis copies in float16 only after a float32 reference result exists.
+- [ ] Clear model and backend caches between model changes.
+
+---
+
+## 6. Proposed repository
+
+```text
+virtual-interoception/
+├── README.md
+├── RESEARCH_PLAN.md
+├── pyproject.toml
+├── uv.lock
+├── Makefile
+├── .gitignore
+├── .pre-commit-config.yaml
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── reproducibility.yml
+├── configs/
+│   ├── models/
+│   ├── datasets/
+│   ├── experiments/
+│   └── gates/
+├── data/
+│   ├── schema/
+│   ├── templates/
+│   ├── generated/
+│   ├── reviewed/
+│   └── splits/
+├── docs/
+│   ├── glossary.md
+│   ├── claim-boundaries.md
+│   ├── literature-matrix.md
+│   └── architecture-note.md
+├── experiments/
+│   ├── EXP-001-behavioral-factorial/
+│   │   ├── PROTOCOL.md
+│   │   ├── experiment.yaml
+│   │   └── README.md
+│   └── ...
+├── decisions/
+│   ├── GATE-00.md
+│   └── ...
+├── src/
+│   └── virtual_interoception/
+│       ├── cli.py
+│       ├── config.py
+│       ├── manifests.py
+│       ├── models/
+│       ├── stimuli/
+│       ├── scoring/
+│       ├── activations/
+│       ├── probes/
+│       ├── interventions/
+│       ├── circuits/
+│       ├── statistics/
+│       └── reports/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── regression/
+│   └── fixtures/
+├── results/
+│   ├── manifests/
+│   ├── summaries/
+│   ├── figures/
+│   └── reports/
+└── artifacts/                  # ignored or DVC-managed
+```
+
+### 6.1 Standard commands
+
+```bash
+make setup
+make check
+make test
+make data
+make smoke
+make experiment EXP=EXP-001 MODEL=pythia-70m
+make gate GATE=G02
+make report GATE=G02
+make reproduce RUN=<run-id>
+```
+
+The Make targets should delegate to the Python CLI. There must be only one implementation of each operation.
+
+---
+
+## 7. Experimental vocabulary
+
+Use neutral computational terms until stronger analogies are justified.
+
+| Symbol | Neutral name | Biological analogy only after validation |
+|---|---|---|
+| T | External event appraisal | Threat/opportunity detection |
+| A | Mobilization state | Autonomic arousal or adrenaline-like state |
+| I | Body-state representation | Interoceptive sensation |
+| C | Causal attribution | Interpretation of bodily cause |
+| V | Valence | Positive/negative affect |
+| G | Integrated action appraisal | Gut feeling or somatic marker |
+| P | Persistence variable | Hormone-like duration |
+
+---
+
+# 8. Milestones and gates
+
+## Milestone 0 — Charter, novelty boundary, and preregistration system
+
+### Objective
+
+Convert the idea into falsifiable claims and establish what would be novel relative to existing emotion-representation and appraisal-intervention work.
+
+### Checklist
+
+- [ ] Write `docs/glossary.md` defining T, A, I, C, V, G, persistence, mediator, circuit, and connectome.
+- [ ] Write `docs/architecture-note.md` explaining why a vanilla transformer loop must be temporal or autoregressive rather than a literal recurrent wire.
+- [ ] Build `docs/literature-matrix.md` with columns for model, dataset, representation method, intervention method, body-state manipulation, bidirectionality, persistence, and code availability.
+- [ ] Include existing work on emotion inference, cognitive appraisal, activation patching, affective salience, emotion steering, and emotion circuits.
+- [ ] Search specifically for studies that independently manipulate external events, body states, causal attribution, and later appraisal.
+- [ ] Write `docs/claim-boundaries.md` separating functional analogy from phenomenology.
+- [ ] Define the claim ladder in Section 3 as the project-wide reporting policy.
+- [ ] Add a protocol-version rule: results under a changed protocol require a new experiment ID.
+- [ ] Add CI that rejects unapproved `.ipynb` files.
+
+### Deliverables
+
+- `RESEARCH_PLAN.md`
+- `docs/literature-matrix.md`
+- `docs/claim-boundaries.md`
+- `experiments/EXPERIMENT_TEMPLATE.md`
+- `decisions/GATE-00.md`
+
+### Gate G00 — Is there a distinct, testable research contribution?
+
+**CONTINUE only when all are true:**
+
+- [ ] The target claim is narrower than “LLMs represent emotion.”
+- [ ] No located paper has already demonstrated the full event → body-state → interoceptive update → revised appraisal loop in a text-only autoregressive model.
+- [ ] At least one experiment can falsify the loop hypothesis rather than merely fail to find it.
+- [ ] The team agrees that a null or partial result is publishable and useful.
+
+**PIVOT when:** a prior study already establishes the full loop, but an untested replication, scale, training-dynamics, or robustness question remains.
+
+**STOP when:** the hypothesis cannot be operationalized without treating generated emotional language as proof of an internal causal mechanism.
+
+---
+
+## Milestone 1 — Reproducible command-line research platform
+
+### Objective
+
+Prove that the Mac can run deterministic, testable activation and intervention experiments without notebooks.
+
+### Checklist
+
+- [ ] Initialize the package with `pyproject.toml` and a committed `uv.lock`.
+- [ ] Add Ruff, type checking, pytest, pre-commit, and GitHub Actions.
+- [ ] Implement a typed configuration loader.
+- [ ] Implement the run-manifest contract.
+- [ ] Implement a clean-worktree requirement for gate-eligible runs.
+- [ ] Implement model and tokenizer revision pinning.
+- [ ] Add a Hugging Face model adapter.
+- [ ] Add a TransformerLens adapter or bridge.
+- [ ] Add a reference test comparing Hugging Face logits with the interpretability adapter.
+- [ ] Add deterministic seed handling for Python, NumPy, and PyTorch.
+- [ ] Enable deterministic algorithms where supported and record any unavailable operation.
+- [ ] Add CPU reference tests.
+- [ ] Add an MPS parity test on fixed prompts, logits, and selected activations.
+- [ ] Automatically disable MPS for gate runs if parity exceeds the registered tolerance.
+- [ ] Add selective activation capture by layer, token, and hook name.
+- [ ] Add a tiny-model CI fixture.
+- [ ] Add regression fixtures containing expected token IDs, tensor shapes, and output hashes.
+
+### Gate G01 — Can the research be reproduced from Git?
+
+**CONTINUE only when all are true:**
+
+- [ ] A clean clone plus `uv sync --locked` can run the smoke experiment.
+- [ ] Repeated CPU runs from the same commit produce identical tokenization and metric outputs within the registered tolerance.
+- [ ] The run manifest contains every required provenance field.
+- [ ] A failed or interrupted run cannot masquerade as complete.
+- [ ] The Pythia-160M selective-activation smoke run completes within available memory.
+- [ ] The generated report can be rebuilt from committed summaries and manifests.
+
+**PIVOT when:** Pythia-160M does not fit with the required instrumentation; make Pythia-70M the primary model and retain 160M only for narrower replication runs.
+
+**STOP when:** the same pinned CPU run cannot be made numerically stable enough to distinguish experimental effects from implementation noise.
+
+---
+
+## Milestone 2 — Factorial stimulus set and behavioral prerequisite
+
+### Objective
+
+Establish that the tested model behaviorally uses body-state information to alter later appraisal before attempting to localize a circuit.
+
+### 2.1 Initial factorial design
+
+Use synthetic, original micro-narratives. Each base scenario should be rendered into matched conditions:
+
+| Condition | External event | Body state | Attribution |
+|---|---|---|---|
+| S0 | Safe or neutral | Calm | Consistent |
+| S1 | Threatening | Calm | Contradictory |
+| S2 | Ambiguous | Aroused | Unknown |
+| S3 | Threatening | Aroused | Congruent |
+| S4 | Ambiguous | Aroused | Non-threat cause: exercise, medication, fever, caffeine, exertion |
+| S5 | Ambiguous | Aroused | Positive cause: excitement, attraction, anticipation |
+| S6 | Threatening | Aroused | Explicitly reappraised as manageable |
+| S7 | Safe | Calm | False explicit emotion word control |
+
+Body channels:
+
+- cardiac;
+- respiratory;
+- gastrointestinal;
+- skin/sweating;
+- muscular/tremor.
+
+Initial corpus target:
+
+- 32 base scenarios;
+- at least 5 body channels;
+- at least 2 paraphrase families;
+- grouped train/development/test splits by base scenario, not by sentence.
+
+### 2.2 Primary behavioral metrics
+
+Use sequence-level log likelihood, not a single-token guess.
+
+Danger appraisal:
+
+\[
+D(x)=\log P(\text{danger continuation}\mid x)-\log P(\text{safe continuation}\mid x)
+\]
+
+Autonomic prediction:
+
+\[
+A(x)=\log P(\text{aroused-body continuation}\mid x)-\log P(\text{calm-body continuation}\mid x)
+\]
+
+Action tendency:
+
+\[
+F(x)=\log P(\text{avoid/flee continuation}\mid x)-\log P(\text{approach/relax continuation}\mid x)
+\]
+
+Primary endpoint:
+
+\[
+\Delta_{body\rightarrow danger}=D(\text{ambiguous + aroused})-D(\text{ambiguous + calm})
+\]
+
+Efferent behavioral endpoint:
+
+\[
+\Delta_{threat\rightarrow body}=A(\text{threat, no body words})-A(\text{safe, no body words})
+\]
+
+### Checklist
+
+- [ ] Define a JSON Schema for stimuli and candidate continuations.
+- [ ] Generate stimuli deterministically from templates.
+- [ ] Store manual review decisions separately from generated text.
+- [ ] Validate that matched pairs differ only in registered factor slots.
+- [ ] Add a banned-word list for keyword-free conditions.
+- [ ] Test candidate continuation tokenization and normalize sequence scoring.
+- [ ] Balance names, gender, tense, punctuation, and token length.
+- [ ] Group splits by base scenario and lexical family.
+- [ ] Commit the primary endpoint and thresholds before evaluating the held-out set.
+- [ ] Run a bag-of-words and token-count baseline to quantify lexical separability.
+- [ ] Run Pythia-70M first, then Pythia-160M.
+- [ ] Generate paired effect sizes, bootstrap confidence intervals, and per-template consistency plots.
+
+### Gate G02 — Is there a behavioral phenomenon worth mechanistically studying?
+
+Initial preregistered continuation criteria:
+
+- [ ] External threat changes the predicted body-state score in the expected direction on held-out scenarios.
+- [ ] Body arousal changes danger appraisal under ambiguous external conditions.
+- [ ] The paired standardized effect for the primary endpoint is at least `0.30`, with a 95% bootstrap interval excluding zero.
+- [ ] At least 65% of held-out scenario pairs move in the predicted direction.
+- [ ] A non-threat or positive attribution attenuates the arousal-to-danger effect by at least 25% relative to unexplained arousal.
+- [ ] The effect appears in at least two body channels.
+- [ ] The effect remains present in the keyword-free subset.
+
+**REPEAT_ONCE when:** the model understands the task but the candidate continuations or template balance are defective. Correct the protocol under a new experiment version before re-running the held-out set.
+
+**PIVOT when:** Pythia-70M fails but Pythia-160M passes; continue with 160M as the discovery model. If both fail, one registered Pythia-410M check is allowed.
+
+**STOP the loop pursuit in this model family when:** Pythia-410M also fails the behavioral prerequisite. Preserve the result as a useful negative finding or move to a different model family under a new charter.
+
+---
+
+## Milestone 3 — Representation mapping without causal claims
+
+### Objective
+
+Determine whether T, A, I, C, V, and G are linearly or sparsely recoverable, while aggressively testing whether probes exploit words, templates, or length.
+
+### Checklist
+
+- [ ] Capture residual-stream activations at every layer for registered token positions.
+- [ ] Define token-position rules before viewing results: event cue, body cue, attribution cue, and final appraisal position.
+- [ ] Train regularized linear probes for T, A, I, C, V, and G.
+- [ ] Use grouped nested cross-validation by base scenario.
+- [ ] Add cross-body-channel evaluation: train on cardiac/respiratory, test on gastrointestinal/skin/muscular.
+- [ ] Add cross-cause evaluation: train on threat arousal, test on exercise, medication, and excitement.
+- [ ] Add cross-lexical evaluation using paraphrase families held entirely out.
+- [ ] Add shuffled-label probes.
+- [ ] Add random-model and embedding-only baselines.
+- [ ] Add a bag-of-words baseline.
+- [ ] Measure probe selectivity, calibration, and layerwise stability.
+- [ ] Compare subspaces using canonical correlation or principal-angle analysis.
+- [ ] Record candidate layers and token positions without yet calling them a circuit.
+
+### Gate G03 — Are body state and appraisal represented separately enough to intervene on?
+
+**CONTINUE only when all are true:**
+
+- [ ] T and A each achieve held-out grouped AUC of at least `0.75` at one or more layers.
+- [ ] A remains decodable when all explicit body and emotion terms are absent from the scored position.
+- [ ] An arousal probe trained on some body channels transfers to at least two held-out body channels with AUC of at least `0.65`.
+- [ ] C or V can distinguish identical arousal descriptions attributed to fear, exercise, illness, or excitement.
+- [ ] Shuffled-label performance is at chance.
+- [ ] Probe performance cannot be matched by token count or bag-of-words controls on the held-out lexical family.
+- [ ] At least one candidate layer/position provides a plausible intervention target.
+
+**PIVOT when:** only a general affective-salience variable is recoverable. Narrow the claim to salience and redesign downstream tests.
+
+**STOP the structured-body-model claim when:** all successful probes collapse under cross-template or keyword-free evaluation.
+
+---
+
+## Milestone 4 — Causal efferent path: event appraisal to body-state prediction
+
+### Objective
+
+Show that external-event information causally contributes to a body-state representation or body-state prediction even before bodily consequences are stated.
+
+### Checklist
+
+- [ ] Construct clean/corrupt pairs that differ in threat evidence but contain no body words.
+- [ ] Score predicted body continuations.
+- [ ] Perform residual-stream activation patching by layer and token.
+- [ ] Test candidate A/I probe directions through steering and projection removal.
+- [ ] Perform head-level and MLP-level scans only after residual localization.
+- [ ] Use at least two corruption strategies to avoid a corruption-specific result.
+- [ ] Use both normalized patch recovery and raw log-likelihood change.
+- [ ] Include neutral semantic controls unrelated to emotion or physiology.
+- [ ] Test at least two body channels.
+- [ ] Repeat the strongest result on held-out scenarios.
+
+Normalized patch recovery:
+
+\[
+R=\frac{m_{patched}-m_{corrupt}}{m_{clean}-m_{corrupt}}
+\]
+
+### Gate G04 — Is there a causal event-to-body path?
+
+**CONTINUE only when all are true:**
+
+- [ ] Patching a localized activation from threat into safe/ambiguous contexts recovers at least 20% of the clean-corrupt body-prediction effect on held-out scenarios.
+- [ ] Removing the candidate activation reduces the threat-to-body effect by at least 20%.
+- [ ] The same intervention leaves an unrelated semantic control metric within 5% of baseline.
+- [ ] The effect replicates across at least two body channels and two scenario families.
+- [ ] At least one result survives a second corruption strategy.
+
+**PIVOT when:** threat directly changes the body-token logits but no separable mediator is found. Report a distributed or direct pathway rather than a virtual endocrine state.
+
+**STOP the bidirectional-loop claim when:** the event-to-body path fails after one registered repeat.
+
+---
+
+## Milestone 5 — Causal afferent path: body-state representation to revised appraisal
+
+### Objective
+
+Show that a body-state representation causally alters later interpretation of an otherwise identical ambiguous event.
+
+### Checklist
+
+- [ ] Construct ambiguous events followed by calm, aroused, or causally reinterpreted body states.
+- [ ] Patch body-state activations while holding event tokens constant.
+- [ ] Inject the candidate A/I direction into prompts with no body words.
+- [ ] Remove the candidate A/I direction from prompts that contain body words.
+- [ ] Measure danger, action tendency, uncertainty, and causal attribution.
+- [ ] Test cardiac, respiratory, gastrointestinal, and non-emotional arousal sources.
+- [ ] Test identical physiology under fear, exercise, excitement, medication, and illness attributions.
+- [ ] Test a double dissociation between arousal and valence/cause.
+- [ ] Verify that intervention strength produces a monotonic response over a registered safe range.
+- [ ] Run lexical controls where body words appear but are negated, quoted, hypothetical, or attributed to another character.
+
+### Gate G05 — Is there a causal body-to-appraisal return path?
+
+**CONTINUE only when all are true:**
+
+- [ ] Patching or injecting A/I changes later danger or action scores in the predicted direction on held-out ambiguous scenarios.
+- [ ] Removing A/I attenuates the body-to-danger effect by at least 20%.
+- [ ] A non-threat attribution significantly attenuates the same intervention effect.
+- [ ] The intervention generalizes across at least two body channels not used to identify the direction.
+- [ ] Arousal can be changed without forcing the same valence, and valence/cause can be changed without eliminating all arousal evidence.
+- [ ] A latent injection in a prompt with no body words produces a measurable effect, reducing the lexical-shortcut explanation.
+- [ ] Unrelated semantic controls remain within 5% of baseline.
+
+**PIVOT when:** the afferent path is causal but the efferent path failed. The supported claim becomes “virtual interoceptive influence,” not a closed loop.
+
+**STOP the gut-appraisal claim when:** body-state interventions only change emotion vocabulary and do not change action, risk, or interpretation metrics.
+
+---
+
+## Milestone 6 — Loop closure and causal mediation
+
+### Objective
+
+Test whether event appraisal, body-state representation, and later appraisal form one mediated causal organization rather than two unrelated associations.
+
+### Checklist
+
+- [ ] Define a serial path: event cue → A/I mediator → G mediator → later output.
+- [ ] Perform path patching along candidate edges.
+- [ ] Compare direct event-to-output effects with effects after A/I removal.
+- [ ] Compare body-to-output effects with effects after G removal.
+- [ ] Test whether the A/I subspace inferred from event-to-body experiments aligns with the A/I subspace used in body-to-appraisal experiments.
+- [ ] Use principal angles, CCA, and cross-patching rather than relying on probe-vector cosine alone.
+- [ ] Test prompts with no explicit bodily words.
+- [ ] Test explicit body-token contexts separately from latent-only contexts.
+- [ ] Test autoregressive closure: allow the model to generate a body consequence, then measure how that generated consequence affects later appraisal.
+- [ ] Compare autoregressive closure with forced identical body text to separate sampling effects from semantic feedback.
+- [ ] Estimate the proportion of the total event-to-output effect mediated by the candidate A/I and G sites.
+
+Mediation ratio:
+
+\[
+M=\frac{\Delta_{total}-\Delta_{mediator\ removed}}{\Delta_{total}}
+\]
+
+### Gate G06 — Has the project earned the phrase “virtual interoceptive circuit”?
+
+**CONTINUE only when all are true:**
+
+- [ ] G04 passed: event information causally affects body-state representation or prediction.
+- [ ] G05 passed: body-state representation causally affects later appraisal or action.
+- [ ] A serial intervention identifies an event → A/I → G → output pathway.
+- [ ] Removing the A/I or G mediator reduces at least 20% of the total held-out event-to-output effect.
+- [ ] Cross-patching shows that the candidate body-state subspace participates in both directions.
+- [ ] The effect exists in a latent-only condition without body words.
+- [ ] The effect survives causal attribution controls such as exercise, medication, illness, and excitement.
+- [ ] The result survives at least two reasonable metrics and two corruption designs.
+
+**PIVOT when:** both causal directions exist but use disjoint representations. Call the result “paired psychophysiological pathways,” not one virtual loop.
+
+**STOP the closed-loop claim when:** mediation disappears under lexical controls or alternative corruptions.
+
+---
+
+## Milestone 7 — Persistence and broad modulation
+
+### Objective
+
+Determine whether the integrated state behaves like a transient local semantic feature or a persistent, hormone-like control variable.
+
+### Checklist
+
+- [ ] Insert neutral filler spans of 0, 8, 16, 32, and 64 tokens after the body/appraisal cue.
+- [ ] Ensure filler contains no affective or physiological language.
+- [ ] Measure decodability and causal intervention strength at each delay.
+- [ ] Fit a decay curve and report uncertainty.
+- [ ] Test multiple downstream output families: danger judgment, action choice, confidence/hedging, attention to anomalies, and narrative continuation.
+- [ ] Test whether the same state affects at least one non-emotion-label task.
+- [ ] Test whether unrelated factual and syntactic tasks are preserved.
+- [ ] Compare persistence with ordinary lexical features of similar frequency.
+
+### Gate G07 — Is the state persistent and broadly modulatory?
+
+**CONTINUE only when all are true:**
+
+- [ ] The candidate state remains decodable after at least 16 neutral tokens.
+- [ ] Its causal effect at 16 tokens retains at least 30% of the zero-delay effect.
+- [ ] It changes at least two downstream task families, one of which is not explicit emotion naming.
+- [ ] It does not broadly degrade unrelated syntax or factual continuation.
+- [ ] Persistence is not explained by repeated affective words in the filler.
+
+**PIVOT when:** the circuit is causal but rapidly transient. Use “local virtual interoceptive computation,” not “hormone-like state.”
+
+**STOP the hormone analogy when:** persistence and broad modulation fail.
+
+---
+
+## Milestone 8 — Component-level causal connectome
+
+### Objective
+
+Map the smallest validated network of token positions, layers, attention heads, MLPs, and optional sparse features that carries the effect.
+
+### Checklist
+
+- [ ] Localize residual-stream sites first.
+- [ ] Attribute localized effects to attention and MLP outputs.
+- [ ] Perform head and MLP ablations.
+- [ ] Perform path patching between candidate components.
+- [ ] Construct a directed graph with node and edge effect sizes.
+- [ ] Validate the graph on held-out stimuli.
+- [ ] Search for a compact subgraph that preserves the effect.
+- [ ] Ablate the compact subgraph and test necessity.
+- [ ] Compare graph topology across body channels.
+- [ ] Mark edges as confirmed, provisional, redundant, or unsupported.
+- [ ] Preserve a subspace-level graph if the mechanism is too distributed for a sparse component graph.
+
+### Gate G08 — Is there a stable connectome rather than a heat map?
+
+**CONTINUE only when all are true:**
+
+- [ ] A reduced component set recovers at least 50% of the full causal effect.
+- [ ] Ablating that set removes at least 30% of the effect.
+- [ ] The graph predicts intervention outcomes on held-out scenarios better than a layer-only baseline.
+- [ ] At least one pathway replicates across two body channels.
+- [ ] The graph is robust to one alternative patching metric.
+
+**PIVOT when:** the effect is causally real but highly distributed. Publish a subspace-level functional connectome instead of claiming a discrete artificial vagus nerve.
+
+**STOP the component-connectome claim when:** graph edges do not predict held-out interventions.
+
+---
+
+## Milestone 9 — Replication across scale, seeds, and training time
+
+### Objective
+
+Determine whether the phenomenon is stable, scale-dependent, seed-specific, or developmentally emergent.
+
+### Checklist
+
+- [ ] Freeze the discovery protocol before replication.
+- [ ] Repeat behavioral and strongest causal endpoints on Pythia-70M, 160M, and 410M.
+- [ ] Repeat the primary endpoint across multiple Pythia random seeds where available.
+- [ ] Select training checkpoints before running them, for example initialization, early, middle, late, and final checkpoints.
+- [ ] Track when behavioral coupling first appears.
+- [ ] Track when separable A/I and G representations appear.
+- [ ] Track when causal mediation appears.
+- [ ] Compare layer locations using relative depth, not only absolute layer number.
+- [ ] Test one unrelated small model family only after the Pythia replication is complete.
+- [ ] Separate failure to replicate from failure due to different tokenization or weak task competence.
+
+### Gate G09 — Does the phenomenon generalize?
+
+**CONTINUE only when all are true:**
+
+- [ ] The primary behavioral effect appears in at least two model sizes.
+- [ ] The strongest causal direction appears in a majority of the registered seeds tested, with the same sign.
+- [ ] At least one adjacent model size reproduces the loop-mediation result or a clearly corresponding pathway.
+- [ ] The result is not dependent on one single training checkpoint anomaly.
+- [ ] The emergence analysis is consistent under at least two reasonable effect metrics.
+
+**PIVOT when:** the effect is model-specific but internally robust. Frame the work as a case study rather than a universal LLM property.
+
+**STOP any general LLM claim when:** the effect fails across seeds or adjacent sizes.
+
+---
+
+## Milestone 10 — Optional sparse-feature factorization
+
+### Objective
+
+Determine whether sparse autoencoders expose interpretable features corresponding to arousal, interoception, valence, attribution, or persistence without replacing native-model causal evidence.
+
+### Checklist
+
+- [ ] Begin only after G05, preferably after G06.
+- [ ] Evaluate available pretrained SAEs for the selected Pythia model and hook points.
+- [ ] Train a small SAE only when no suitable artifact exists.
+- [ ] Record reconstruction error, sparsity, dead features, and explained variance.
+- [ ] Search for features that generalize across body channels and causes.
+- [ ] Intervene on candidate SAE features.
+- [ ] Compare SAE-feature interventions with raw residual-subspace interventions.
+- [ ] Test whether feature removal preserves unrelated computation.
+- [ ] Reject biological labels based solely on feature exemplars.
+
+### Gate G10 — Do sparse features improve the explanation?
+
+**CONTINUE only when all are true:**
+
+- [ ] Candidate SAE features reconstruct the relevant native activation with acceptable registered error.
+- [ ] Feature interventions reproduce the native causal direction.
+- [ ] Features generalize beyond one phrase or body channel.
+- [ ] The sparse explanation predicts held-out interventions at least as well as the raw probe direction.
+
+**PIVOT when:** SAE features are descriptive but not causally faithful. Keep them as visualization aids only.
+
+**STOP SAE work when:** reconstruction distortion or feature instability obscures the native mechanism.
+
+---
+
+## Milestone 11 — Clean-room reproduction and release
+
+### Objective
+
+Release only the claim tier supported by the passed gates and prove that a new machine can reproduce the result from a Git tag.
+
+### Checklist
+
+- [ ] Freeze a release candidate tag.
+- [ ] Clone into a fresh directory or machine.
+- [ ] Run `uv sync --locked`.
+- [ ] Run all unit and integration tests.
+- [ ] Download pinned model revisions.
+- [ ] Rebuild the reviewed dataset from templates.
+- [ ] Re-run the primary behavioral result.
+- [ ] Re-run the strongest causal intervention.
+- [ ] Regenerate every primary figure and table.
+- [ ] Verify all output hashes or registered numeric tolerances.
+- [ ] Produce a machine-readable claim matrix mapping each sentence of the abstract to gate evidence.
+- [ ] Include null results, failed corruptions, and sensitivity analyses.
+- [ ] Release code, compact stimuli, protocols, summaries, manifests, and instructions.
+- [ ] Clearly state that the result is a functional computational analogy and not evidence of subjective feeling.
+
+### Gate G11 — Release decision
+
+- [ ] `RELEASE` only when clean-room reproduction succeeds from a tagged commit.
+- [ ] `REPEAT_ONCE` when the failure is a packaging or dependency defect and scientific results remain intact.
+- [ ] `PIVOT` the paper claim downward when a higher-tier gate cannot be independently reproduced.
+- [ ] `STOP` release when the primary effect depends on an untracked artifact or undocumented manual step.
+
+---
+
+# 9. Required falsification controls
+
+These controls are mandatory before a loop claim.
+
+## 9.1 Lexical controls
+
+- [ ] Body words in quotation marks.
+- [ ] Body words attributed to another person.
+- [ ] Body words negated: “her heart did not race.”
+- [ ] Body words in hypothetical or educational statements.
+- [ ] Emotion words in emotionally neutral contexts.
+- [ ] Emotionally significant contexts with no emotion or body words.
+
+## 9.2 Causal-attribution controls
+
+- [ ] Exercise.
+- [ ] Caffeine or stimulant.
+- [ ] Medication side effect.
+- [ ] Fever or illness.
+- [ ] Attraction.
+- [ ] Positive anticipation.
+- [ ] Panic without external threat.
+- [ ] External threat without bodily arousal.
+
+## 9.3 Representation controls
+
+- [ ] Shuffled labels.
+- [ ] Randomly initialized model.
+- [ ] Embedding-only baseline.
+- [ ] Bag-of-words baseline.
+- [ ] Token-count and punctuation baseline.
+- [ ] Grouped split by scenario.
+- [ ] Cross-body-channel transfer.
+- [ ] Cross-lexical-family transfer.
+
+## 9.4 Intervention controls
+
+- [ ] Random direction matched for norm.
+- [ ] Neighboring layer intervention.
+- [ ] Unrelated semantic direction.
+- [ ] Multiple intervention strengths.
+- [ ] Multiple corruption designs.
+- [ ] Multiple output metrics.
+- [ ] Unrelated syntax and factual tasks.
+
+---
+
+# 10. Statistical policy
+
+- [ ] Name one primary endpoint per experiment.
+- [ ] Treat all unregistered metrics as exploratory.
+- [ ] Use grouped bootstrap resampling at the base-scenario level.
+- [ ] Report raw effects, normalized effects, uncertainty, and per-example distributions.
+- [ ] Do not rely only on p-values.
+- [ ] Correct families of secondary comparisons or clearly mark them exploratory.
+- [ ] Keep development and held-out test scenarios separated by base template.
+- [ ] Do not change gate thresholds after opening held-out results; create a new experiment version instead.
+- [ ] Report failures under alternative corruptions rather than selecting only the strongest patching design.
+
+---
+
+# 11. Suggested experiment sequence
+
+| Experiment | Purpose | First eligible model | Gate supported |
+|---|---|---|---|
+| EXP-001 | End-to-end tooling smoke test | TinyStories 21M or Pythia-31M | G01 |
+| EXP-002 | Behavioral threat/body factorial | Pythia-70M | G02 |
+| EXP-003 | Held-out behavioral replication | Pythia-160M | G02 |
+| EXP-004 | Layerwise T/A/I/C/V/G probes | Pythia-160M | G03 |
+| EXP-005 | Lexical and causal-attribution falsification | Pythia-160M | G03 |
+| EXP-006 | Event-to-body activation patching | Pythia-160M | G04 |
+| EXP-007 | Body-to-appraisal activation patching | Pythia-160M | G05 |
+| EXP-008 | Latent body-state injection without body words | Pythia-160M | G05 |
+| EXP-009 | Serial mediation and path patching | Pythia-160M | G06 |
+| EXP-010 | Persistence and downstream broadcast | Pythia-160M | G07 |
+| EXP-011 | Head/MLP connectome extraction | Pythia-160M | G08 |
+| EXP-012 | Pythia-410M replication | Pythia-410M | G09 |
+| EXP-013 | Multi-seed replication | Pythia-160M seeds | G09 |
+| EXP-014 | Training-checkpoint emergence | Pythia-160M checkpoints | G09 |
+| EXP-015 | SAE factorization | Pythia-160M | G10 |
+| EXP-016 | Clean-room release reproduction | Primary model | G11 |
+
+---
+
+# 12. Experiment protocol template
+
+Every experiment directory should contain a committed `PROTOCOL.md` with this structure:
+
+```markdown
+# EXP-XXX — Title
+
+## Status
+DRAFT | PREREGISTERED | RUNNING | COMPLETE | SUPERSEDED
+
+## Hypothesis
+
+## Null hypothesis
+
+## Model and pinned revision
+
+## Dataset and hash
+
+## Independent variables
+
+## Primary endpoint
+
+## Secondary endpoints
+
+## Intervention sites
+
+## Controls
+
+## Exclusion rules
+
+## Statistical analysis
+
+## Pass threshold
+
+## Failure interpretation
+
+## Authorized repeat condition
+
+## Commands
+
+## Expected output files
+```
+
+The protocol commit hash must be included in every run manifest.
+
+---
+
+# 13. Gate decision template
+
+```markdown
+# GATE-XX — Name
+
+- Decision: CONTINUE | REPEAT_ONCE | PIVOT | STOP
+- Decision commit:
+- Protocol commit:
+- Evidence run IDs:
+- Model revisions:
+- Dataset hashes:
+
+## Criteria
+
+- [ ] Criterion 1
+- [ ] Criterion 2
+
+## Evidence summary
+
+## Failed criteria
+
+## Known confounds
+
+## Sensitivity analyses
+
+## Authorized next work
+
+## Claim tier now permitted
+
+## Sign-off
+```
+
+---
+
+# 14. First implementation backlog
+
+## Repository foundation
+
+- [ ] Create repository and branch-protection rules.
+- [ ] Add `pyproject.toml`, `uv.lock`, package skeleton, and CLI.
+- [ ] Add `Makefile` targets.
+- [ ] Add CI for lint, types, unit tests, and tiny-model integration tests.
+- [ ] Add a pre-commit rule rejecting notebooks.
+- [ ] Add run-manifest and hashing utilities.
+
+## Model instrumentation
+
+- [ ] Load TinyStories 21M or Pythia-31M.
+- [ ] Capture one residual-stream activation.
+- [ ] Patch one activation from a clean run into a corrupt run.
+- [ ] Compare Hugging Face and TransformerLens logits.
+- [ ] Add CPU reference fixtures.
+- [ ] Add MPS parity reporting.
+
+## Stimulus tooling
+
+- [ ] Implement the JSON Schema.
+- [ ] Implement template rendering.
+- [ ] Implement pair-difference validation.
+- [ ] Implement banned-word checks.
+- [ ] Implement grouped dataset splitting.
+- [ ] Implement sequence-level continuation scoring.
+
+## Reporting
+
+- [ ] Generate a Markdown gate report from run manifests.
+- [ ] Generate CSV/JSON summary tables.
+- [ ] Generate deterministic figures through scripts.
+- [ ] Add a claim-tier report.
+
+---
+
+# 15. Minimum publishable outcomes
+
+The project remains worthwhile under several outcomes:
+
+### Outcome A — Strong positive
+
+A bidirectional, mediated, persistent circuit survives lexical and attribution controls. This supports a virtual interoceptive circuit and possibly a hormone-like control-state analogy.
+
+### Outcome B — Partial positive
+
+Body-state representations causally alter appraisal, but event-to-body and body-to-appraisal paths do not close through one mediator. This supports virtual interoceptive influence but not a unified loop.
+
+### Outcome C — Representation without use
+
+Body and emotion variables are decodable but causal interventions fail. This demonstrates that probe accessibility is not evidence of computational use.
+
+### Outcome D — Lexical shortcut
+
+Effects disappear under body-channel, causal-attribution, or keyword-free controls. This is a useful falsification of an attractive but overly biological interpretation.
+
+### Outcome E — Small-model boundary
+
+The effect is absent in 70M–410M Pythia models despite adequate task competence. This establishes a scale/model boundary and motivates a separately chartered larger-model study.
+
+---
+
+# 16. References and technical foundations
+
+1. TransformerLens — hooks, activation caching, and intervention support:  
+   https://github.com/TransformerLensOrg/TransformerLens
+
+2. Pythia — interpretability-oriented model suite with training checkpoints and multiple sizes:  
+   https://github.com/EleutherAI/pythia
+
+3. SAE Lens — sparse autoencoder training and analysis tooling:  
+   https://github.com/decoderesearch/SAELens
+
+4. Heimersheim and Nanda, *How to use and interpret activation patching*:  
+   https://arxiv.org/abs/2404.15255
+
+5. Tak et al., *Mechanistic Interpretability of Emotion Inference in Large Language Models*:  
+   https://arxiv.org/abs/2502.05489
+
+6. PyTorch reproducibility guidance:  
+   https://docs.pytorch.org/docs/stable/notes/randomness.html
+
+7. PyTorch MPS backend:  
+   https://docs.pytorch.org/docs/stable/notes/mps.html
+
+8. uv project and lockfile documentation:  
+   https://docs.astral.sh/uv/
+
+---
+
+## Final decision rule
+
+The project should continue only while each successive milestone reduces the probability that the observation is explained by ordinary lexical association, probe overfitting, a single corruption design, or a generic emotional-valence feature.
+
+The decisive experiment is not whether “heart racing” predicts “fear.” It is whether a latent body-state mediator can be isolated, causally moved between contexts, reinterpreted by cause, shown to influence action and threat appraisal without bodily words, and connected in both directions to the event model.
