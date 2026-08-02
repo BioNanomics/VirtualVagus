@@ -104,15 +104,16 @@ signed.
 Risks to this gate's own conclusion, not to the research hypothesis:
 
 1. **Search coverage.** arXiv only; no ACL Anthology, PubMed, or psychology venues; no
-   citation-graph expansion from L01/L03; English only. The novelty claim is therefore
-   "no located work," not "no work."
+   citation-graph expansion from L01/L03; English only. No query targeted affective salience
+   as its own band, so the salience literature named by the Gate G03 `PIVOT` clause is not
+   represented in the matrix. The novelty claim is therefore "no located work," not "no work."
 2. **Abstract-level assessment.** Coverage judgements in Section 3 of the matrix were made
    from abstracts and metadata. A full-text pass on L01, L03, L05, L06, and L10 could
    reclassify a cell — most plausibly the persistence column for L05 and L06.
-3. **Moving target.** L02–L07, L10–L12, L15, and L18 are all 2025 or 2026 work — including
-   L12, an emotion-circuits paper directly adjacent to the boundary. The novelty boundary can
-   be occupied while this project runs; Section 7 of the matrix requires re-opening this gate
-   if it is.
+3. **Moving target.** L02–L07, L10–L12, L15, and L18 are all 2025 or 2026 work. The matrix
+   names L03 as the closest prior on this project's model scale. The novelty boundary can be
+   occupied while this project runs; Section 7 of the matrix requires re-opening this gate if
+   it is.
 4. **Construct risk.** A and I may prove empirically inseparable, collapsing the loop to a
    single body-state variable. This weakens the framing but not the gate: the glossary already
    requires reporting a fused variable if no experiment separates them.

@@ -15,14 +15,16 @@ allowlist=".github/notebook-allowlist.txt"
 violations=""
 
 # Tracked, plus untracked-and-not-ignored, matched case-insensitively so that
-# .IPYNB and .Ipynb cannot slip through. A notebook that is deliberately
-# gitignored is exempt: it is not in the research path.
-notebooks="$(
-	{
-		git ls-files -- ':(icase)*.ipynb'
-		git ls-files --others --exclude-standard -- ':(icase)*.ipynb'
-	} | sort -u
-)"
+# .IPYNB and .Ipynb cannot slip through. A gitignored notebook is outside the
+# repository and is not checked (RESEARCH_PLAN.md section 4.1).
+#
+# Scanned in two separate assignments, not one pipeline: under `pipefail` a
+# brace group reports only its LAST command's status, so a failing first scan
+# would pass silently. core.quotePath=false keeps non-ASCII paths byte-exact so
+# that an allowlist entry can match them.
+tracked="$(git -c core.quotePath=false ls-files -- ':(icase)*.ipynb')"
+untracked="$(git -c core.quotePath=false ls-files --others --exclude-standard -- ':(icase)*.ipynb')"
+notebooks="$(printf '%s\n%s\n' "$tracked" "$untracked" | sort -u)"
 
 while IFS= read -r notebook; do
 	[ -n "$notebook" ] || continue

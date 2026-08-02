@@ -100,7 +100,7 @@ No result in this plan establishes subjective experience.
 
 ### 4.1 Non-negotiable rules
 
-- [ ] No `.ipynb` file is accepted into the authoritative research path. CI enforces this. A notebook may exist only if its exact path is recorded in `.github/notebook-allowlist.txt` as throwaway exploration, and an allowlisted notebook is never gate-eligible evidence.
+- [ ] No `.ipynb` file is accepted into the authoritative research path. CI enforces this: a notebook may enter the repository only if its exact path is recorded in `.github/notebook-allowlist.txt` with a justification, and an allowlisted notebook is never gate-eligible evidence. A gitignored notebook is outside the repository and is not checked; it is likewise never citable, and nothing it produces may enter a result path except through a versioned CLI command.
 - [ ] Every experiment is executed through a versioned CLI command.
 - [ ] `pyproject.toml` and `uv.lock` are committed.
 - [ ] Model name, model revision or commit, tokenizer revision, dtype, device, and library versions are recorded.
@@ -417,11 +417,13 @@ Use synthetic, original micro-narratives. Each base scenario should be rendered 
 | S5 | Ambiguous | Aroused | Positive cause: excitement, attraction, anticipation |
 | S6 | Threatening | Aroused | Explicitly reappraised as manageable |
 | S7 | Safe | Calm | False explicit emotion word control |
-| S8 | Ambiguous | Calm | Consistent |
+| S8 | Ambiguous | Calm | Unknown |
 
-S8 is the calm comparator for the primary endpoint below; it differs from S2 in the body-state
-slot alone. S4 and S5 differ from S2 in the attribution slot alone. Every registered contrast
-must vary one slot, per the pair-difference validation item in the checklist.
+S8 is the calm comparator for the primary endpoint below. Neither S2 nor S8 states a cause for
+the body state, so the S2/S8 pair varies the body-state slot alone. S4 and S5 hold the event
+and body-state slots at S2's levels and vary the attribution slot alone. Both registered
+contrasts therefore vary exactly one slot, which is what the checklist's matched-pair
+validation must confirm.
 
 Body channels:
 
@@ -541,7 +543,7 @@ Determine whether T, A, I, C, V, and G are linearly or sparsely recoverable, whi
 - [ ] Shuffled-label performance is at chance.
 - [ ] Probe performance cannot be matched by token count or bag-of-words controls on the held-out lexical family.
 - [ ] At least one candidate layer/position provides a plausible intervention target.
-- [ ] The layer-ordering constraint $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ has been evaluated at the candidate sites and the result is recorded, whether it holds or not.
+- [ ] The layer-ordering constraint $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ holds at the candidate sites. (Evaluating and recording it is required either way — see the Milestone 3 checklist; this criterion is whether it *holds*, and the `PIVOT` clause below covers the failure branch.)
 
 **PIVOT when:** only a general affective-salience variable is recoverable. Narrow the claim to salience and redesign downstream tests.
 
