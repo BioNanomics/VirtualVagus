@@ -91,6 +91,10 @@ def substitute(text: str, scenario: dict[str, Any]) -> str:
     obj = scenario["object_pron"]
     possessive = scenario["possessive"]
     reflexive = {"her": "herself", "him": "himself", "them": "themselves"}[obj]
+    # Singular "they" takes plural agreement. Rendering "{subject} was" produced
+    # "they was in danger", and the likelihood a model assigns to a grammatical
+    # error is not a measurement of appraisal.
+    was = "were" if subject == "they" else "was"
 
     return (
         text.replace("{Name}", scenario["name"])
@@ -102,6 +106,8 @@ def substitute(text: str, scenario: dict[str, Any]) -> str:
         .replace("{object}", obj)
         .replace("{Possessive}", possessive.capitalize())
         .replace("{possessive}", possessive)
+        .replace("{Was}", was.capitalize())
+        .replace("{was}", was)
     )
 
 

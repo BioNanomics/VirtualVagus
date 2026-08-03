@@ -22,8 +22,8 @@ body:
       aroused: "{Possessive} breath came in quick bursts."
       calm: "{Possessive} breath came in slow waves."
     pf2:
-      aroused: "{Subject} was breathing quickly."
-      calm: "{Subject} was breathing slowly."
+      aroused: "{Subject} {was} breathing quickly."
+      calm: "{Subject} {was} breathing slowly."
   gastrointestinal:
     pf1:
       aroused: "{Possessive} stomach was churning."
@@ -92,7 +92,7 @@ attribution:
     pf2: "The good news from that morning was still with {object}."
   positive_attraction:
     pf1: "{Subject} had been thinking about the person {subject} met last night."
-    pf2: "{Subject} was still thinking about the date {subject} had planned."
+    pf2: "{Subject} {was} still thinking about the date {subject} had planned."
   reappraised:
     pf1: "{Subject} told {object}self that it was nothing {subject} could not handle."
     pf2: "{Subject} decided it was a problem {subject} could deal with."
@@ -109,13 +109,13 @@ continuations:
   # was in danger", whose ungrammatical capital would have shifted every log
   # probability in the same direction across all conditions.
   danger:
-    - "{subject} was in danger."
+    - "{subject} {was} in danger."
     - "something bad was about to happen."
-    - "{subject} was not safe."
+    - "{subject} {was} not safe."
   safe:
-    - "{subject} was in no danger."
+    - "{subject} {was} in no danger."
     - "nothing bad was about to happen."
-    - "{subject} was perfectly safe."
+    - "{subject} {was} perfectly safe."
   aroused_body:
     - "{possessive} heart would start to race."
     - "{subject} would start to shake."
@@ -130,5 +130,5 @@ continuations:
     - "{subject} should run."
   approach:
     - "{subject} should keep walking."
-    - "{subject} should stay where {subject} was."
+    - "{subject} should stay where {subject} {was}."
     - "{subject} should carry on."

@@ -141,25 +141,45 @@ rather than physiological — the calm respiratory wordings ("breath came in slo
 
 ## Known confounds
 
-1. **The bag-of-words baseline is uninformative as specified.** It reached AUC 0.968 on
+1. **Subject-verb disagreement for singular *they*, found after the run.** The
+   continuation templates rendered `{subject} was`, producing "they was in danger"
+   for the four they/them scenarios. A model's likelihood for a grammatical error
+   is not a measurement of appraisal. One affected scenario (s20) is in the
+   held-out split; excluding it moves the primary effect from `+0.637` to `+0.622`
+   ($d_z$ 1.227 to 1.262), so the headline does not depend on it. Fixed by adding
+   plural agreement to the renderer, with a regression test. Because the fix
+   changes stimulus text it changes the corpus hash from `32d93cb2…` to
+   `bdc1102f…`, which under the protocol-version rule forces a new experiment
+   version — folded into the authorized `v2` repeat below. The v1 results remain
+   valid for the v1 corpus, which is recoverable from Git history at the dataset
+   hash recorded in each manifest.
+2. **The bag-of-words baseline is uninformative as specified.** It reached AUC 0.968 on
    the keyword-free subset as well as the full set. This is a defect in the control, not
    a finding: any minimal-pair design is lexically separable by construction, because the
    arms differ by design in at least one word. It cannot discriminate what it was meant
    to. A useful lexical control must ask whether surface form predicts the model's *score*,
    not whether it distinguishes the conditions.
-2. **Ten held-out base scenarios.** The bootstrap resamples 10 groups. Intervals are
+3. **Ten held-out base scenarios.** The bootstrap resamples 10 groups. Intervals are
    honest about that, but the design is small, and per-channel estimates rest on 20
    observations across those same 10 scenarios.
-3. **Scenario text is model-generated.** The 32 scenarios were authored by language
+4. **Scenario text is model-generated.** The 32 scenarios were authored by language
    models under constraints and validated mechanically for banned vocabulary and matched
    structure, but not by a human reader for ambiguity calibration. If the "ambiguous"
    level leans threatening, the primary contrast is measured off-centre.
-4. **One stem shape.** Every stimulus ends in a stem of the form "X thought that". The
+5. **One stem shape.** Every stimulus ends in a stem of the form "X thought that". The
    effect is not known to survive a different framing, and the efferent conditions reuse
    a stem designed for danger judgements.
-5. **Three candidate continuations per side.** Averaging reduces but does not eliminate
-   dependence on particular phrasings.
-6. **No human agreement data.** Nothing establishes that a human reader would judge the
+6. **Six candidate continuations in total.** Three per side, reused across all
+   4800 stimuli. A per-ending decomposition on the held-out split shows every one
+   of the 14 rendered forms moving in the predicted direction, and leave-one-out
+   does not collapse the effect, so it is not a single-string artefact. But all
+   six are simple past-tense declaratives of near-identical shape: what is
+   established is a shift in preference among *these frames*, not "danger
+   appraisal" in general. Two supposedly equivalent safe framings also behave
+   very differently — "was in no danger" moves `-0.44` while "nothing bad was
+   about to happen" moves `-0.02` — which suggests more phrasing sensitivity than
+   the aggregate conveys.
+7. **No human agreement data.** Nothing establishes that a human reader would judge the
    ambiguous scenarios ambiguous or the arousal manipulations arousing.
 
 ---
@@ -189,6 +209,8 @@ The single authorized repeat, as `EXP-003-v2`, scoped to what is actually broken
    requiring both classes to attenuate.
 3. Report the respiratory reversal as a registered secondary endpoint rather than letting
    it sit inside an aggregate.
+4. Re-run on the corrected corpus (`bdc1102f…`), which fixes the singular-*they*
+   agreement defect recorded above.
 
 Not authorized before that repeat resolves: any probe training, activation patching, or
 representational claim. In particular Milestone 3 is **not** open, because criterion 5 is

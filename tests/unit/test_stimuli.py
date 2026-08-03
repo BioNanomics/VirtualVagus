@@ -179,3 +179,21 @@ def test_token_count_baseline_detects_a_length_confound() -> None:
     labels = [1] * 10 + [0] * 10
     groups = [f"g{i}" for i in range(20)]
     assert token_count_separability(texts, labels, groups).score > 0.9
+
+
+def test_singular_they_takes_plural_agreement(corpus: list[dict]) -> None:
+    """ "they was" is a grammatical error, and a model's likelihood for one is not
+    a measurement of appraisal. Caught only by reading rendered output, so it is
+    pinned here."""
+    bad = ("they was", "They was", "them was")
+    for stim in corpus:
+        texts = [stim["prompt"], *(c for v in stim["continuations"].values() for c in v)]
+        for text in texts:
+            for phrase in bad:
+                assert phrase not in text, f"{stim['stimulus_id']}: {text!r}"
+
+
+def test_they_scenarios_render_plural_verbs(corpus: list[dict]) -> None:
+    they = [s for s in corpus if s["base_scenario"] == "s04" and s["condition"] == "S2"]
+    assert they, "expected a they/them scenario in the corpus"
+    assert any("they were in danger." in s["continuations"]["danger"] for s in they)
