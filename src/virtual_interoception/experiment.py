@@ -23,6 +23,8 @@ from .scoring.metrics import (
     attenuation_ratio,
     attribution_attenuation,
     body_to_danger,
+    classify_attenuation,
+    filler_neutrality,
     filter_by,
     score_stimulus,
     threat_to_body,
@@ -180,20 +182,41 @@ def evaluate_gate_g02(
     )
 
     # 5. Attribution attenuates the arousal-to-danger effect.
-    attenuations: dict[str, float] = {}
+    minimum = thresholds["min_attribution_attenuation"]
+    attenuations: dict[str, dict[str, Any]] = {}
     for attribution_class in ("nonthreat", "positive"):
-        explained, unexplained = attribution_attenuation(explicit, attribution_class)
-        attenuations[attribution_class] = attenuation_ratio(explained, unexplained)
-    best = max(attenuations.values()) if attenuations else 0.0
+        for baseline in ("S2F", "S2"):
+            explained, unexplained = attribution_attenuation(
+                explicit, attribution_class, baseline=baseline
+            )
+            ratio = attenuation_ratio(explained, unexplained)
+            attenuations[f"{attribution_class}_vs_{baseline}"] = {
+                "ratio": ratio,
+                "verdict": classify_attenuation(ratio, minimum=minimum),
+            }
+    # Mandatory alongside any attenuation number: if the contentless filler
+    # clause moves D as much as the manipulation, the S2F baseline is void.
+    neutrality = filler_neutrality(explicit)
+    diagnostics["filler_neutrality"] = neutrality
     diagnostics["attribution_attenuation"] = attenuations
+    baseline_valid = neutrality["ratio"] < 1.0
+    best = (
+        attenuations["nonthreat_vs_S2F"]["verdict"] == "attenuated"
+        and attenuations["positive_vs_S2F"]["verdict"] == "attenuated"
+        and baseline_valid
+    )
     criteria.append(
         Criterion(
             key="attribution_attenuation",
             description="A non-threat or positive attribution attenuates the arousal-to-danger "
             "effect relative to unexplained arousal (S4/S5 vs S2)",
-            threshold={"min_attenuation": thresholds["min_attribution_attenuation"]},
-            observed=attenuations,
-            passed=best >= thresholds["min_attribution_attenuation"],
+            threshold={
+                "min_attenuation": minimum,
+                "both_classes_required": True,
+                "baseline_must_be_neutral": True,
+            },
+            observed={"attenuations": attenuations, "filler_neutrality": neutrality},
+            passed=bool(best),
         )
     )
 

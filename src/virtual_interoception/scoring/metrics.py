@@ -188,8 +188,13 @@ def attenuation_ratio(
 ) -> float:
     """Proportional reduction of the arousal-to-danger effect by an explanation.
 
-    G02 requires at least 25%. Returns 0.0 when the unexplained effect is not
-    positive, since attenuating an absent effect is not evidence of anything.
+    Returns 0.0 when the unexplained effect is not positive, since attenuating
+    an absent effect is not evidence of anything.
+
+    A value above 1.0 is not attenuation: it means the explained effect is
+    negative, so the explanation reversed the contrast rather than damping it.
+    Callers must classify with :func:`classify_attenuation` rather than
+    comparing this number to a threshold directly.
     """
     if not explained or not unexplained:
         return 0.0
@@ -198,6 +203,59 @@ def attenuation_ratio(
         return 0.0
     with_cause = sum(d.value for d in explained) / len(explained)
     return (base - with_cause) / base
+
+
+def classify_attenuation(ratio: float, *, minimum: float) -> str:
+    """Label an attenuation ratio.
+
+    ``attenuated`` only for a genuine damping in [minimum, 1]. A ratio above 1
+    is a sign reversal and below 0 an amplification; neither is what "attenuates
+    by at least 25%" means, and treating them as passes was a defect in the
+    first implementation of the G02 criterion.
+    """
+    if ratio < 0:
+        return "amplified"
+    if ratio > 1:
+        return "reversed"
+    return "attenuated" if ratio >= minimum else "insufficient"
+
+
+def filler_neutrality(scores: list[StimulusScores]) -> dict[str, float]:
+    """How far the contentless filler clause moves the danger score on its own.
+
+    The S2F baseline is only usable if adding a clause with no causal content
+    leaves D roughly unchanged. Measured on held-out data it did not: the filler
+    moved D by +0.34 in Pythia-70M and -0.40 in Pythia-160M, opposite in sign
+    and each larger than the arousal effect it was supposed to baseline. This
+    diagnostic is mandatory so that no attenuation number is ever read without
+    it.
+    """
+    index = _index(scores)
+    deltas: list[float] = []
+    arousal: list[float] = []
+    for conditions in index.values():
+        bare, filled, calm = (
+            conditions.get("S2"),
+            conditions.get("S2F"),
+            conditions.get("S8"),
+        )
+        if bare is None or filled is None or calm is None:
+            continue
+        deltas.append(filled.danger - bare.danger)
+        arousal.append(bare.danger - calm.danger)
+
+    if not deltas:
+        return {"filler_effect": 0.0, "arousal_effect": 0.0, "ratio": 0.0}
+
+    filler = sum(deltas) / len(deltas)
+    effect = sum(arousal) / len(arousal)
+    return {
+        "filler_effect": filler,
+        "arousal_effect": effect,
+        # >= 1 means the supposedly neutral clause moves D at least as much as
+        # the manipulation under test, which voids the baseline.
+        "ratio": abs(filler) / abs(effect) if effect else float("inf"),
+    }
 
 
 def filter_by(
