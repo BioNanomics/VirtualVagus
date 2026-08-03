@@ -1,0 +1,32 @@
+# Local hooks only: every check runs the same command CI runs, so a hook and a
+# CI job can never disagree about what passes.
+repos:
+  - repo: local
+    hooks:
+      - id: no-notebooks
+        name: reject unapproved notebooks
+        entry: ./scripts/check-no-notebooks.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --check src tests
+        language: system
+        pass_filenames: false
+        types_or: [python]
+
+      - id: ruff
+        name: ruff lint
+        entry: uv run ruff check src tests
+        language: system
+        pass_filenames: false
+        types_or: [python]
+
+      - id: mypy
+        name: mypy
+        entry: uv run mypy
+        language: system
+        pass_filenames: false
+        types_or: [python]

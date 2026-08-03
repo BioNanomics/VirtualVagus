@@ -317,6 +317,56 @@ def run_experiment(
     typer.echo(f"summary: {summary_path}")
 
 
+@app.command("report")
+def report(
+    gate: Annotated[str, typer.Option(help="Gate id, e.g. G02")] = "G02",
+    out: Annotated[Path, typer.Option()] = REPO / "results" / "reports" / "G02.md",
+) -> None:
+    """Rebuild a gate report from committed summaries and manifests only.
+
+    Reads nothing but files already in Git, so the report is reproducible from a
+    clean clone without re-running any model (Gate G01).
+    """
+    from .manifests import is_complete, load_manifest
+
+    summaries = sorted((REPO / "results" / "summaries").glob("*/*/summary.json"))
+    if not summaries:
+        typer.echo("no committed summaries found", err=True)
+        raise typer.Exit(code=1)
+
+    lines = [f"# Gate {gate} report", ""]
+    lines.append("Rebuilt from committed summaries and manifests. No model was run.")
+    lines.append("")
+
+    for path in summaries:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        protocol = data["protocol_id"]
+        manifest_path = REPO / "results" / "manifests" / protocol / data["split"] / "run.json"
+        manifest = load_manifest(manifest_path) if manifest_path.exists() else {}
+        usable = is_complete(manifest) and not manifest.get("git_dirty", True)
+
+        lines.append(f"## {protocol} — {data['model_id']} — split `{data['split']}`")
+        lines.append("")
+        lines.append(f"- stimuli scored: {data['n_stimuli']}")
+        lines.append(f"- run id: `{manifest.get('run_id', 'n/a')}`")
+        lines.append(f"- git commit: `{manifest.get('git_commit', 'n/a')}`")
+        lines.append(f"- manifest status: {manifest.get('status', 'MISSING')}")
+        lines.append(
+            f"- **gate-eligible evidence: {'yes' if usable else 'NO'}**"
+            + ("" if usable else " (incomplete manifest or dirty worktree)")
+        )
+        lines.append("")
+        lines.append("| Criterion | Verdict |")
+        lines.append("|---|---|")
+        for criterion in data["criteria"]:
+            lines.append(f"| {criterion['key']} | {'PASS' if criterion['passed'] else 'FAIL'} |")
+        lines.append("")
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    typer.echo(f"wrote {out} from {len(summaries)} committed summaries")
+
+
 def main() -> None:  # pragma: no cover
     sys.exit(app())
 

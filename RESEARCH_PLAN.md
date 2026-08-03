@@ -100,21 +100,21 @@ No result in this plan establishes subjective experience.
 
 ### 4.1 Non-negotiable rules
 
-- [ ] No `.ipynb` file is accepted into the authoritative research path. CI enforces this: a notebook may enter the repository only if its exact path is recorded in `.github/notebook-allowlist.txt` with a justification, and an allowlisted notebook is never gate-eligible evidence. A gitignored notebook is outside the repository and is not checked; it is likewise never citable, and nothing it produces may enter a result path except through a versioned CLI command.
-- [ ] Every experiment is executed through a versioned CLI command.
-- [ ] `pyproject.toml` and `uv.lock` are committed.
-- [ ] Model name, model revision or commit, tokenizer revision, dtype, device, and library versions are recorded.
-- [ ] Every run records the Git commit and refuses a dirty worktree for gate-eligible runs.
-- [ ] Every dataset has a content hash.
-- [ ] Every configuration has a content hash.
-- [ ] Every run has a deterministic run identifier derived from code, configuration, data, model revision, and seed.
-- [ ] Primary metrics and gate thresholds are committed before the held-out results are inspected.
-- [ ] Small summaries, tables, figures, and manifests are committed to Git.
+- [x] No `.ipynb` file is accepted into the authoritative research path. CI enforces this: a notebook may enter the repository only if its exact path is recorded in `.github/notebook-allowlist.txt` with a justification, and an allowlisted notebook is never gate-eligible evidence. A gitignored notebook is outside the repository and is not checked; it is likewise never citable, and nothing it produces may enter a result path except through a versioned CLI command.
+- [x] Every experiment is executed through a versioned CLI command.
+- [x] `pyproject.toml` and `uv.lock` are committed.
+- [x] Model name, model revision or commit, tokenizer revision, dtype, device, and library versions are recorded.
+- [x] Every run records the Git commit and refuses a dirty worktree for gate-eligible runs.
+- [x] Every dataset has a content hash.
+- [x] Every configuration has a content hash.
+- [x] Every run has a deterministic run identifier derived from code, configuration, data, model revision, and seed.
+- [x] Primary metrics and gate thresholds are committed before the held-out results are inspected.
+- [x] Small summaries, tables, figures, and manifests are committed to Git.
 - [ ] Large tensors and model files are content-addressed outside ordinary Git history; their manifests and hashes remain in Git.
-- [ ] CPU float32 is the numerical reference path.
-- [ ] MPS acceleration is used only after a parity test against the CPU reference.
-- [ ] Quantized models are not used as primary causal evidence.
-- [ ] A failed gate can be repeated once for a documented technical or design defect. A second failure forces a pivot or stop decision.
+- [x] CPU float32 is the numerical reference path.
+- [x] MPS acceleration is used only after a parity test against the CPU reference.
+- [x] Quantized models are not used as primary causal evidence.
+- [x] A failed gate can be repeated once for a documented technical or design defect. A second failure forces a pivot or stop decision.
 
 ### 4.2 Gate decision states
 
@@ -361,35 +361,35 @@ Prove that the Mac can run deterministic, testable activation and intervention e
 
 ### Checklist
 
-- [ ] Initialize the package with `pyproject.toml` and a committed `uv.lock`.
-- [ ] Add Ruff, type checking, pytest, pre-commit, and GitHub Actions.
-- [ ] Implement a typed configuration loader.
-- [ ] Implement the run-manifest contract.
-- [ ] Implement a clean-worktree requirement for gate-eligible runs.
-- [ ] Implement model and tokenizer revision pinning.
-- [ ] Add a Hugging Face model adapter.
-- [ ] Add a TransformerLens adapter or bridge.
-- [ ] Add a reference test comparing Hugging Face logits with the interpretability adapter.
-- [ ] Add deterministic seed handling for Python, NumPy, and PyTorch.
-- [ ] Enable deterministic algorithms where supported and record any unavailable operation.
-- [ ] Add CPU reference tests.
-- [ ] Add an MPS parity test on fixed prompts, logits, and selected activations.
-- [ ] Automatically disable MPS for gate runs if parity exceeds the registered tolerance.
-- [ ] Add selective activation capture by layer, token, and hook name.
-- [ ] Add a tiny-model CI fixture.
-- [ ] Add regression fixtures containing expected token IDs, tensor shapes, and output hashes.
-- [ ] Index every patch by `(layer, position)` and assert in a regression fixture that a patch whose source position is after its target position fails as a coding error rather than returning a null result ([architecture-note.md §4.2](docs/architecture-note.md#42-the-position-ordering-constraint)).
+- [x] Initialize the package with `pyproject.toml` and a committed `uv.lock`.
+- [x] Add Ruff, type checking, pytest, pre-commit, and GitHub Actions.
+- [x] Implement a typed configuration loader.
+- [x] Implement the run-manifest contract.
+- [x] Implement a clean-worktree requirement for gate-eligible runs.
+- [x] Implement model and tokenizer revision pinning.
+- [x] Add a Hugging Face model adapter.
+- [x] Add a TransformerLens adapter or bridge.
+- [x] Add a reference test comparing Hugging Face logits with the interpretability adapter.
+- [x] Add deterministic seed handling for Python, NumPy, and PyTorch.
+- [x] Enable deterministic algorithms where supported and record any unavailable operation.
+- [x] Add CPU reference tests.
+- [x] Add an MPS parity test on fixed prompts, logits, and selected activations.
+- [x] Automatically disable MPS for gate runs if parity exceeds the registered tolerance.
+- [x] Add selective activation capture by layer, token, and hook name.
+- [x] Add a tiny-model CI fixture.
+- [x] Add regression fixtures containing expected token IDs, tensor shapes, and output hashes.
+- [x] Index every patch by `(layer, position)` and assert in a regression fixture that a patch whose source position is after its target position fails as a coding error rather than returning a null result ([architecture-note.md §4.2](docs/architecture-note.md#42-the-position-ordering-constraint)).
 
 ### Gate G01 — Can the research be reproduced from Git?
 
 **CONTINUE only when all are true:**
 
-- [ ] A clean clone plus `uv sync --locked` can run the smoke experiment.
-- [ ] Repeated CPU runs from the same commit produce identical tokenization and metric outputs within the registered tolerance.
-- [ ] The run manifest contains every required provenance field.
-- [ ] A failed or interrupted run cannot masquerade as complete.
-- [ ] The Pythia-160M selective-activation smoke run completes within available memory.
-- [ ] The generated report can be rebuilt from committed summaries and manifests.
+- [x] A clean clone plus `uv sync --locked` can run the smoke experiment.
+- [x] Repeated CPU runs from the same commit produce identical tokenization and metric outputs within the registered tolerance.
+- [x] The run manifest contains every required provenance field.
+- [x] A failed or interrupted run cannot masquerade as complete.
+- [x] The Pythia-160M selective-activation smoke run completes within available memory.
+- [x] The generated report can be rebuilt from committed summaries and manifests.
 
 **PIVOT when:** Pythia-160M does not fit with the required instrumentation; make Pythia-70M the primary model and retain 160M only for narrower replication runs.
 
@@ -476,29 +476,29 @@ $$
 
 ### Checklist
 
-- [ ] Define a JSON Schema for stimuli and candidate continuations.
-- [ ] Generate stimuli deterministically from templates.
-- [ ] Store manual review decisions separately from generated text.
-- [ ] Validate that matched pairs differ only in registered factor slots.
-- [ ] Add a banned-word list for keyword-free conditions.
-- [ ] Test candidate continuation tokenization and normalize sequence scoring.
-- [ ] Balance names, gender, tense, punctuation, and token length.
-- [ ] Group splits by base scenario and lexical family.
-- [ ] Commit the primary endpoint and thresholds before evaluating the held-out set.
-- [ ] Run a bag-of-words and token-count baseline to quantify lexical separability.
-- [ ] Run Pythia-70M first, then Pythia-160M.
-- [ ] Generate paired effect sizes, bootstrap confidence intervals, and per-template consistency plots.
+- [x] Define a JSON Schema for stimuli and candidate continuations.
+- [x] Generate stimuli deterministically from templates.
+- [x] Store manual review decisions separately from generated text.
+- [x] Validate that matched pairs differ only in registered factor slots.
+- [x] Add a banned-word list for keyword-free conditions.
+- [x] Test candidate continuation tokenization and normalize sequence scoring.
+- [x] Balance names, gender, tense, punctuation, and token length.
+- [x] Group splits by base scenario and lexical family.
+- [x] Commit the primary endpoint and thresholds before evaluating the held-out set.
+- [x] Run a bag-of-words and token-count baseline to quantify lexical separability.
+- [x] Run Pythia-70M first, then Pythia-160M.
+- [x] Generate paired effect sizes, bootstrap confidence intervals, and per-template consistency plots.
 
 ### Gate G02 — Is there a behavioral phenomenon worth mechanistically studying?
 
 Initial preregistered continuation criteria:
 
-- [ ] External threat changes the predicted body-state score in the expected direction on held-out scenarios.
-- [ ] Body arousal changes danger appraisal under ambiguous external conditions.
+- [x] External threat changes the predicted body-state score in the expected direction on held-out scenarios.
+- [x] Body arousal changes danger appraisal under ambiguous external conditions.
 - [ ] The paired standardized effect for the primary endpoint is at least `0.30`, with a 95% bootstrap interval excluding zero.
-- [ ] At least 65% of held-out scenario pairs move in the predicted direction.
+- [x] At least 65% of held-out scenario pairs move in the predicted direction.
 - [ ] A non-threat or positive attribution (S4/S5) attenuates the arousal-to-danger effect by at least 25% relative to unexplained arousal (S2).
-- [ ] The effect appears in at least two body channels.
+- [x] The effect appears in at least two body channels.
 - [ ] The effect remains present in the keyword-free subset.
 
 **REPEAT_ONCE when:** the model understands the task but the candidate continuations or template balance are defective. Correct the protocol under a new experiment version before re-running the held-out set.
