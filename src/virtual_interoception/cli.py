@@ -342,8 +342,7 @@ def run_experiment(
     typer.echo("")
     typer.echo(f"=== {config.protocol_id} on {model_config.model_id} / {split} ===")
     for criterion in criteria:
-        mark = "PASS" if criterion.passed else "FAIL"
-        typer.echo(f"[{mark}] {criterion.key}")
+        typer.echo(f"[{criterion.to_dict()['verdict'].upper():4s}] {criterion.key}")
     typer.echo("")
     typer.echo(f"GATE G02: {'PASS' if result.passed else 'FAIL'}")
     typer.echo(f"summary: {summary_path}")
