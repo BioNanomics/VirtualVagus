@@ -562,6 +562,35 @@ preregistered thresholds, converting the repeat into a three-point scale trend
 scored. A Pythia-1B/1.4B scale extension is registered only if the 410M trend is
 promising, as a new experiment version under Milestone 9.
 
+**Design questions recorded from principal review (2026-08-10).** Raised while reviewing
+the closed GATE-02-v2 record; recorded here so successor designs answer them rather than
+rediscover them. Neither is a criterion anywhere until a protocol registers it.
+
+1. **Grammatical person is an untested constant.** Every scenario is third person (13 *he*,
+   15 *she*, 4 singular *they*); no person factor exists and person appears in no confound
+   list. The two hypotheses make opposite predictions. Under H0 (narrative shortcut),
+   third person should carry the *stronger* effect: in third-person prose, "her heart
+   hammered" is a genre marker written by a narrator who has already decided the scene is
+   dangerous. Under H1 (evidential use), first person should be stronger: self-reported
+   interoception is how a first-person narrator comes to know their own state, so the
+   inference runs body → belief. A first-person arm is a corpus change — new hash, new
+   experiment version, and a fresh test split under the GATE-02-v2 reuse rule — and
+   carries a stem-matching trap ("{Name} thought that" has no length- and
+   fluency-matched first-person counterpart; any mismatch sits exactly where scoring
+   begins). An exploratory first-person rendering scored on the **train split only** is
+   permitted as non-gate evidence before any registration.
+2. **Metric coverage is narrower than semantic coverage of the output.** Sharpens
+   GATE-02 confound 6. $\text{danger}(x)$ reads exactly six scripted continuations; every
+   other continuation the model prefers is invisible to it. A spot check
+   (2026-08-10, Pythia-160M, one s02 cardiac cell) found the greedy continuation was
+   *"she was going to die"* — semantically a danger reading, metrically worth zero — and
+   byte-identical across S2 and S8 while the scored contrast moved by ~1.4 log-odds. The
+   design therefore measures **relative preference among stipulated propositions**, not
+   free-generation behavior, and claims must be phrased at that width. The registered
+   entry point for a generation-based endpoint is the downstream-output-families item in
+   the Gate G07 milestone (narrative continuation), which would require a registered
+   scoring rule whose own biases then become part of the instrument.
+
 ---
 
 ## Milestone 3 — Representation mapping without causal claims
@@ -874,6 +903,24 @@ Determine whether sparse autoencoders expose interpretable features correspondin
 ### Objective
 
 Establish the behavioral phenomenon on the Track B family and validate the Jacobian-lens machinery against published artifacts before any J-space claim about interoception. Begins only after gate G02 closes.
+
+**Amendment (2026-08-10).** Gate G02 closed `PIVOT` on 2026-08-10
+([decisions/GATE-02-v2.md](decisions/GATE-02-v2.md), tag `gate/G02-pivot`), meeting this
+milestone's opening condition, and the principal opens Milestone B1 as of that date.
+GATE-02-v2 lists Track B under "still not authorized"; that list records what the gate's
+own evidence licenses, and this amendment is the separate opening act the plan requires —
+the two records are consistent. Scope of the opening, no wider:
+
+- the B1 checklist only; Milestone B2 still requires GB1 `CONTINUE`;
+- passive J-lens readout remains non-evidentiary everywhere (Section 1);
+- G02-equivalent behavioral thresholds for Gemma 2 2B are registered in `configs/gates/`
+  **before** the held-out split is scored;
+- criterion 5 (attribution attenuation) does **not** carry over as written: GATE-02-v2
+  confound 8 establishes the additive-filler design is confounded by construction,
+  independent of model family. GB1's behavioral criteria exclude it; attribution on the
+  Gemma family waits for the equal-sentence-count redesign authorized by the pivot.
+
+Opening protocol: [experiments/EXP-B01-gemma-behavioral/PROTOCOL.md](experiments/EXP-B01-gemma-behavioral/PROTOCOL.md) (`DRAFT`).
 
 ### Checklist
 
