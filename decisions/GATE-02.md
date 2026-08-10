@@ -1,8 +1,8 @@
 # GATE-02 — Is there a behavioral phenomenon worth mechanistically studying?
 
-> The repeat authorized below was run as EXP-003-v2. Its evaluation is open at
-> [GATE-02-v2](GATE-02-v2.md) (`PENDING SIGN-OFF`). This file records the `REPEAT_ONCE`
-> decision and is not reopened.
+> The repeat authorized below was run as EXP-003-v2. It was evaluated at
+> [GATE-02-v2](GATE-02-v2.md), which closed `PIVOT` (tag `gate/G02-pivot`). This file
+> records the `REPEAT_ONCE` decision and is not reopened.
 
 - **Decision:** `REPEAT_ONCE`
 - **Decision commit:** recorded by the `gate/G02-repeat-once` tag applied to the commit that

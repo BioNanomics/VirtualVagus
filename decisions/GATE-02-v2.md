@@ -1,7 +1,8 @@
 # GATE-02-v2 — Is there a behavioral phenomenon worth mechanistically studying?
 
-- **Decision:** `PENDING SIGN-OFF`
-- **Decision commit:** not yet recorded; this gate is **open** and is not tagged
+- **Decision:** `PIVOT`
+- **Decision commit:** recorded by the `gate/G02-pivot` tag applied to the commit that
+  sets the decision line above
 - **Supersedes:** [GATE-02](GATE-02.md) (`REPEAT_ONCE`, tag `gate/G02-repeat-once`), whose
   authorized repeat this evaluates
 - **Protocol commit:** `EXP-003-v2` frozen `PREREGISTERED` at `a06f90c`, before any
@@ -20,10 +21,9 @@
 Gate definition: Section 8, Milestone 2 of [RESEARCH_PLAN.md](../RESEARCH_PLAN.md), as
 amended 2026-08-10 to add the 410M scale point.
 
-> **This gate is not closed.** Per §4.2, `PENDING SIGN-OFF` is an open gate, not a fifth
-> decision state. It authorizes no downstream work. The four options and what each would
-> mean are set out under "Decision options" below; choosing between them is a human call,
-> and the choice is constrained by the "second failure" rule in §4.1.
+> **This gate is closed as `PIVOT`.** The options below were written before the decision
+> and are left unedited as the record of what was weighed. What the pivot authorizes, and
+> what it explicitly does not, is set out under "Authorized next work".
 
 ---
 
@@ -225,6 +225,53 @@ this file starts it.
 
 ---
 
+## Decision and rationale
+
+`PIVOT`, taken by the principal on 2026-08-10 on the record above.
+
+The primary phenomenon is not in doubt: criteria 1, 2, 4 and 6 hold at all three scale
+points, 3 and 7 hold at 160M and 410M, and the effect grows monotonically on every measure.
+What failed is one criterion whose baseline is now known to be confounded by construction.
+G02 as originally written required an additive neutral clause to be contentless, and the
+train calibration showed that no clause is: seven candidates all depressed the danger
+reading by roughly half the arousal effect regardless of content. The gate was therefore
+not satisfiable as written, which is a defect in the criterion rather than a verdict on the
+hypothesis.
+
+The argument against — that criterion 5 has now failed twice and a third attempt risks
+becoming a search for a baseline that yields a pass — is recorded and accepted as a real
+risk. It is answered by the constraint that the successor criterion must be registered
+before it is measured, and by confound 10 below: the ratio bound must not be carried over
+unchanged, because it gets easier to satisfy as the arousal effect grows.
+
+## Authorized next work
+
+Re-scope Milestone 2's attribution question. Specifically and only:
+
+1. Register a successor experiment version with an **equal-sentence-count** attribution
+   contrast — attribution classes compared against *each other*, not against a filler arm,
+   so that every arm carries exactly one cause clause and the dilution cancels. This is a
+   design change and needs a new experiment version and a re-registered criterion 5. It is
+   **not** a threshold change and must not be implemented as one.
+2. Re-derive the neutrality safeguard on an absolute scale rather than as a ratio to the
+   arousal effect, per confound 10.
+3. Record in RESEARCH_PLAN.md that G02 as written was never satisfiable with an additive
+   baseline, so the history is not read as three failed attempts at one question.
+
+The held-out test split has now been scored three times under EXP-003. A successor version
+may not reuse it without a fresh split or an explicit, registered acknowledgement of the
+multiplicity; that choice belongs in the successor protocol, before it is run.
+
+**Still not authorized:** Milestone 3 in any form, probe training, activation capture or
+patching, Track B, Pythia-1B/1.4B, and any claim about the `attribution` variable. The
+pivot re-opens how attribution is measured; it establishes nothing about attribution.
+
+Pythia-410M is added as a scale point and is the only model on which criterion 5 was
+measurable. Model roles are otherwise unchanged from GATE-02: Pythia-160M remains the
+discovery model, Pythia-70M is retained only as a scale contrast.
+
+---
+
 ## Claim tier
 
 **Tier 1 at most, and only for Pythia-160M and Pythia-410M.** Descriptions of bodily state
@@ -276,3 +323,11 @@ uv run vi experiment --exp EXP-003-v2 --model pythia-410m --split test
 
 All three ran on CPU float32 with a clean worktree; every manifest is `COMPLETE` with
 `gate_eligible: true` and `git_dirty: false`.
+
+---
+
+## Sign-off
+
+| Role | Name | Date | Decision |
+|---|---|---|---|
+| Principal | | 2026-08-10 | `PIVOT` |
