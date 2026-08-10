@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    "nf0_errand",
+    "nf1_calendar",
+    "nf2_stationery",
+    "nf3_laundry",
+    "nf4_kettle",
+    "nf5_library",
+    "nf6_socks"
+  ],
+  "completed_at": "2026-08-10T05:51:58.269919+00:00",
+  "config_sha256": "a5adf99f72d4b6f10f4cc17a46362d308288996cca155986d26259f7fbb6afbd",
+  "dataset_sha256": "dfd7adf4f948808f9ea25e47128198207d0be8f18750ad21f9651088b94e5a22",
+  "determinism": {
+    "deterministic_algorithms": true,
+    "seed": 1729,
+    "unavailable_operations": []
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "gate_eligible": false,
+  "git_commit": "c6c2cabb5b617c19703c3a16c409f07494cb7703",
+  "git_dirty": true,
+  "model_id": "EleutherAI/pythia-160m",
+  "model_revision": "50f5173d932e8e61f858120bcb800b97af589f46",
+  "n_arms": 1440,
+  "outputs": [
+    {
+      "path": "/Users/horner/prj/VirtualVagus/results/calibration/EXP-003-v2-filler-calibration/pythia-160m/filler.json",
+      "sha256": "50d39cea8b8a8f8273ae0815d70c9df1f28e2aaef0429637d3e16a194c8e9808"
+    }
+  ],
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "protocol_commit": "c6c2cabb5b617c19703c3a16c409f07494cb7703",
+  "protocol_id": "EXP-003-v2-filler-calibration",
+  "python": "3.12.13",
+  "run_id": "sha256:8279923fe8b7cc0555e0882278e2ac6f496cb653f56f3b929aface01722e1345",
+  "seed": 1729,
+  "split": "train",
+  "started_at": "2026-08-10T05:48:43.189000+00:00",
+  "status": "COMPLETE",
+  "tokenizer_revision": "50f5173d932e8e61f858120bcb800b97af589f46",
+  "torch": "2.13.0",
+  "transformer_lens": "installed",
+  "transformers": "4.57.6"
+}

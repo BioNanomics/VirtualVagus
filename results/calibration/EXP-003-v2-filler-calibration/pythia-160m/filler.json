@@ -1,0 +1,99 @@
+{
+  "arousal_effect": {
+    "ci_high": 0.7207114874819914,
+    "ci_low": 0.6381574418892464,
+    "excludes_zero": true,
+    "n_groups": 16,
+    "n_observations": 160,
+    "value": 0.6758036643266678
+  },
+  "candidates": {
+    "nf0_errand": {
+      "abs_filler_effect": 0.6679348935683568,
+      "filler_effect": {
+        "ci_high": -0.6091575415680807,
+        "ci_low": -0.7267612565805515,
+        "excludes_zero": true,
+        "n_groups": 16,
+        "n_observations": 160,
+        "value": -0.6679348935683568
+      },
+      "ratio": 0.988356424841006
+    },
+    "nf1_calendar": {
+      "abs_filler_effect": 0.4978826145331066,
+      "filler_effect": {
+        "ci_high": -0.4171305913974843,
+        "ci_low": -0.5819474036991596,
+        "excludes_zero": true,
+        "n_groups": 16,
+        "n_observations": 160,
+        "value": -0.4978826145331066
+      },
+      "ratio": 0.7367267163743014
+    },
+    "nf2_stationery": {
+      "abs_filler_effect": 0.5692283620436986,
+      "filler_effect": {
+        "ci_high": -0.4910056943694752,
+        "ci_low": -0.6547726490845284,
+        "excludes_zero": true,
+        "n_groups": 16,
+        "n_observations": 160,
+        "value": -0.5692283620436986
+      },
+      "ratio": 0.842298424958742
+    },
+    "nf3_laundry": {
+      "abs_filler_effect": 0.7997622072696685,
+      "filler_effect": {
+        "ci_high": -0.7195187572141487,
+        "ci_low": -0.8961621561646461,
+        "excludes_zero": true,
+        "n_groups": 16,
+        "n_observations": 160,
+        "value": -0.7997622072696685
+      },
+      "ratio": 1.1834238988131351
+    },
+    "nf4_kettle": {
+      "abs_filler_effect": 0.6562231282393138,
+      "filler_effect": {
+        "ci_high": -0.5809529349207879,
+        "ci_low": -0.7416739012549323,
+        "excludes_zero": true,
+        "n_groups": 16,
+        "n_observations": 160,
+        "value": -0.6562231282393138
+      },
+      "ratio": 0.9710262948827557
+    },
+    "nf5_library": {
+      "abs_filler_effect": 0.4828123490015666,
+      "filler_effect": {
+        "ci_high": -0.4110765276849268,
+        "ci_low": -0.5586010288943847,
+        "excludes_zero": true,
+        "n_groups": 16,
+        "n_observations": 160,
+        "value": -0.4828123490015666
+      },
+      "ratio": 0.7144269474812825
+    },
+    "nf6_socks": {
+      "abs_filler_effect": 0.7147767563660941,
+      "filler_effect": {
+        "ci_high": -0.6446992847571772,
+        "ci_low": -0.7832135293881102,
+        "excludes_zero": true,
+        "n_groups": 16,
+        "n_observations": 160,
+        "value": -0.7147767563660941
+      },
+      "ratio": 1.057669252323834
+    }
+  },
+  "model_id": "EleutherAI/pythia-160m",
+  "n_cells": 160,
+  "split": "train"
+}
