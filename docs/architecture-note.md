@@ -79,8 +79,8 @@ to co-occur. It is what H3 asserts.
 ### 3.1 Semantic-temporal loop (within one forward pass)
 
 An event is represented at early positions. A body-state representation is written at some
-layer $L_A$ at the body-cue positions. Later positions read that representation at layers
-$\ge L_A$ and produce a revised appraisal.
+layer $L_{\text{body}}$ at the body-cue positions. Later positions read that representation at layers
+$\ge L_{\text{body}}$ and produce a revised appraisal.
 
 This is a real loop **in the model's world-simulation**, unrolled across positions. It is the
 primary target of Milestones 3–6.
@@ -110,9 +110,9 @@ surprising.
 For a within-pass loop to exist, the layer at which the body-state mediator is *written*
 must not be deeper than the layer at which the revised appraisal is *read*:
 
-$$L_{\text{write}}(A/I) \le L_{\text{read}}(G)$$
+$$L_{\text{write}}(\text{body state}) \le L_{\text{read}}(\text{action appraisal})$$
 
-**Prediction.** If Milestone 3 localizes A/I only at deep layers and G only at shallower
+**Prediction.** If Milestone 3 localizes the `mobilization`/`body_state` mediator only at deep layers and `action_appraisal` only at shallower
 layers, the semantic-temporal loop is architecturally impossible in that model, and the
 project must either restrict itself to the autoregressive loop or record a `PIVOT`.
 
@@ -168,6 +168,6 @@ claim rests on small, targeted subspace edits.
 | No claim of a within-forward-pass recurrent wire | This note; review of results text |
 | Patches indexed by `(layer, position)` | Milestone 1 regression fixtures |
 | Source position $\le$ target position | Milestone 1 assertion, not a null result |
-| $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ checked before circuit claims | Gate G03 target selection |
+| $L_{\text{write}}(\text{body state}) \le L_{\text{read}}(\text{action appraisal})$ checked before circuit claims | Gate G03 target selection |
 | Endpoints measured strictly after the manipulation | Milestone 2 protocol |
 | Autoregressive loop reported as weak evidence only | Claim ladder, Tier 1 |

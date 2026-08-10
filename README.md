@@ -327,27 +327,28 @@ The model should not be allowed to solve the task by matching “racing heart”
 
 ## Candidate latent variables
 
-We are looking for separable internal representations of seven variables — `T`, `A`, `I`, `C`,
-`V`, `G`, and `P` — defined once in [RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 7. A simple
+We are looking for separable internal representations of seven variables — `event_appraisal`,
+`mobilization`, `body_state`, `attribution`, `valence`, `action_appraisal`, and `persistence` —
+defined once in [RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 7. A simple
 version of the proposed flow is:
 
 ```mermaid
 flowchart LR
-    Threat[T · External event] --> Mobilization[A · Mobilization state]
-    Mobilization --> BodyState[I · Body-state representation]
-    BodyState --> GutAppraisal[G · Integrated action appraisal]
-    GutAppraisal --> Output[Later prediction and action]
-    GutAppraisal -->|feedback| Threat
+    EventAppraisal[event_appraisal · external event] --> Mobilization[mobilization · state]
+    Mobilization --> BodyState[body_state · representation]
+    BodyState --> ActionAppraisal[action_appraisal · integrated appraisal]
+    ActionAppraisal --> Output[Later prediction and action]
+    ActionAppraisal -->|feedback| EventAppraisal
 
-    Attribution[C · Causal attribution] --> GutAppraisal
-    Valence[V · Valence] --> GutAppraisal
-    Persistence[P · Persistence] -. modulates .-> GutAppraisal
+    Attribution[attribution · causal attribution] --> ActionAppraisal
+    Valence[valence] --> ActionAppraisal
+    Persistence[persistence] -. modulates .-> ActionAppraisal
 
     classDef forward fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
     classDef mediator fill:#f7ece8,stroke:#a5654a,color:#41291b
     classDef modulator fill:#e8f2ea,stroke:#4a8a5f,color:#1b3324
-    class Threat,Mobilization,Output forward
-    class BodyState,GutAppraisal mediator
+    class EventAppraisal,Mobilization,Output forward
+    class BodyState,ActionAppraisal mediator
     class Attribution,Valence,Persistence modulator
 ```
 

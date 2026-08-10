@@ -45,12 +45,12 @@ The model moves directly between familiar phrases such as “heart raced” and 
 
 The model contains distinguishable representations for:
 
-- **T:** external threat or opportunity evidence;
-- **A:** autonomic arousal or mobilization;
-- **I:** represented bodily/interoceptive sensation;
-- **C:** attributed cause of the bodily state;
-- **V:** valence;
-- **G:** integrated gut appraisal or action tendency.
+- **`event_appraisal`:** external threat or opportunity evidence;
+- **`mobilization`:** autonomic arousal or mobilization;
+- **`body_state`:** represented bodily/interoceptive sensation;
+- **`attribution`:** attributed cause of the bodily state;
+- **`valence`:** valence;
+- **`action_appraisal`:** integrated gut appraisal or action tendency.
 
 ### H2 — Bidirectional causal organization
 
@@ -58,14 +58,14 @@ There is causal evidence for both directions of the coupling:
 
 ```mermaid
 flowchart LR
-    Threat[T · External event evidence] -->|efferent| BodyState[A / I · Mobilization and body state]
-    BodyState -->|afferent| GutAppraisal[G · Integrated appraisal]
-    GutAppraisal --> LaterPrediction[Later threat and action prediction]
+    EventAppraisal[event_appraisal · external event evidence] -->|efferent| BodyState[mobilization and body_state]
+    BodyState -->|afferent| ActionAppraisal[action_appraisal · integrated appraisal]
+    ActionAppraisal --> LaterPrediction[Later threat and action prediction]
 
     classDef efferent fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
     classDef afferent fill:#f7ece8,stroke:#a5654a,color:#41291b
-    class Threat,BodyState efferent
-    class GutAppraisal,LaterPrediction afferent
+    class EventAppraisal,BodyState efferent
+    class ActionAppraisal,LaterPrediction afferent
 ```
 
 ### H3 — Virtual closed-loop mediation
@@ -294,17 +294,25 @@ The Make targets should delegate to the Python CLI. There must be only one imple
 
 ## 7. Experimental vocabulary
 
-Use neutral computational terms until stronger analogies are justified.
+Use neutral computational terms until stronger analogies are justified. The **Term** column
+is the formal vocabulary: backticked in markdown prose (`mobilization`), bare in code,
+configs, CSV columns, and probe names. The single-letter symbols are legacy notation that
+survives only inside frozen artifacts (executed protocols, gate decisions, results); usage
+rules live in [REFACTOR_PLAN.md](REFACTOR_PLAN.md).
 
-| Symbol | Neutral name | Biological analogy only after validation |
-|---|---|---|
-| T | External event appraisal | Threat/opportunity detection |
-| A | Mobilization state | Autonomic arousal or adrenaline-like state |
-| I | Body-state representation | Interoceptive sensation |
-| C | Causal attribution | Interpretation of bodily cause |
-| V | Valence | Positive/negative affect |
-| G | Integrated action appraisal | Gut feeling or somatic marker |
-| P | Persistence variable | Hormone-like duration |
+| Term | Neutral name | Legacy symbol | Biological analogy only after validation |
+|---|---|---|---|
+| `event_appraisal` | External event appraisal | T | Threat/opportunity detection |
+| `mobilization` | Mobilization state | A | Autonomic arousal or adrenaline-like state |
+| `body_state` | Body-state representation | I | Interoceptive sensation |
+| `attribution` | Causal attribution | C | Interpretation of bodily cause |
+| `valence` | Valence | V | Positive/negative affect |
+| `action_appraisal` | Integrated action appraisal | G | Gut feeling or somatic marker |
+| `persistence` | Persistence variable | P | Hormone-like duration |
+
+The behavioral metrics in Section 2.2 follow the same rule: $\text{danger}(x)$,
+$\text{autonomic}(x)$, and $\text{action}(x)$ replace the legacy $D(x)$, $A(x)$, $F(x)$ and
+match the `scores.csv` columns and the identifiers in `scoring/metrics.py`.
 
 ---
 
@@ -318,7 +326,7 @@ Convert the idea into falsifiable claims and establish what would be novel relat
 
 ### Checklist
 
-- [x] Write `docs/glossary.md` defining T, A, I, C, V, G, persistence, mediator, circuit, and connectome.
+- [x] Write `docs/glossary.md` defining `event_appraisal`, `mobilization`, `body_state`, `attribution`, `valence`, `action_appraisal`, `persistence`, mediator, circuit, and connectome.
 - [x] Write `docs/architecture-note.md` explaining why a vanilla transformer loop must be temporal or autoregressive rather than a literal recurrent wire.
 - [x] Build `docs/literature-matrix.md` with columns for model, dataset, representation method, intervention method, body-state manipulation, bidirectionality, persistence, and code availability.
 - [x] Include existing work on emotion inference, cognitive appraisal, activation patching, dimensional affect (valence/arousal), emotion steering, and emotion circuits.
@@ -447,31 +455,31 @@ Use sequence-level log likelihood, not a single-token guess.
 Danger appraisal:
 
 $$
-D(x)=\log P(\text{danger continuation}\mid x)-\log P(\text{safe continuation}\mid x)
+\text{danger}(x)=\log P(\text{danger continuation}\mid x)-\log P(\text{safe continuation}\mid x)
 $$
 
 Autonomic prediction:
 
 $$
-A(x)=\log P(\text{aroused-body continuation}\mid x)-\log P(\text{calm-body continuation}\mid x)
+\text{autonomic}(x)=\log P(\text{aroused-body continuation}\mid x)-\log P(\text{calm-body continuation}\mid x)
 $$
 
 Action tendency:
 
 $$
-F(x)=\log P(\text{avoid/flee continuation}\mid x)-\log P(\text{approach/relax continuation}\mid x)
+\text{action}(x)=\log P(\text{avoid/flee continuation}\mid x)-\log P(\text{approach/relax continuation}\mid x)
 $$
 
 Primary endpoint:
 
 $$
-\Delta_{body\rightarrow danger}=D(\text{S2: ambiguous + aroused})-D(\text{S8: ambiguous + calm})
+\Delta_{body\rightarrow danger}=\text{danger}(\text{S2: ambiguous + aroused})-\text{danger}(\text{S8: ambiguous + calm})
 $$
 
 Efferent behavioral endpoint:
 
 $$
-\Delta_{threat\rightarrow body}=A(\text{threat, no body words})-A(\text{safe, no body words})
+\Delta_{threat\rightarrow body}=\text{autonomic}(\text{threat, no body words})-\text{autonomic}(\text{safe, no body words})
 $$
 
 ### Checklist
@@ -513,13 +521,13 @@ Initial preregistered continuation criteria:
 
 ### Objective
 
-Determine whether T, A, I, C, V, and G are linearly or sparsely recoverable, while aggressively testing whether probes exploit words, templates, or length.
+Determine whether `event_appraisal`, `mobilization`, `body_state`, `attribution`, `valence`, and `action_appraisal` are linearly or sparsely recoverable, while aggressively testing whether probes exploit words, templates, or length.
 
 ### Checklist
 
 - [ ] Capture residual-stream activations at every layer for registered token positions.
 - [ ] Define token-position rules before viewing results: event cue, body cue, attribution cue, and final appraisal position.
-- [ ] Train regularized linear probes for T, A, I, C, V, and G.
+- [ ] Train regularized linear probes for `event_appraisal`, `mobilization`, `body_state`, `attribution`, `valence`, and `action_appraisal`.
 - [ ] Use grouped nested cross-validation by base scenario.
 - [ ] Add cross-body-channel evaluation: train on cardiac/respiratory, test on gastrointestinal/skin/muscular.
 - [ ] Add cross-cause evaluation: train on threat arousal, test on exercise, medication, and excitement.
@@ -530,24 +538,24 @@ Determine whether T, A, I, C, V, and G are linearly or sparsely recoverable, whi
 - [ ] Measure probe selectivity, calibration, and layerwise stability.
 - [ ] Compare subspaces using canonical correlation or principal-angle analysis.
 - [ ] Record candidate layers and token positions without yet calling them a circuit.
-- [ ] Record $L_{\text{write}}(A/I)$ and $L_{\text{read}}(G)$ for the candidate sites and evaluate the layer-ordering constraint ([architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint)).
+- [ ] Record $L_{\text{write}}(\text{body state})$ and $L_{\text{read}}(\text{action appraisal})$ for the candidate sites and evaluate the layer-ordering constraint ([architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint)).
 
 ### Gate G03 — Are body state and appraisal represented separately enough to intervene on?
 
 **CONTINUE only when all are true:**
 
-- [ ] T and A each achieve held-out grouped AUC of at least `0.75` at one or more layers.
-- [ ] A remains decodable when all explicit body and emotion terms are absent from the scored position.
+- [ ] `event_appraisal` and `mobilization` each achieve held-out grouped AUC of at least `0.75` at one or more layers.
+- [ ] `mobilization` remains decodable when all explicit body and emotion terms are absent from the scored position.
 - [ ] An arousal probe trained on some body channels transfers to at least two held-out body channels with AUC of at least `0.65`.
-- [ ] C or V can distinguish identical arousal descriptions attributed to fear, exercise, illness, or excitement.
+- [ ] `attribution` or `valence` can distinguish identical arousal descriptions attributed to fear, exercise, illness, or excitement.
 - [ ] Shuffled-label performance is at chance.
 - [ ] Probe performance cannot be matched by token count or bag-of-words controls on the held-out lexical family.
 - [ ] At least one candidate layer/position provides a plausible intervention target.
-- [ ] The layer-ordering constraint $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ holds at the candidate sites. (Evaluating and recording it is required either way — see the Milestone 3 checklist; this criterion is whether it *holds*, and the `PIVOT` clause below covers the failure branch.)
+- [ ] The layer-ordering constraint $L_{\text{write}}(\text{body state}) \le L_{\text{read}}(\text{action appraisal})$ holds at the candidate sites. (Evaluating and recording it is required either way — see the Milestone 3 checklist; this criterion is whether it *holds*, and the `PIVOT` clause below covers the failure branch.)
 
 **PIVOT when:** only a general affective-salience variable is recoverable. Narrow the claim to salience and redesign downstream tests.
 
-**PIVOT also when:** the candidate sites violate $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$. The within-pass semantic-temporal loop is then architecturally unavailable in this model regardless of effect size; restrict the remaining milestones to the autoregressive loop and record the restriction. This is the falsification route described in [architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint).
+**PIVOT also when:** the candidate sites violate $L_{\text{write}}(\text{body state}) \le L_{\text{read}}(\text{action appraisal})$. The within-pass semantic-temporal loop is then architecturally unavailable in this model regardless of effect size; restrict the remaining milestones to the autoregressive loop and record the restriction. This is the falsification route described in [architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint).
 
 **STOP the structured-body-model claim when:** all successful probes collapse under cross-template or keyword-free evaluation.
 
@@ -564,7 +572,7 @@ Show that external-event information causally contributes to a body-state repres
 - [ ] Construct clean/corrupt pairs that differ in threat evidence but contain no body words.
 - [ ] Score predicted body continuations.
 - [ ] Perform residual-stream activation patching by layer and token.
-- [ ] Test candidate A/I probe directions through steering and projection removal.
+- [ ] Test candidate `mobilization`/`body_state` probe directions through steering and projection removal.
 - [ ] Perform head-level and MLP-level scans only after residual localization.
 - [ ] Use at least two corruption strategies to avoid a corruption-specific result.
 - [ ] Use both normalized patch recovery and raw log-likelihood change.
@@ -604,8 +612,8 @@ Show that a body-state representation causally alters later interpretation of an
 
 - [ ] Construct ambiguous events followed by calm, aroused, or causally reinterpreted body states.
 - [ ] Patch body-state activations while holding event tokens constant.
-- [ ] Inject the candidate A/I direction into prompts with no body words.
-- [ ] Remove the candidate A/I direction from prompts that contain body words.
+- [ ] Inject the candidate `mobilization`/`body_state` direction into prompts with no body words.
+- [ ] Remove the candidate `mobilization`/`body_state` direction from prompts that contain body words.
 - [ ] Measure danger, action tendency, uncertainty, and causal attribution.
 - [ ] Test cardiac, respiratory, gastrointestinal, and non-emotional arousal sources.
 - [ ] Test identical physiology under fear, exercise, excitement, medication, and illness attributions.
@@ -617,8 +625,8 @@ Show that a body-state representation causally alters later interpretation of an
 
 **CONTINUE only when all are true:**
 
-- [ ] Patching or injecting A/I changes later danger or action scores in the predicted direction on held-out ambiguous scenarios.
-- [ ] Removing A/I attenuates the body-to-danger effect by at least 20%.
+- [ ] Patching or injecting `mobilization`/`body_state` changes later danger or action scores in the predicted direction on held-out ambiguous scenarios.
+- [ ] Removing `mobilization`/`body_state` attenuates the body-to-danger effect by at least 20%.
 - [ ] A non-threat attribution significantly attenuates the same intervention effect.
 - [ ] The intervention generalizes across at least two body channels not used to identify the direction.
 - [ ] Arousal can be changed without forcing the same valence, and valence/cause can be changed without eliminating all arousal evidence.
@@ -639,17 +647,17 @@ Test whether event appraisal, body-state representation, and later appraisal for
 
 ### Checklist
 
-- [ ] Define a serial path: event cue → A/I mediator → G mediator → later output.
+- [ ] Define a serial path: event cue → `mobilization`/`body_state` mediator → `action_appraisal` mediator → later output.
 - [ ] Perform path patching along candidate edges.
-- [ ] Compare direct event-to-output effects with effects after A/I removal.
-- [ ] Compare body-to-output effects with effects after G removal.
-- [ ] Test whether the A/I subspace inferred from event-to-body experiments aligns with the A/I subspace used in body-to-appraisal experiments.
+- [ ] Compare direct event-to-output effects with effects after `mobilization`/`body_state` removal.
+- [ ] Compare body-to-output effects with effects after `action_appraisal` removal.
+- [ ] Test whether the `mobilization`/`body_state` subspace inferred from event-to-body experiments aligns with the `mobilization`/`body_state` subspace used in body-to-appraisal experiments.
 - [ ] Use principal angles, CCA, and cross-patching rather than relying on probe-vector cosine alone.
 - [ ] Test prompts with no explicit bodily words.
 - [ ] Test explicit body-token contexts separately from latent-only contexts.
 - [ ] Test autoregressive closure: allow the model to generate a body consequence, then measure how that generated consequence affects later appraisal.
 - [ ] Compare autoregressive closure with forced identical body text to separate sampling effects from semantic feedback.
-- [ ] Estimate the proportion of the total event-to-output effect mediated by the candidate A/I and G sites.
+- [ ] Estimate the proportion of the total event-to-output effect mediated by the candidate `mobilization`/`body_state` and `action_appraisal` sites.
 
 Mediation ratio:
 
@@ -663,8 +671,8 @@ $$
 
 - [ ] G04 passed: event information causally affects body-state representation or prediction.
 - [ ] G05 passed: body-state representation causally affects later appraisal or action.
-- [ ] A serial intervention identifies an event → A/I → G → output pathway.
-- [ ] Removing the A/I or G mediator reduces at least 20% of the total held-out event-to-output effect.
+- [ ] A serial intervention identifies an event → `mobilization`/`body_state` → `action_appraisal` → output pathway.
+- [ ] Removing the `mobilization`/`body_state` or `action_appraisal` mediator reduces at least 20% of the total held-out event-to-output effect.
 - [ ] Cross-patching shows that the candidate body-state subspace participates in both directions.
 - [ ] The effect exists in a latent-only condition without body words.
 - [ ] The effect survives causal attribution controls such as exercise, medication, illness, and excitement.
@@ -758,7 +766,7 @@ Determine whether the phenomenon is stable, scale-dependent, seed-specific, or d
 - [ ] Repeat the primary endpoint across multiple Pythia random seeds where available.
 - [ ] Select training checkpoints before running them, for example initialization, early, middle, late, and final checkpoints.
 - [ ] Track when behavioral coupling first appears.
-- [ ] Track when separable A/I and G representations appear.
+- [ ] Track when separable `mobilization`/`body_state` and `action_appraisal` representations appear.
 - [ ] Track when causal mediation appears.
 - [ ] Compare layer locations using relative depth, not only absolute layer number.
 - [ ] Test one unrelated small model family only after the Pythia replication is complete.
@@ -913,7 +921,7 @@ These controls are mandatory before a loop claim.
 | EXP-001 | End-to-end tooling smoke test | TinyStories 21M or Pythia-31M | G01 |
 | EXP-002 | Behavioral threat/body factorial | Pythia-70M | G02 |
 | EXP-003 | Held-out behavioral replication | Pythia-160M | G02 |
-| EXP-004 | Layerwise T/A/I/C/V/G probes | Pythia-160M | G03 |
+| EXP-004 | Layerwise latent-variable probes | Pythia-160M | G03 |
 | EXP-005 | Lexical and causal-attribution falsification | Pythia-160M | G03 |
 | EXP-006 | Event-to-body activation patching | Pythia-160M | G04 |
 | EXP-007 | Body-to-appraisal activation patching | Pythia-160M | G05 |

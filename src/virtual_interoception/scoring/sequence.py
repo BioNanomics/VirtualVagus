@@ -85,8 +85,8 @@ def contrast(
 ) -> float:
     """log P(positive | prompt) - log P(negative | prompt).
 
-    This is the shape of every behavioral metric in Section 2.2: D uses danger
-    vs safe continuations, A uses aroused vs calm, F uses avoid vs approach.
+    This is the shape of every behavioral metric in Section 2.2: danger uses danger
+    vs safe continuations, autonomic uses aroused vs calm, action uses avoid vs approach.
     """
     pos = score_continuation(loaded, prompt, positive, add_leading_space=add_leading_space)
     neg = score_continuation(loaded, prompt, negative, add_leading_space=add_leading_space)

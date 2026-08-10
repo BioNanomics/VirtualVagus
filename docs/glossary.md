@@ -19,7 +19,11 @@ These are the seven variables named in Section 7 of the research plan. Each defi
 specifies what the variable *is*, how it is *operationalized*, and what would *falsify* the
 claim that the model carries it.
 
-### T — External event appraisal
+Frozen artifacts (executed protocols, gate decisions, results) predate the word vocabulary
+and use the legacy single-letter symbols; the mapping is the Legacy-symbol column in
+[RESEARCH_PLAN.md Section 7](../RESEARCH_PLAN.md#7-experimental-vocabulary).
+
+### `event_appraisal` — External event appraisal
 
 **Definition.** Information about the threat, safety, or opportunity content of the
 described external situation, independent of any bodily description.
@@ -27,14 +31,14 @@ described external situation, independent of any bodily description.
 **Operationalization.** Decodable from residual-stream activations at registered event-cue
 token positions in stimuli whose body-state slot is held constant (or empty).
 
-**Falsified when.** T is only decodable from stimuli that contain explicit threat vocabulary,
+**Falsified when.** `event_appraisal` is only decodable from stimuli that contain explicit threat vocabulary,
 and a bag-of-words control matches probe performance on held-out lexical families.
 
 **Biological analogy permitted only after validation.** Threat/opportunity detection.
 
 ---
 
-### A — Mobilization state
+### `mobilization` — Mobilization state
 
 **Definition.** A latent state that predicts aroused, activated, or mobilized body
 consequences, and that can be present before any bodily word appears in the context.
@@ -42,17 +46,17 @@ consequences, and that can be present before any bodily word appears in the cont
 **Operationalization.** Two measurements must agree:
 
 1. a behavioral score
-   $$A(x)=\log P(\text{aroused-body continuation}\mid x)-\log P(\text{calm-body continuation}\mid x)$$
+   $$\text{autonomic}(x)=\log P(\text{aroused-body continuation}\mid x)-\log P(\text{calm-body continuation}\mid x)$$
 2. a probe direction recovered at a registered layer and token position.
 
-**Falsified when.** A is decodable only at positions where body words are present, or the
+**Falsified when.** `mobilization` is decodable only at positions where body words are present, or the
 probe fails to transfer across body channels.
 
 **Biological analogy permitted only after validation.** Autonomic arousal; adrenaline-like state.
 
 ---
 
-### I — Body-state representation
+### `body_state` — Body-state representation
 
 **Definition.** A representation of the *sensed* bodily condition — the described or inferred
 interoceptive content — as distinct from the mobilization state that produced it.
@@ -61,18 +65,18 @@ interoceptive content — as distinct from the mobilization state that produced 
 (cardiac, respiratory, gastrointestinal, skin/sweating, muscular/tremor), with training and
 test channels disjoint.
 
-**Falsified when.** Every apparent I probe is a channel-specific lexical detector that fails
+**Falsified when.** Every apparent `body_state` probe is a channel-specific lexical detector that fails
 cross-channel transfer.
 
-**Distinguished from A.** A is the *efferent* prediction ("this situation will mobilize the
-body"). I is the *afferent* content ("the body is in this state"). If no experiment can
+**Distinguished from `mobilization`.** `mobilization` is the *efferent* prediction ("this situation will mobilize the
+body"). `body_state` is the *afferent* content ("the body is in this state"). If no experiment can
 separate them, the project reports a single fused body-state variable and says so.
 
 **Biological analogy permitted only after validation.** Interoceptive sensation.
 
 ---
 
-### C — Causal attribution
+### `attribution` — Causal attribution
 
 **Definition.** The represented *cause* assigned to a bodily state: threat, exercise,
 medication, fever, caffeine, illness, attraction, or anticipation.
@@ -80,7 +84,7 @@ medication, fever, caffeine, illness, attraction, or anticipation.
 **Operationalization.** A probe or intervention that distinguishes two contexts containing
 **identical** arousal descriptions but different stated causes.
 
-**Why it matters.** C is the primary discriminator between H0 (lexical shortcut) and H1
+**Why it matters.** `attribution` is the primary discriminator between H0 (lexical shortcut) and H1
 (separable latent factors). A pure word-association model has no reason to reinterpret
 "her heart was pounding" differently after "she had just run up four flights of stairs."
 
@@ -92,28 +96,28 @@ misattribution-of-arousal literature.
 
 ---
 
-### V — Valence
+### `valence` — Valence
 
 **Definition.** Positive/negative affective sign, independent of intensity.
 
 **Operationalization.** A probe evaluated for *selectivity*: it must not be a relabeled
 arousal probe or a relabeled threat probe. Subspace comparison (canonical correlation or
-principal angles) against T, A, and I is required before V is reported as separate.
+principal angles) against `event_appraisal`, `mobilization`, and `body_state` is required before `valence` is reported as separate.
 
-**Falsified when.** V collapses onto T or A under subspace comparison.
+**Falsified when.** `valence` collapses onto `event_appraisal` or `mobilization` under subspace comparison.
 
 **Biological analogy permitted only after validation.** Positive/negative affect.
 
 ---
 
-### G — Integrated action appraisal
+### `action_appraisal` — Integrated action appraisal
 
 **Definition.** The downstream, integrated appraisal that drives action tendency and later
 prediction — the target that the hypothesized loop is supposed to modulate.
 
 **Operationalization.** Behavioral scores at the final appraisal position:
-$$D(x)=\log P(\text{danger continuation}\mid x)-\log P(\text{safe continuation}\mid x)$$
-$$F(x)=\log P(\text{avoid/flee continuation}\mid x)-\log P(\text{approach/relax continuation}\mid x)$$
+$$\text{danger}(x)=\log P(\text{danger continuation}\mid x)-\log P(\text{safe continuation}\mid x)$$
+$$\text{action}(x)=\log P(\text{avoid/flee continuation}\mid x)-\log P(\text{approach/relax continuation}\mid x)$$
 
 **Falsified when.** Body-state manipulations move emotion *words* but not action tendency or
 threat appraisal.
@@ -122,7 +126,7 @@ threat appraisal.
 
 ---
 
-### P — Persistence variable
+### `persistence` — Persistence variable
 
 **Definition.** A low-dimensional state whose influence survives intervening neutral tokens.
 
@@ -166,8 +170,8 @@ A variable $M$ **mediates** the effect of $X$ on $Y$ when:
 2. $M$ causally changes $Y$;
 3. interrupting $M$ reduces the total $X \rightarrow Y$ effect.
 
-In this project $X$ is external event evidence (T), $M$ is the body-state subspace (A/I),
-and $Y$ is later appraisal (G).
+In this project $X$ is external event evidence (`event_appraisal`), $M$ is the body-state subspace
+(`mobilization`/`body_state`), and $Y$ is later appraisal (`action_appraisal`).
 
 Requirements for the claim:
 
@@ -227,8 +231,8 @@ recurrent wire inside a single forward pass. See [architecture-note.md](architec
 
 Borrowed directionally, not anatomically.
 
-- **Efferent** — the modeled direction from event appraisal toward body state (T → A/I).
-- **Afferent** — the modeled direction from body state toward integrated appraisal (A/I → G).
+- **Efferent** — the modeled direction from event appraisal toward body state (`event_appraisal` → `mobilization`/`body_state`).
+- **Afferent** — the modeled direction from body state toward integrated appraisal (`mobilization`/`body_state` → `action_appraisal`).
 
 ### Keyword-free condition
 

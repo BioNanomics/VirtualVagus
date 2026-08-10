@@ -103,7 +103,7 @@ class PairedDifference:
 
 
 def body_to_danger(scores: list[StimulusScores]) -> list[PairedDifference]:
-    """Primary endpoint: D(S2) - D(S8), aroused minus calm under ambiguity."""
+    """Primary endpoint: danger(S2) - danger(S8), aroused minus calm under ambiguity."""
     out: list[PairedDifference] = []
     for cell, conditions in _index(scores).items():
         aroused, calm = conditions.get("S2"), conditions.get("S8")
@@ -114,7 +114,7 @@ def body_to_danger(scores: list[StimulusScores]) -> list[PairedDifference]:
 
 
 def threat_to_body(scores: list[StimulusScores]) -> list[PairedDifference]:
-    """Efferent endpoint: A(threat) - A(safe) with no body words present."""
+    """Efferent endpoint: autonomic(threat) - autonomic(safe) with no body words present."""
     by_cell: dict[tuple[str, str], dict[str, StimulusScores]] = defaultdict(dict)
     for score in scores:
         if score.condition in {"E_threat", "E_safe"}:
