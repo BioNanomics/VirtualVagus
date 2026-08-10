@@ -19,6 +19,8 @@ from . import __version__
 app = typer.Typer(add_completion=False, help="Virtual interoception research CLI.")
 data_app = typer.Typer(help="Stimulus generation and validation.")
 app.add_typer(data_app, name="data")
+calibrate_app = typer.Typer(help="Train-split design calibrations. Never gate evidence.")
+app.add_typer(calibrate_app, name="calibrate")
 
 REPO = Path(__file__).resolve().parents[2]
 TEMPLATES = REPO / "data" / "templates"
@@ -26,6 +28,8 @@ SCHEMA = REPO / "data" / "schema" / "stimulus.schema.json"
 BANNED = TEMPLATES / "banned_words.yaml"
 GENERATED = REPO / "data" / "generated"
 SPLITS_DIR = REPO / "data" / "splits"
+MODEL_CONFIGS = REPO / "configs" / "models"
+CALIBRATION_DIR = REPO / "results" / "calibration"
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -38,6 +42,24 @@ def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     with open(path, encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
+
+
+def _experiment_dir(exp: str) -> Path:
+    """Resolve an experiment id to its directory, refusing an ambiguous match.
+
+    Once an experiment has two versions on disk, a bare id like ``EXP-003``
+    matches both, and silently taking the first would run one protocol while
+    reporting the other's identity.
+    """
+    matches = sorted((REPO / "experiments").glob(f"{exp}-*"))
+    if not matches:
+        typer.echo(f"no experiment directory for {exp}", err=True)
+        raise typer.Exit(code=1)
+    if len(matches) > 1:
+        names = ", ".join(p.name for p in matches)
+        typer.echo(f"{exp} is ambiguous; be more specific. Candidates: {names}", err=True)
+        raise typer.Exit(code=1)
+    return matches[0]
 
 
 @app.command()
@@ -197,6 +219,9 @@ def smoke(
 @app.command("experiment")
 def run_experiment(
     exp: Annotated[str, typer.Option(help="Experiment id, e.g. EXP-002")],
+    model: Annotated[
+        str | None, typer.Option(help="Registered model config name, for multi-model protocols")
+    ] = None,
     split: Annotated[str, typer.Option(help="Which split to score")] = "test",
     limit: Annotated[int, typer.Option(help="Score only the first N stimuli (0 = all)")] = 0,
     gate_eligible: Annotated[bool, typer.Option()] = True,
@@ -213,17 +238,22 @@ def run_experiment(
         write_summary,
     )
     from .hashing import run_id as make_run_id
-    from .hashing import sha256_file
+    from .hashing import sha256_file, sha256_obj
     from .manifests import RunManifest, code_sha256, file_commit, git_commit, require_clean_worktree
     from .models.adapter import load_hf_model
 
-    directory = next((REPO / "experiments").glob(f"{exp}-*"), None)
-    if directory is None:
-        typer.echo(f"no experiment directory for {exp}", err=True)
-        raise typer.Exit(code=1)
+    directory = _experiment_dir(exp)
 
     config, config_hash = load_experiment_config(directory / "experiment.yaml")
-    thresholds = load_thresholds(REPO / "configs" / "gates" / "G02.yaml")
+    try:
+        model_config, model_raw, model_key = config.resolve_model(model, MODEL_CONFIGS)
+    except ValueError as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=1) from error
+    if model_raw is not None:
+        # Two models under one protocol must not collide on a run id.
+        config_hash = sha256_obj({"experiment": config_hash, "model": model_raw})
+    thresholds = load_thresholds(REPO / config.gate_thresholds)
 
     dataset = SPLITS_DIR / f"{split}.jsonl"
     stimuli = _read_jsonl(dataset)
@@ -245,39 +275,41 @@ def run_experiment(
 
     dirty = require_clean_worktree(gate_eligible, REPO)
     determinism = seed_everything(config.seed)
-    device = resolve_device(config.model.device, gate_eligible=gate_eligible)
+    device = resolve_device(model_config.device, gate_eligible=gate_eligible)
 
     typer.echo(f"{config.protocol_id}: scoring {len(stimuli)} stimuli from {dataset.name}")
-    loaded = load_hf_model(config.model, device=device)
+    loaded = load_hf_model(model_config, device=device)
 
     manifest = RunManifest(
         run_id=make_run_id(
             code_sha256=code_sha256(REPO / "src" / "virtual_interoception"),
             config_sha256=config_hash,
             dataset_sha256=sha256_file(dataset),
-            model_revision=config.model.model_revision,
+            model_revision=model_config.model_revision,
             seed=config.seed,
         ),
         protocol_id=config.protocol_id,
         protocol_commit=file_commit(directory / "PROTOCOL.md", REPO),
         config_sha256=config_hash,
         dataset_sha256=sha256_file(dataset),
-        model_id=config.model.model_id,
-        model_revision=config.model.model_revision,
-        tokenizer_revision=config.model.tokenizer_revision,
+        model_id=model_config.model_id,
+        model_revision=model_config.model_revision,
+        tokenizer_revision=model_config.tokenizer_revision,
         device=device,
-        dtype=config.model.dtype,
+        dtype=model_config.dtype,
         seed=config.seed,
         git_commit=git_commit(REPO),
         git_dirty=dirty,
         gate_eligible=gate_eligible,
         determinism=determinism.to_dict(),
-        extra={"split": split, "n_stimuli": len(stimuli)},
+        extra={"split": split, "n_stimuli": len(stimuli), "model_key": model_key},
     )
-    # Split in the path: a development run must never overwrite the held-out
-    # result a gate decision cites.
-    out_dir = REPO / "results" / "summaries" / config.protocol_id / split
-    manifest._path = REPO / "results" / "manifests" / config.protocol_id / split / "run.json"
+    # Model key and split in the path: a scale point must never overwrite
+    # another, and a development run must never overwrite the held-out result a
+    # gate decision cites.
+    relative = Path(config.protocol_id, *([model_key] if config.models else []), split)
+    out_dir = REPO / "results" / "summaries" / relative
+    manifest._path = REPO / "results" / "manifests" / relative / "run.json"
 
     with manifest:
         scores = score_split(
@@ -295,7 +327,7 @@ def run_experiment(
         )
         result = ExperimentResult(
             protocol_id=config.protocol_id,
-            model_id=config.model.model_id,
+            model_id=model_config.model_id,
             split=split,
             n_stimuli=len(stimuli),
             scores=scores,
@@ -308,13 +340,153 @@ def run_experiment(
         manifest.add_output(scores_path)
 
     typer.echo("")
-    typer.echo(f"=== {config.protocol_id} on {config.model.model_id} / {split} ===")
+    typer.echo(f"=== {config.protocol_id} on {model_config.model_id} / {split} ===")
     for criterion in criteria:
         mark = "PASS" if criterion.passed else "FAIL"
         typer.echo(f"[{mark}] {criterion.key}")
     typer.echo("")
     typer.echo(f"GATE G02: {'PASS' if result.passed else 'FAIL'}")
     typer.echo(f"summary: {summary_path}")
+
+
+@calibrate_app.command("filler")
+def calibrate_filler(
+    model: Annotated[str, typer.Option(help="Model config name")],
+    exp: Annotated[str, typer.Option(help="Experiment id owning the calibration")] = "EXP-003-v2",
+    split: Annotated[str, typer.Option(help="Split to calibrate on")] = "train",
+) -> None:
+    """Measure each candidate S2F filler clause on the train split.
+
+    A design step, never gate evidence: the run is recorded with
+    ``gate_eligible: false`` and no G02 criterion is evaluated. Refuses any split
+    but train, because the whole point is to choose the clause without looking
+    at data a gate decision will cite.
+    """
+    import yaml
+
+    from .calibration import score_prompts, summarize, write_json
+    from .config import ModelConfig, load_experiment_config
+    from .determinism import resolve_device, seed_everything
+    from .hashing import run_id as make_run_id
+    from .hashing import sha256_file, sha256_obj
+    from .manifests import RunManifest, code_sha256, file_commit, git_commit, git_dirty
+    from .models.adapter import load_hf_model
+    from .stimuli.filler import candidate_ids, render
+    from .stimuli.generate import Templates
+
+    if split != "train":
+        typer.echo(f"calibration runs on train only, not {split!r}", err=True)
+        raise typer.Exit(code=1)
+
+    directory = _experiment_dir(exp)
+    config, _ = load_experiment_config(directory / "experiment.yaml")
+
+    raw = yaml.safe_load((MODEL_CONFIGS / f"{model}.yaml").read_text(encoding="utf-8"))
+    model_config = ModelConfig.model_validate(raw)
+
+    dataset = SPLITS_DIR / f"{split}.jsonl"
+    scenario_ids = {row["base_scenario"] for row in _read_jsonl(dataset)}
+    templates = Templates.load(TEMPLATES)
+    candidates = candidate_ids(templates)
+    stimuli = render(templates, scenario_ids)
+    typer.echo(
+        f"{len(candidates)} candidates x {len(scenario_ids)} train scenarios -> {len(stimuli)} arms"
+    )
+
+    determinism = seed_everything(config.seed)
+    device = resolve_device(model_config.device, gate_eligible=False)
+    loaded = load_hf_model(model_config, device=device)
+
+    manifest = RunManifest(
+        run_id=make_run_id(
+            code_sha256=code_sha256(REPO / "src" / "virtual_interoception"),
+            config_sha256=sha256_obj({"calibration": raw, "candidates": candidates}),
+            dataset_sha256=sha256_file(dataset),
+            model_revision=model_config.model_revision,
+            seed=config.seed,
+        ),
+        protocol_id=f"{config.protocol_id}-filler-calibration",
+        protocol_commit=file_commit(directory / "PROTOCOL.md", REPO),
+        config_sha256=sha256_obj({"calibration": raw, "candidates": candidates}),
+        dataset_sha256=sha256_file(dataset),
+        model_id=model_config.model_id,
+        model_revision=model_config.model_revision,
+        tokenizer_revision=model_config.tokenizer_revision,
+        device=device,
+        dtype=model_config.dtype,
+        seed=config.seed,
+        git_commit=git_commit(REPO),
+        git_dirty=git_dirty(REPO),
+        gate_eligible=False,
+        determinism=determinism.to_dict(),
+        extra={"split": split, "n_arms": len(stimuli), "candidates": candidates},
+    )
+    relative = Path(f"{config.protocol_id}-filler-calibration", model)
+    manifest._path = REPO / "results" / "manifests" / relative / "run.json"
+
+    with manifest:
+        scored = score_prompts(
+            loaded,
+            stimuli,
+            length_normalize=config.scoring.length_normalize,
+            log=lambda m: typer.echo(m),
+        )
+        summary = summarize(
+            scored, candidates, resamples=config.bootstrap_resamples, seed=config.seed
+        )
+        summary["model_id"] = model_config.model_id
+        summary["split"] = split
+        out = write_json(CALIBRATION_DIR / relative / "filler.json", summary)
+        manifest.add_output(out)
+
+    typer.echo("")
+    typer.echo(f"=== filler calibration: {model} / {split} ===")
+    typer.echo(f"arousal effect: {summary['arousal_effect']['value']:+.4f}")
+    for candidate in candidates:
+        stats = summary["candidates"][candidate]
+        typer.echo(
+            f"  {candidate:<16} filler {stats['filler_effect']['value']:+.4f}  "
+            f"ratio {stats['ratio']:.3f}"
+        )
+    typer.echo(f"wrote {out}")
+
+
+@calibrate_app.command("select")
+def calibrate_select(
+    exp: Annotated[str, typer.Option(help="Experiment id owning the calibration")] = "EXP-003-v2",
+) -> None:
+    """Apply the registered selection rule to the committed calibration results."""
+    from .calibration import select, write_json
+    from .config import load_experiment_config
+    from .experiment import load_thresholds
+
+    directory = _experiment_dir(exp)
+    config, _ = load_experiment_config(directory / "experiment.yaml")
+    thresholds = load_thresholds(REPO / config.gate_thresholds)
+
+    root = CALIBRATION_DIR / f"{config.protocol_id}-filler-calibration"
+    per_model = {}
+    for name in config.models:
+        path = root / name / "filler.json"
+        if not path.exists():
+            typer.echo(f"missing calibration for {name}: {path}", err=True)
+            raise typer.Exit(code=1)
+        per_model[name] = json.loads(path.read_text(encoding="utf-8"))
+
+    decision = select(
+        per_model, max_neutrality_ratio=float(thresholds["max_filler_neutrality_ratio"])
+    )
+    out = write_json(root / "selection.json", decision)
+
+    typer.echo("=== filler selection (train split) ===")
+    for entry in decision["ranking"]:
+        typer.echo(
+            f"  {entry['candidate']:<16} max|filler| {entry['max_abs_filler_effect']:.4f}  "
+            f"discovery ratio {entry['discovery_ratio']:.3f}"
+        )
+    typer.echo("")
+    typer.echo(f"selected: {decision['selected'] or 'NONE — S2F baseline retired'}")
+    typer.echo(f"wrote {out}")
 
 
 @app.command("report")
@@ -329,7 +501,8 @@ def report(
     """
     from .manifests import is_complete, load_manifest
 
-    summaries = sorted((REPO / "results" / "summaries").glob("*/*/summary.json"))
+    summaries_root = REPO / "results" / "summaries"
+    summaries = sorted(summaries_root.rglob("summary.json"))
     if not summaries:
         typer.echo("no committed summaries found", err=True)
         raise typer.Exit(code=1)
@@ -341,7 +514,11 @@ def report(
     for path in summaries:
         data = json.loads(path.read_text(encoding="utf-8"))
         protocol = data["protocol_id"]
-        manifest_path = REPO / "results" / "manifests" / protocol / data["split"] / "run.json"
+        # The manifest tree mirrors the summary tree, so a multi-model protocol
+        # resolves without the report needing to know the path shape.
+        manifest_path = (
+            REPO / "results" / "manifests" / path.parent.relative_to(summaries_root) / "run.json"
+        )
         manifest = load_manifest(manifest_path) if manifest_path.exists() else {}
         usable = is_complete(manifest) and not manifest.get("git_dirty", True)
 
@@ -359,7 +536,8 @@ def report(
         lines.append("| Criterion | Verdict |")
         lines.append("|---|---|")
         for criterion in data["criteria"]:
-            lines.append(f"| {criterion['key']} | {'PASS' if criterion['passed'] else 'FAIL'} |")
+            verdict = criterion.get("verdict") or ("pass" if criterion["passed"] else "fail")
+            lines.append(f"| {criterion['key']} | {verdict.upper()} |")
         lines.append("")
 
     out.parent.mkdir(parents=True, exist_ok=True)

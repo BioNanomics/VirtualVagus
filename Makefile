@@ -3,7 +3,7 @@
 UV ?= uv
 RUN := $(UV) run
 
-.PHONY: setup check test data smoke experiment gate report reproduce clean
+.PHONY: setup check test data smoke calibrate experiment gate report reproduce clean
 
 setup:
 	$(UV) sync --extra lens
@@ -27,8 +27,11 @@ data:
 smoke:
 	$(RUN) vi smoke --model tiny-fixture
 
+calibrate:
+	$(RUN) vi calibrate filler --model $(MODEL)
+
 experiment:
-	$(RUN) vi experiment --exp $(EXP) --model $(MODEL)
+	$(RUN) vi experiment --exp $(EXP) $(if $(MODEL),--model $(MODEL)) $(if $(SPLIT),--split $(SPLIT))
 
 gate:
 	$(RUN) vi gate --gate $(GATE)

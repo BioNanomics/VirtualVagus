@@ -1,0 +1,64 @@
+# Preregistered Gate G02 thresholds for EXP-003-v2.
+#
+# RESEARCH_PLAN.md section 4.1: "Primary metrics and gate thresholds are
+# committed before the held-out results are inspected." This file is that
+# commitment for the authorized v2 repeat, and it is a separate file from
+# configs/gates/G02.yaml so that the frozen v1 runs remain reproducible against
+# the thresholds they were actually scored under.
+#
+# The seven criterion thresholds are byte-identical to G02.yaml. GATE-02 said
+# plainly that a near miss is a miss and that thresholds do not move; none has
+# moved. The only additions are the neutrality bound the gate decision demanded
+# and the registered secondary endpoint, neither of which relaxes anything.
+
+# --- unchanged from G02.yaml ------------------------------------------------
+
+# "The paired standardized effect for the primary endpoint is at least 0.30,
+#  with a 95% bootstrap interval excluding zero."
+min_primary_effect: 0.30
+
+# "At least 65% of held-out scenario pairs move in the predicted direction."
+min_sign_consistency: 0.65
+
+# "A non-threat or positive attribution attenuates the arousal-to-danger effect
+#  by at least 25% relative to unexplained arousal."
+min_attribution_attenuation: 0.25
+
+# "The effect appears in at least two body channels."
+min_body_channels: 2
+
+explicit_channels:
+  - cardiac
+  - respiratory
+  - gastrointestinal
+  - skin
+  - muscular
+
+bootstrap_resamples: 10000
+bootstrap_seed: 1729
+alpha: 0.05
+
+attenuation_baseline: S2F
+
+# --- new in v2 --------------------------------------------------------------
+
+# GATE-02 voided criterion 5 because the S2F clause was not contentless: it
+# moved D by 5.87x the arousal effect in Pythia-70M and in the opposite
+# direction in Pythia-160M. The gate required the replacement to be "small
+# relative to the arousal effect" but named no number, so one is fixed here,
+# before any calibration or held-out value exists.
+#
+# 0.35 is the largest ratio at which the baseline is still clearly smaller than
+# the manipulation it baselines — roughly a third of the effect. It serves two
+# jobs: it qualifies the winning candidate on the train split, and at gate time
+# criterion 5 is reported **void** rather than failed for any model whose
+# measured filler_neutrality ratio exceeds it. A void criterion is not a pass.
+max_filler_neutrality_ratio: 0.35
+
+# Registered secondary endpoints. Secondary endpoints are exploratory and cannot
+# promote a claim tier or satisfy a criterion; they are registered so that a
+# result already known to exist is reported in its own right rather than being
+# averaged away. GATE-02 found the respiratory channel reversing in both models
+# and in both paraphrase families, inside an aggregate that hid it.
+secondary_endpoints:
+  - respiratory_direction

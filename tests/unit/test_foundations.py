@@ -97,6 +97,41 @@ def test_config_rejects_unknown_keys() -> None:
         )
 
 
+_MULTI_MODEL = {
+    "experiment_id": "EXP-003",
+    "protocol_version": "v2",
+    "models": ["pythia-70m", "pythia-410m"],
+    "dataset": {"path": "data/splits/test.jsonl"},
+}
+
+
+def test_a_protocol_pins_either_one_model_or_a_registered_list() -> None:
+    with pytest.raises(ValidationError):
+        ExperimentConfig.model_validate({**_MULTI_MODEL, "model": None, "models": []})
+    with pytest.raises(ValidationError):
+        ExperimentConfig.model_validate(
+            {
+                **_MULTI_MODEL,
+                "model": {"model_id": "m", "model_revision": "r", "tokenizer_revision": "r"},
+            }
+        )
+
+
+def test_multi_model_protocol_resolves_only_registered_models() -> None:
+    config = ExperimentConfig.model_validate(_MULTI_MODEL)
+    models = Path(__file__).resolve().parents[2] / "configs" / "models"
+
+    resolved, raw, key = config.resolve_model("pythia-410m", models)
+    assert key == "pythia-410m"
+    assert resolved.model_id == "EleutherAI/pythia-410m"
+    assert raw is not None and raw["model_revision"] == resolved.model_revision
+
+    with pytest.raises(ValueError, match="not registered"):
+        config.resolve_model("pythia-160m", models)
+    with pytest.raises(ValueError, match="pass --model"):
+        config.resolve_model(None, models)
+
+
 # --- determinism ------------------------------------------------------------
 
 

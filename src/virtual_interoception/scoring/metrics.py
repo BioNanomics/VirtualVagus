@@ -262,11 +262,14 @@ def filter_by(
     scores: list[StimulusScores],
     *,
     channels: set[str] | None = None,
+    families: set[str] | None = None,
     keyword_free: bool | None = None,
 ) -> list[StimulusScores]:
     out = scores
     if channels is not None:
         out = [s for s in out if s.body_channel in channels]
+    if families is not None:
+        out = [s for s in out if s.paraphrase_family in families]
     if keyword_free is not None:
         out = [s for s in out if s.keyword_free == keyword_free]
     return out

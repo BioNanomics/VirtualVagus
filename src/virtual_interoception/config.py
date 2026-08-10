@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .hashing import sha256_obj
 
@@ -53,8 +53,13 @@ class ScoringConfig(_Strict):
 class ExperimentConfig(_Strict):
     experiment_id: str
     protocol_version: str
-    model: ModelConfig
     dataset: DatasetConfig
+    # A protocol pins either one model inline, or several by config name when it
+    # registers a scale trend. Exactly one form is allowed, so "which model
+    # produced this number" is never ambiguous.
+    model: ModelConfig | None = None
+    models: list[str] = Field(default_factory=list)
+    gate_thresholds: str = "configs/gates/G02.yaml"
     scoring: ScoringConfig = Field(default_factory=ScoringConfig)
     seed: int = 1729
     batch_size: int = 1
@@ -62,10 +67,35 @@ class ExperimentConfig(_Strict):
     gate_eligible: bool = True
     bootstrap_resamples: int = 10000
 
+    @model_validator(mode="after")
+    def _exactly_one_model_form(self) -> ExperimentConfig:
+        if (self.model is None) == (not self.models):
+            raise ValueError("an experiment registers either `model` or `models`, not both")
+        return self
+
     @property
     def protocol_id(self) -> str:
         """The frozen protocol identity recorded in every manifest."""
         return f"{self.experiment_id}-{self.protocol_version}"
+
+    def resolve_model(
+        self, name: str | None, models_dir: str | Path
+    ) -> tuple[ModelConfig, dict[str, Any] | None, str]:
+        """Pick the pinned model to run, with its raw config and its key.
+
+        The raw config is returned so a multi-model run can fold it into the
+        config hash: two models under one protocol must not share a run id.
+        """
+        if self.model is not None:
+            if name is not None:
+                raise ValueError(f"{self.protocol_id} pins one model; --model is not accepted")
+            return self.model, None, self.model.model_id.split("/")[-1]
+        if name is None:
+            raise ValueError(f"{self.protocol_id} registers {self.models}; pass --model")
+        if name not in self.models:
+            raise ValueError(f"{name!r} is not registered by {self.protocol_id}: {self.models}")
+        raw = load_yaml(Path(models_dir) / f"{name}.yaml")
+        return ModelConfig.model_validate(raw), raw, name
 
 
 def load_yaml(path: str | Path) -> dict[str, Any]:

@@ -1,0 +1,22 @@
+experiment_id: EXP-003
+protocol_version: v2
+# Three pinned scale points under one protocol (Milestone 2 amendment,
+# 2026-08-10). Each is selected with `--model` and writes to its own results
+# path; they are never pooled.
+models:
+  - pythia-70m
+  - pythia-160m
+  - pythia-410m
+gate_thresholds: configs/gates/G02-v2.yaml
+dataset:
+  path: data/splits/test.jsonl
+  split: test
+  grouping: base_scenario
+scoring:
+  length_normalize: false
+  add_leading_space: true
+seed: 1729
+batch_size: 1
+max_sequence_tokens: 256
+gate_eligible: true
+bootstrap_resamples: 10000

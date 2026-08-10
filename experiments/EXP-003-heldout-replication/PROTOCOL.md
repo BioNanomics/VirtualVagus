@@ -7,7 +7,20 @@ governed by the protocol-version rule in [README.md](../README.md).
 
 ## Status
 
-`PREREGISTERED` — thresholds committed before any held-out result was inspected.
+`SUPERSEDED` by [EXP-003-v2](../EXP-003-v2-scale-trend/PROTOCOL.md) on 2026-08-10.
+
+It was `PREREGISTERED` and then `COMPLETE`: thresholds were committed before any
+held-out result was inspected, and the run it produced
+(`sha256:78c81d305eda…`) remains valid evidence for the v1 corpus, which is
+recoverable from Git history at the dataset hash in its manifest. Nothing here
+is deleted or re-scored — v1 has deliberately **not** been re-run under v2's
+corrected attribution logic, because a verdict produced that way would not be
+preregistered.
+
+Superseded because [GATE-02](../../decisions/GATE-02.md) found the S2F baseline
+non-neutral, the attribution criterion mis-implemented, and a singular-*they*
+agreement defect in the corpus; the corpus hash change alone forces a new
+version. See the v2 protocol for the full list.
 
 ## Relationship to EXP-002
 

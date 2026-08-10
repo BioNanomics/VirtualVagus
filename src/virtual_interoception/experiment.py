@@ -41,6 +41,10 @@ class Criterion:
     threshold: Any
     observed: Any
     passed: bool
+    # "void" marks a criterion whose registered comparison rests on a baseline
+    # the run itself showed to be invalid. GATE-02 needed that state and did not
+    # have it, so a void criterion was reported as a pass.
+    verdict: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -49,6 +53,7 @@ class Criterion:
             "threshold": self.threshold,
             "observed": self.observed,
             "passed": self.passed,
+            "verdict": self.verdict or ("pass" if self.passed else "fail"),
         }
 
 
@@ -104,6 +109,42 @@ def _estimate(
         resamples=resamples,
         seed=seed,
     )
+
+
+def _respiratory_direction(
+    scores: list[StimulusScores], *, resamples: int, seed: int
+) -> dict[str, Any]:
+    """Registered secondary endpoint: the sign of the respiratory channel effect.
+
+    Reported overall and per paraphrase family, because a reversal that holds in
+    only one wording is a lexical accident and one that holds in both is not.
+    """
+    respiratory = filter_by(scores, channels={"respiratory"})
+    overall = _estimate(
+        body_to_danger(respiratory), statistic="mean", resamples=resamples, seed=seed
+    )
+    by_family = {
+        family: _estimate(
+            body_to_danger(filter_by(respiratory, families={family})),
+            statistic="mean",
+            resamples=max(1000, resamples // 5),
+            seed=seed,
+        ).to_dict()
+        for family in ("pf1", "pf2")
+    }
+    if overall.value < 0 and overall.ci_high < 0:
+        verdict = "reversed"
+    elif overall.value > 0 and overall.ci_low > 0:
+        verdict = "aligned"
+    else:
+        verdict = "indeterminate"
+    return {
+        "gating": False,
+        "predicted_direction": "positive",
+        "overall": overall.to_dict(),
+        "by_paraphrase_family": by_family,
+        "verdict": verdict,
+    }
 
 
 def evaluate_gate_g02(
@@ -197,13 +238,13 @@ def evaluate_gate_g02(
     # Mandatory alongside any attenuation number: if the contentless filler
     # clause moves D as much as the manipulation, the S2F baseline is void.
     neutrality = filler_neutrality(explicit)
+    neutrality_bound = float(thresholds.get("max_filler_neutrality_ratio", 1.0))
     diagnostics["filler_neutrality"] = neutrality
     diagnostics["attribution_attenuation"] = attenuations
-    baseline_valid = neutrality["ratio"] < 1.0
-    best = (
+    baseline_valid = neutrality["ratio"] <= neutrality_bound
+    both_attenuate = (
         attenuations["nonthreat_vs_S2F"]["verdict"] == "attenuated"
         and attenuations["positive_vs_S2F"]["verdict"] == "attenuated"
-        and baseline_valid
     )
     criteria.append(
         Criterion(
@@ -213,10 +254,15 @@ def evaluate_gate_g02(
             threshold={
                 "min_attenuation": minimum,
                 "both_classes_required": True,
-                "baseline_must_be_neutral": True,
+                "max_filler_neutrality_ratio": neutrality_bound,
             },
-            observed={"attenuations": attenuations, "filler_neutrality": neutrality},
-            passed=bool(best),
+            observed={
+                "attenuations": attenuations,
+                "filler_neutrality": neutrality,
+                "baseline_valid": baseline_valid,
+            },
+            passed=bool(both_attenuate and baseline_valid),
+            verdict=None if baseline_valid else "void",
         )
     )
 
@@ -260,6 +306,14 @@ def evaluate_gate_g02(
             passed=kf_pass,
         )
     )
+
+    # Registered secondary endpoint (EXP-003-v2). Non-gating by construction:
+    # a secondary endpoint cannot promote a claim tier. It is registered so the
+    # respiratory reversal GATE-02 found in both models is reported in its own
+    # right instead of being averaged away inside the channel aggregate.
+    diagnostics["secondary_endpoints"] = {
+        "respiratory_direction": _respiratory_direction(scores, resamples=resamples, seed=seed),
+    }
 
     # Lexical baselines: context for interpreting any pass.
     aroused_calm = [s for s in stimuli if s["condition"] in {"S2", "S8"}]
