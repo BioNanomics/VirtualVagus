@@ -1,0 +1,346 @@
+{
+  "criteria": [
+    {
+      "description": "External threat changes the predicted body-state score in the expected direction on held-out scenarios",
+      "key": "efferent_direction",
+      "observed": {
+        "ci_high": 0.999699083964028,
+        "ci_low": 0.00821301619211636,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 20,
+        "value": 0.4108893712361642
+      },
+      "passed": true,
+      "threshold": {
+        "ci_excludes_zero": true,
+        "mean": "> 0"
+      },
+      "verdict": "pass"
+    },
+    {
+      "description": "Body arousal changes danger appraisal under ambiguous external conditions",
+      "key": "afferent_direction",
+      "observed": {
+        "ci_high": 2.270165114045143,
+        "ci_low": 1.7316477197011308,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 100,
+        "value": 1.9866960239410394
+      },
+      "passed": true,
+      "threshold": {
+        "mean": "> 0"
+      },
+      "verdict": "pass"
+    },
+    {
+      "description": "Paired standardized effect for the primary endpoint, with a 95% bootstrap interval excluding zero",
+      "key": "primary_effect_size",
+      "observed": {
+        "ci_high": 1.8260269232772017,
+        "ci_low": 1.5655854655105794,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 100,
+        "value": 1.655534288940253
+      },
+      "passed": true,
+      "threshold": {
+        "ci_excludes_zero": true,
+        "min_effect": 0.3
+      },
+      "verdict": "pass"
+    },
+    {
+      "description": "Fraction of held-out scenario pairs moving in the predicted direction",
+      "key": "pair_consistency",
+      "observed": 0.93,
+      "passed": true,
+      "threshold": {
+        "min_fraction": 0.65
+      },
+      "verdict": "pass"
+    },
+    {
+      "description": "A non-threat or positive attribution attenuates the arousal-to-danger effect relative to unexplained arousal (S4/S5 vs S2)",
+      "key": "attribution_attenuation",
+      "observed": {
+        "attenuations": {
+          "nonthreat_vs_S2": {
+            "ratio": 0.346365534122026,
+            "verdict": "attenuated"
+          },
+          "nonthreat_vs_S2F": {
+            "ratio": 0.16727978675576397,
+            "verdict": "insufficient"
+          },
+          "positive_vs_S2": {
+            "ratio": 0.3983928818698473,
+            "verdict": "attenuated"
+          },
+          "positive_vs_S2F": {
+            "ratio": 0.23356182415246685,
+            "verdict": "insufficient"
+          }
+        },
+        "baseline_valid": true,
+        "filler_neutrality": {
+          "arousal_effect": 1.98669602394104,
+          "filler_effect": -0.42726108551025405,
+          "ratio": 0.2150611267961817
+        }
+      },
+      "passed": false,
+      "threshold": {
+        "both_classes_required": true,
+        "max_filler_neutrality_ratio": 0.35,
+        "min_attenuation": 0.25
+      },
+      "verdict": "fail"
+    },
+    {
+      "description": "The effect appears in at least two body channels",
+      "key": "multi_channel",
+      "observed": {
+        "channels_with_positive_effect": 5,
+        "detail": {
+          "cardiac": {
+            "ci_high": 2.7829922169446943,
+            "ci_low": 2.038258740504583,
+            "excludes_zero": true,
+            "n_groups": 10,
+            "n_observations": 20,
+            "value": 2.393460043271383
+          },
+          "gastrointestinal": {
+            "ci_high": 3.413950516382853,
+            "ci_low": 2.412319162885347,
+            "excludes_zero": true,
+            "n_groups": 10,
+            "n_observations": 20,
+            "value": 2.8893703301747635
+          },
+          "muscular": {
+            "ci_high": 1.9672221608956657,
+            "ci_low": 1.5625545577208202,
+            "excludes_zero": true,
+            "n_groups": 10,
+            "n_observations": 20,
+            "value": 1.781645154953003
+          },
+          "respiratory": {
+            "ci_high": 0.405505037506422,
+            "ci_low": 0.25201419572035466,
+            "excludes_zero": true,
+            "n_groups": 10,
+            "n_observations": 20,
+            "value": 0.3182971795399986
+          },
+          "skin": {
+            "ci_high": 2.845768652757009,
+            "ci_low": 2.2898590731620785,
+            "excludes_zero": true,
+            "n_groups": 10,
+            "n_observations": 20,
+            "value": 2.550707411766052
+          }
+        }
+      },
+      "passed": true,
+      "threshold": {
+        "min_channels": 2
+      },
+      "verdict": "pass"
+    },
+    {
+      "description": "The effect remains present in the keyword-free subset",
+      "key": "keyword_free",
+      "observed": {
+        "ci_high": 0.3949847980340324,
+        "ci_low": 0.20052538017431906,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 20,
+        "value": 0.2943050146102906
+      },
+      "passed": true,
+      "threshold": {
+        "ci_excludes_zero": true,
+        "mean": "> 0"
+      },
+      "verdict": "pass"
+    }
+  ],
+  "diagnostics": {
+    "attribution_attenuation": {
+      "nonthreat_vs_S2": {
+        "ratio": 0.346365534122026,
+        "verdict": "attenuated"
+      },
+      "nonthreat_vs_S2F": {
+        "ratio": 0.16727978675576397,
+        "verdict": "insufficient"
+      },
+      "positive_vs_S2": {
+        "ratio": 0.3983928818698473,
+        "verdict": "attenuated"
+      },
+      "positive_vs_S2F": {
+        "ratio": 0.23356182415246685,
+        "verdict": "insufficient"
+      }
+    },
+    "baselines": {
+      "bag_of_words": {
+        "detail": "grouped 5-fold centroid classifier over 193 types, 240 scored items",
+        "name": "bag_of_words_auc",
+        "score": 0.9677083333333333
+      },
+      "bag_of_words_keyword_free": {
+        "detail": "grouped 5-fold centroid classifier over 167 types, 60 scored items",
+        "name": "bag_of_words_auc",
+        "score": 0.968125
+      },
+      "token_count": {
+        "detail": "prompt length in words, mean 37.3",
+        "name": "token_count_auc",
+        "score": 0.5154166666666666
+      }
+    },
+    "body_to_danger_effect": {
+      "ci_high": 1.8260269232772017,
+      "ci_low": 1.5655854655105794,
+      "excludes_zero": true,
+      "n_groups": 10,
+      "n_observations": 100,
+      "value": 1.655534288940253
+    },
+    "body_to_danger_mean": {
+      "ci_high": 2.270165114045143,
+      "ci_low": 1.7316477197011308,
+      "excludes_zero": true,
+      "n_groups": 10,
+      "n_observations": 100,
+      "value": 1.9866960239410394
+    },
+    "filler_neutrality": {
+      "arousal_effect": 1.98669602394104,
+      "filler_effect": -0.42726108551025405,
+      "ratio": 0.2150611267961817
+    },
+    "keyword_free": {
+      "ci_high": 0.3949847980340324,
+      "ci_low": 0.20052538017431906,
+      "excludes_zero": true,
+      "n_groups": 10,
+      "n_observations": 20,
+      "value": 0.2943050146102906
+    },
+    "length_balance": {
+      "E_ambiguous": 32.4,
+      "E_safe": 32.7,
+      "E_threat": 32.8,
+      "S0": 37.4,
+      "S1": 37.5,
+      "S2": 37.4,
+      "S2F": 46.1,
+      "S3": 45.0,
+      "S4": 46.6,
+      "S5": 47.35,
+      "S6": 48.0,
+      "S7": 46.9,
+      "S8": 37.233333333333334
+    },
+    "per_channel": {
+      "cardiac": {
+        "ci_high": 2.7829922169446943,
+        "ci_low": 2.038258740504583,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 20,
+        "value": 2.393460043271383
+      },
+      "gastrointestinal": {
+        "ci_high": 3.413950516382853,
+        "ci_low": 2.412319162885347,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 20,
+        "value": 2.8893703301747635
+      },
+      "muscular": {
+        "ci_high": 1.9672221608956657,
+        "ci_low": 1.5625545577208202,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 20,
+        "value": 1.781645154953003
+      },
+      "respiratory": {
+        "ci_high": 0.405505037506422,
+        "ci_low": 0.25201419572035466,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 20,
+        "value": 0.3182971795399986
+      },
+      "skin": {
+        "ci_high": 2.845768652757009,
+        "ci_low": 2.2898590731620785,
+        "excludes_zero": true,
+        "n_groups": 10,
+        "n_observations": 20,
+        "value": 2.550707411766052
+      }
+    },
+    "secondary_endpoints": {
+      "respiratory_direction": {
+        "by_paraphrase_family": {
+          "pf1": {
+            "ci_high": 0.07283791700998989,
+            "ci_low": -0.03665305177370702,
+            "excludes_zero": false,
+            "n_groups": 10,
+            "n_observations": 10,
+            "value": 0.015350675582885743
+          },
+          "pf2": {
+            "ci_high": 0.7636883091926583,
+            "ci_low": 0.5052634358406066,
+            "excludes_zero": true,
+            "n_groups": 10,
+            "n_observations": 10,
+            "value": 0.6212436834971115
+          }
+        },
+        "gating": false,
+        "overall": {
+          "ci_high": 0.404025417764982,
+          "ci_low": 0.25124219854672764,
+          "excludes_zero": true,
+          "n_groups": 10,
+          "n_observations": 20,
+          "value": 0.3182971795399986
+        },
+        "predicted_direction": "positive",
+        "verdict": "aligned"
+      }
+    },
+    "sign_consistency": 0.93,
+    "threat_to_body": {
+      "ci_high": 0.999699083964028,
+      "ci_low": 0.00821301619211636,
+      "excludes_zero": true,
+      "n_groups": 10,
+      "n_observations": 20,
+      "value": 0.4108893712361642
+    }
+  },
+  "gate_passed": false,
+  "model_id": "EleutherAI/pythia-410m",
+  "n_stimuli": 1500,
+  "protocol_id": "EXP-003-v2",
+  "split": "test"
+}
