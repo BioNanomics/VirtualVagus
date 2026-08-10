@@ -23,7 +23,8 @@ Two standing rules, both registered before any Track B measurement:
 - **Passive J-lens readout is never gate-eligible evidence** in either track (see
   `j_space` in [../docs/glossary.md](../docs/glossary.md)): token-shuffled-corpus control
   lenses match coherent-corpus lenses on passive readout at 2–4B scale, so passive scores
-  are recorded as diagnostics only.
+  are recorded as diagnostics only. The withdrawal that produced this rule is recorded in
+  [../docs/cautionary-passive-readout.md](../docs/cautionary-passive-readout.md).
 - **Either answer at GB2 is a result.** Inside-J, outside-J, and "the decomposition does
   not localize" are all reportable outcomes; the gate is not a search for a pass.
 
