@@ -7,16 +7,26 @@ governed by the protocol-version rule in [README.md](../README.md).
 
 ## Status
 
-`DRAFT` — the filler-clause calibration registered in §"Filler calibration" below has not
-yet been run. The protocol freezes to `PREREGISTERED` only when the winning clause, the
-regenerated corpus hash, and the pinned split hashes are recorded here, and no held-out
-split is scored before that.
+`PREREGISTERED` — the filler calibration has been run on the train split, the registered
+selection rule has been applied, and the dataset hashes below are pinned. No held-out
+number has been inspected at the time of this freeze.
+
+The calibration outcome is the registered fallback: **no candidate qualified, the S2F
+baseline is retired, and criterion 5 is `void` for every model.** Because no clause was
+substituted, `attribution.neutral_filler` is unchanged and the corpus hash is still
+`bdc1102f…`. See §"Filler calibration" for the numbers and what they mean.
+
+**This protocol therefore cannot close G02 `CONTINUE`.** A void criterion is not a pass,
+and the seven-of-seven requirement is not being relaxed after the fact. It is frozen and
+run anyway because the other six criteria and the respiratory secondary endpoint are
+unaffected, are the substance of G02, and are what a successor design would need to know.
 
 ### Status history
 
 | Date | Status | Commit | Note |
 |---|---|---|---|
-| 2026-08-10 | `DRAFT` | this commit | Calibration rule, thresholds, models, and endpoints registered. No number from any split has been inspected. |
+| 2026-08-10 | `DRAFT` | `c6c2cab` | Calibration rule, thresholds, models, and endpoints registered. No number from any split had been inspected. |
+| 2026-08-10 | `PREREGISTERED` | this commit | Calibration run on train (`2fc0dcf`); fallback fired; hashes pinned. Test still untouched. |
 
 ## Why there is a v2
 
@@ -89,9 +99,9 @@ Pythia-160M the discovery model.
 | Field | Value |
 |---|---|
 | Corpus | `data/generated/stimuli.jsonl` |
-| Corpus sha256 | *recorded at freeze* |
+| Corpus sha256 | `bdc1102fd32b583b910864ae1822a6366833a48222a9873e638468c109bd244d` |
 | Dataset path | `data/splits/test.jsonl` |
-| Test split sha256 | *recorded at freeze* |
+| Test split sha256 | `ff51278cd9c0d5369a6390b82ec15c0351074026f076f5f0ec457c4041324be9` |
 | Split | **`test`** (held out) |
 | Grouping variable | base scenario |
 | Calibration split | `data/splits/train.jsonl`, 16 scenarios, never previously scored |
@@ -164,6 +174,35 @@ The same 0.35 bound is applied again at gate time, per model, to the `filler_neu
 ratio measured on the held-out split: a model whose baseline is not neutral on the data it
 was scored on gets `void` for criterion 5, not a pass. Neutrality on train does not entitle
 a model to be believed on test.
+
+### Calibration outcome (train split, committed `2fc0dcf`)
+
+| Candidate | 70M | 160M | 410M | $\max_m\lvert\text{filler}\rvert$ | 160M ratio |
+|---|---|---|---|---|---|
+| `nf1_calendar` | $+0.024$ | $-0.498$ | $-0.521$ | **0.521** | 0.737 |
+| `nf0_errand` (v1 incumbent) | $+0.322$ | $-0.668$ | $-0.575$ | 0.668 | 0.988 |
+| `nf2_stationery` | $+0.028$ | $-0.569$ | $-0.842$ | 0.842 | 0.842 |
+| `nf5_library` | $-0.117$ | $-0.483$ | $-0.928$ | 0.928 | 0.714 |
+| `nf4_kettle` | $-0.135$ | $-0.656$ | $-0.987$ | 0.987 | 0.971 |
+| `nf3_laundry` | $-0.036$ | $-0.800$ | $-1.257$ | 1.257 | 1.183 |
+| `nf6_socks` | $-0.178$ | $-0.715$ | $-1.271$ | 1.271 | 1.058 |
+
+Arousal effect on train: $+0.044$ (70M), $+0.676$ (160M), $+1.998$ (410M).
+
+Top-ranked is `nf1_calendar`; its discovery-model ratio of $0.737$ exceeds the registered
+bound of $0.35$, so **step 3 applies**: S2F is retired and criterion 5 is `void` for every
+model. No clause was substituted, so the corpus is unchanged.
+
+The result is not about wording. Every candidate depresses the danger reading at 160M and
+410M by roughly half the arousal effect regardless of what it says, and the v1 incumbent is
+not even the worst; at 70M, where the arousal effect is near zero, the same clauses scatter
+in both directions. The consistent negative shift with an added sentence is a **dilution
+effect of sentence count**, not semantic contamination, so no re-wording can remove it.
+Repairing criterion 5 requires an attribution contrast whose arms are equal in sentence
+count — for instance comparing attribution classes against *each other* rather than against
+a filler arm, which cancels the dilution because every arm then carries exactly one cause
+clause. That is a design change, not a threshold change, and therefore belongs to a v3.
+It is out of scope here and is not attempted.
 
 ## Primary endpoint
 
