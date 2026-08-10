@@ -13,10 +13,10 @@
 
 ## 1. Research question
 
-Does the interoceptive mediator lie inside or outside the verbalization-poised (J)
-subspace, and is its influence on appraisal J-mediated? Run on the Gemma family, where
-fitted Jacobian-lens artifacts and validated emotion-vector recipes provide external
-anchors.
+Does the `mobilization`/`body_state` mediator ([glossary](../docs/glossary.md)) lie inside
+or outside the verbalization-poised (J) subspace, and is its influence on appraisal
+J-mediated? Run on the Gemma family, where fitted Jacobian-lens artifacts and validated
+emotion-vector recipes provide external anchors.
 
 Two standing rules, both registered before any Track B measurement:
 
@@ -27,6 +27,56 @@ Two standing rules, both registered before any Track B measurement:
   [../docs/cautionary-passive-readout.md](../docs/cautionary-passive-readout.md).
 - **Either answer at GB2 is a result.** Inside-J, outside-J, and "the decomposition does
   not localize" are all reportable outcomes; the gate is not a search for a pass.
+
+## 1.1 Background — how we got here, and what this track proposes
+
+**How we got here.** Track A established the behavioral phenomenon this track builds on:
+body-state evidence shifts danger appraisal on held-out stimuli, the effect grows
+monotonically from Pythia-70M to 410M on five independent measures, and it survives the
+keyword-free control at the two larger scales
+([../trackA/decisions/GATE-02-v2.md](../trackA/decisions/GATE-02-v2.md)). Gate G02
+nevertheless closed `PIVOT`, because the attribution criterion's additive-filler baseline
+proved confounded by construction — adding any sentence dilutes the danger reading
+regardless of content — which redirected Track A toward an equal-sentence-count redesign
+and met this milestone's opening condition. In parallel, the J-space question was
+chartered ([issue #1](https://github.com/BioNanomics/VirtualVagus/issues/1)) and a method
+review was commissioned
+([../docs/j-space-global-workspace.md](../docs/j-space-global-workspace.md)). That review
+fixed the evidence floor before any measurement: the strongest available methodology is a
+stack — readout, then geometric decomposition, then causal intervention, then path
+localization — and passive J-lens readout alone is disqualified as evidence, because
+token-shuffled control lenses matched coherent-corpus lenses on every passive evaluation
+at 2–4B scale ([../docs/cautionary-passive-readout.md](../docs/cautionary-passive-readout.md)).
+
+**What we propose.** Take the causal chain Track A established behaviorally — evidence of
+a mobilized body changes what the model treats as dangerous — and ask *where* the
+mediating representation lives relative to the model's verbalization-poised subspace.
+Milestone B1 first re-establishes the behavioral phenomenon on the Gemma family and
+validates our lens machinery against published artifacts; only then does Milestone B2
+extract the mediator direction, sparse-decompose it into J and non-J components, and test
+each component causally under norm-matched, shuffled-lens, and rotated-J controls, with
+J-clamping to distinguish genuine bypass from write-back into J-space. An inside-J
+finding, an outside-J finding, and a failure to localize are all reportable outcomes.
+
+```mermaid
+flowchart TD
+    TrackA["Track A: body-state evidence shifts danger appraisal, scaling 70M to 410M"] --> Pivot["Gate G02 closes PIVOT: additive-filler attribution baseline confounded by construction"]
+    Charter["Issue #1 charters the J-space question"] --> Review["Method review: readout, decomposition, causal intervention, path localization"]
+    Withdrawal["Shuffled-corpus lens matches coherent lens on passive readout at 2-4B"] --> Floor["Standing rule: passive J-lens readout is never gate evidence"]
+    Review --> Floor
+    Pivot --> OpenB1["Milestone B1 opens, 2026-08-10"]
+    Floor --> OpenB1
+    OpenB1 --> GB1{"GB1: phenomenon and trustworthy machinery on Gemma?"}
+    GB1 -->|CONTINUE| B2["Milestone B2: J-space decomposition of the mediator"]
+    B2 --> GB2{"GB2: inside or outside J? Either answer is a result"}
+
+    classDef history fill:#e8eef7,stroke:#4a6fa5,color:#1b2a41
+    classDef rule fill:#f7ece8,stroke:#a5654a,color:#41291b
+    classDef gate fill:#eef7e8,stroke:#5a8a4a,color:#1b411f
+    class TrackA,Charter,Review,Withdrawal,Pivot history
+    class Floor,OpenB1 rule
+    class GB1,B2,GB2 gate
+```
 
 ## 2. Model ladder
 
