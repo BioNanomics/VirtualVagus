@@ -225,6 +225,29 @@ recurrent wire inside a single forward pass. See [architecture-note.md](architec
 
 ---
 
+### J-space (`j_space`) — Verbalization-poised subspace
+
+The set of sparse nonnegative combinations of Jacobian-lens dictionary directions at a
+layer — a union of low-dimensional cones, not a linear subspace. In this repository
+`j_space` means only: the region of activation space poised, on average across contexts,
+to influence future verbalization, as defined operationally by a fitted lens and a
+registered sparsity $k$.
+
+Requirements for use:
+
+- A J-space claim is causal or it is not made. Passive J-lens readout is never
+  gate-eligible evidence: token-shuffled-corpus control lenses match it at 2–4B scale.
+- Any off-J ("bypass") claim requires survival under downstream J-clamping.
+- Every fitted lens is a content-addressed artifact with a manifest, and every J-space
+  experiment fits or reuses shuffled-corpus and rotated-dictionary control lenses.
+
+"Global workspace" is **not** accepted vocabulary in this repository. It is the external
+literature's hypothesis about broadcast geometry, not a validated construct here. See
+[claim-boundaries.md](claim-boundaries.md) and
+[j-space-global-workspace.md](j-space-global-workspace.md).
+
+---
+
 ## 3. Evidence terms
 
 ### Efferent / afferent
