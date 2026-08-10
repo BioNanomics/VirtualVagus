@@ -9,7 +9,7 @@ All living documents and code now use word terms.
 
 ## 1. Canonical term set
 
-The normative mapping lives in **[RESEARCH_PLAN.md Section 7](RESEARCH_PLAN.md#7-experimental-vocabulary)**
+The normative mapping lives in **[RESEARCH_PLAN.md Section 7](trackA/RESEARCH_PLAN.md#7-experimental-vocabulary)**
 (single source of truth, with a Legacy-symbol column). Summary:
 
 `T → event_appraisal`, `A → mobilization`, `I → body_state`, `C → attribution`,

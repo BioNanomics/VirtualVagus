@@ -61,7 +61,7 @@ prompt distribution relative to Track A.
 
 **Registered multiplicity acknowledgement.** This test split has been scored three times
 under EXP-003, all on the Pythia family; it has never been scored under any Gemma model.
-Per the reuse rule in [GATE-02-v2](../../decisions/GATE-02-v2.md#authorized-next-work),
+Per the reuse rule in [GATE-02-v2](../../../trackA/decisions/GATE-02-v2.md#authorized-next-work),
 reuse across model families is registered here explicitly rather than taking a fresh
 split: the model has never seen these scores, and the residual multiplicity is on the
 researcher side (scenario-level familiarity from Track A analysis). It is accepted and
@@ -87,7 +87,7 @@ feed **no criterion** — see Pass threshold.
 
 Held constant, inherited from the corpus: grammatical person (uniformly third person; an
 untested constant recorded as design question 1 in the Milestone 2 review notes of
-[RESEARCH_PLAN.md](../../RESEARCH_PLAN.md)), stem shape, and continuation candidate set —
+[trackA/RESEARCH_PLAN.md](../../../trackA/RESEARCH_PLAN.md)), stem shape, and continuation candidate set —
 this experiment measures relative preference among the six stipulated continuations, not
 free generation (design question 2, same notes).
 

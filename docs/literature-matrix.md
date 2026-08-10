@@ -2,7 +2,7 @@
 
 **Status:** living document. First pass compiled 2026-08-02.
 **Purpose:** establish the novelty boundary required by Milestone 0 and Gate G00 of
-[RESEARCH_PLAN.md](../RESEARCH_PLAN.md). The question this file must answer is narrow:
+[RESEARCH_PLAN.md](../trackA/RESEARCH_PLAN.md). The question this file must answer is narrow:
 
 > Has any published study demonstrated the full
 > **event → body-state → interoceptive update → revised appraisal** loop in a text-only
@@ -33,7 +33,7 @@ psychology-venue search; no citation-graph expansion from the anchor papers; Eng
 No query targeted **affective salience** as its own band, so the salience literature invoked by
 the Gate G03 `PIVOT` clause is not represented below; L09 covers dimensional valence/arousal,
 which is adjacent but not the same construct.
-These are recorded as open risks in [decisions/GATE-00.md](../decisions/GATE-00.md) and are
+These are recorded as open risks in [decisions/GATE-00.md](../trackA/decisions/GATE-00.md) and are
 the first thing to extend if a reviewer challenges the novelty claim.
 
 ---
@@ -183,5 +183,5 @@ What is **not** established anywhere located:
 
 This file is versioned with the project. Adding an entry that occupies one of the five
 unoccupied cells in Section 6 **requires** re-opening Gate G00 and recording a new decision in
-[decisions/GATE-00.md](../decisions/GATE-00.md). Novelty is a gate condition, not a one-time
+[decisions/GATE-00.md](../trackA/decisions/GATE-00.md). Novelty is a gate condition, not a one-time
 assertion.

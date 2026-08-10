@@ -23,13 +23,17 @@ calibrate_app = typer.Typer(help="Train-split design calibrations. Never gate ev
 app.add_typer(calibrate_app, name="calibrate")
 
 REPO = Path(__file__).resolve().parents[2]
+TRACK_A = REPO / "trackA"
+TRACK_B = REPO / "trackB"
+TRACKS = (TRACK_A, TRACK_B)
 TEMPLATES = REPO / "data" / "templates"
 SCHEMA = REPO / "data" / "schema" / "stimulus.schema.json"
 BANNED = TEMPLATES / "banned_words.yaml"
 GENERATED = REPO / "data" / "generated"
 SPLITS_DIR = REPO / "data" / "splits"
-MODEL_CONFIGS = REPO / "configs" / "models"
-CALIBRATION_DIR = REPO / "results" / "calibration"
+# Root configs/ holds shared machinery only (CI fixture, parity tolerances);
+# science configs live under each track root.
+SHARED_MODEL_CONFIGS = REPO / "configs" / "models"
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -51,7 +55,7 @@ def _experiment_dir(exp: str) -> Path:
     matches both, and silently taking the first would run one protocol while
     reporting the other's identity.
     """
-    matches = sorted((REPO / "experiments").glob(f"{exp}-*"))
+    matches = sorted(m for track in TRACKS for m in (track / "experiments").glob(f"{exp}-*"))
     if not matches:
         typer.echo(f"no experiment directory for {exp}", err=True)
         raise typer.Exit(code=1)
@@ -60,6 +64,11 @@ def _experiment_dir(exp: str) -> Path:
         typer.echo(f"{exp} is ambiguous; be more specific. Candidates: {names}", err=True)
         raise typer.Exit(code=1)
     return matches[0]
+
+
+def _track_root(experiment_dir: Path) -> Path:
+    """The track root is the parent of the experiments/ folder."""
+    return experiment_dir.parent.parent
 
 
 @app.command()
@@ -158,7 +167,7 @@ def smoke(
     from .models.adapter import load_hf_model
     from .scoring.sequence import score_continuation
 
-    config_path = REPO / "configs" / "models" / f"{model}.yaml"
+    config_path = SHARED_MODEL_CONFIGS / f"{model}.yaml"
     raw = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     model_config = ModelConfig.model_validate(raw)
 
@@ -202,7 +211,7 @@ def smoke(
             "logprob_sum": scored.logprob_sum,
         },
     )
-    out_dir = REPO / "results" / "manifests" / "EXP-001"
+    out_dir = TRACK_A / "results" / "manifests" / "EXP-001"
     manifest._path = out_dir / "run.json"
     with manifest:
         pass
@@ -243,17 +252,20 @@ def run_experiment(
     from .models.adapter import load_hf_model
 
     directory = _experiment_dir(exp)
+    track = _track_root(directory)
 
     config, config_hash = load_experiment_config(directory / "experiment.yaml")
     try:
-        model_config, model_raw, model_key = config.resolve_model(model, MODEL_CONFIGS)
+        model_config, model_raw, model_key = config.resolve_model(
+            model, track / "configs" / "models"
+        )
     except ValueError as error:
         typer.echo(str(error), err=True)
         raise typer.Exit(code=1) from error
     if model_raw is not None:
         # Two models under one protocol must not collide on a run id.
         config_hash = sha256_obj({"experiment": config_hash, "model": model_raw})
-    thresholds = load_thresholds(REPO / config.gate_thresholds)
+    thresholds = load_thresholds(track / config.gate_thresholds)
 
     dataset = SPLITS_DIR / f"{split}.jsonl"
     stimuli = _read_jsonl(dataset)
@@ -308,8 +320,8 @@ def run_experiment(
     # another, and a development run must never overwrite the held-out result a
     # gate decision cites.
     relative = Path(config.protocol_id, *([model_key] if config.models else []), split)
-    out_dir = REPO / "results" / "summaries" / relative
-    manifest._path = REPO / "results" / "manifests" / relative / "run.json"
+    out_dir = track / "results" / "summaries" / relative
+    manifest._path = track / "results" / "manifests" / relative / "run.json"
 
     with manifest:
         scores = score_split(
@@ -378,9 +390,12 @@ def calibrate_filler(
         raise typer.Exit(code=1)
 
     directory = _experiment_dir(exp)
+    track = _track_root(directory)
     config, _ = load_experiment_config(directory / "experiment.yaml")
 
-    raw = yaml.safe_load((MODEL_CONFIGS / f"{model}.yaml").read_text(encoding="utf-8"))
+    raw = yaml.safe_load(
+        (track / "configs" / "models" / f"{model}.yaml").read_text(encoding="utf-8")
+    )
     model_config = ModelConfig.model_validate(raw)
 
     dataset = SPLITS_DIR / f"{split}.jsonl"
@@ -421,7 +436,7 @@ def calibrate_filler(
         extra={"split": split, "n_arms": len(stimuli), "candidates": candidates},
     )
     relative = Path(f"{config.protocol_id}-filler-calibration", model)
-    manifest._path = REPO / "results" / "manifests" / relative / "run.json"
+    manifest._path = track / "results" / "manifests" / relative / "run.json"
 
     with manifest:
         scored = score_prompts(
@@ -435,7 +450,7 @@ def calibrate_filler(
         )
         summary["model_id"] = model_config.model_id
         summary["split"] = split
-        out = write_json(CALIBRATION_DIR / relative / "filler.json", summary)
+        out = write_json(track / "results" / "calibration" / relative / "filler.json", summary)
         manifest.add_output(out)
 
     typer.echo("")
@@ -460,10 +475,11 @@ def calibrate_select(
     from .experiment import load_thresholds
 
     directory = _experiment_dir(exp)
+    track = _track_root(directory)
     config, _ = load_experiment_config(directory / "experiment.yaml")
-    thresholds = load_thresholds(REPO / config.gate_thresholds)
+    thresholds = load_thresholds(track / config.gate_thresholds)
 
-    root = CALIBRATION_DIR / f"{config.protocol_id}-filler-calibration"
+    root = track / "results" / "calibration" / f"{config.protocol_id}-filler-calibration"
     per_model = {}
     for name in config.models:
         path = root / name / "filler.json"
@@ -491,7 +507,7 @@ def calibrate_select(
 @app.command("report")
 def report(
     gate: Annotated[str, typer.Option(help="Gate id, e.g. G02")] = "G02",
-    out: Annotated[Path, typer.Option()] = REPO / "results" / "reports" / "G02.md",
+    out: Annotated[Path | None, typer.Option()] = None,
 ) -> None:
     """Rebuild a gate report from committed summaries and manifests only.
 
@@ -500,7 +516,12 @@ def report(
     """
     from .manifests import is_complete, load_manifest
 
-    summaries_root = REPO / "results" / "summaries"
+    # GB-prefixed gates belong to Track B; everything else is Track A.
+    track = TRACK_B if gate.upper().startswith("GB") else TRACK_A
+    if out is None:
+        out = track / "results" / "reports" / f"{gate}.md"
+
+    summaries_root = track / "results" / "summaries"
     summaries = sorted(summaries_root.rglob("summary.json"))
     if not summaries:
         typer.echo("no committed summaries found", err=True)
@@ -516,7 +537,7 @@ def report(
         # The manifest tree mirrors the summary tree, so a multi-model protocol
         # resolves without the report needing to know the path shape.
         manifest_path = (
-            REPO / "results" / "manifests" / path.parent.relative_to(summaries_root) / "run.json"
+            track / "results" / "manifests" / path.parent.relative_to(summaries_root) / "run.json"
         )
         manifest = load_manifest(manifest_path) if manifest_path.exists() else {}
         usable = is_complete(manifest) and not manifest.get("git_dirty", True)

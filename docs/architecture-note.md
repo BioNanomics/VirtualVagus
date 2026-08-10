@@ -1,7 +1,7 @@
 # Architecture note: why the loop must be temporal, not anatomical
 
 **Status:** normative for this repository.
-**Purpose:** Section 1.1 of [RESEARCH_PLAN.md](../RESEARCH_PLAN.md) asserts that the proposed
+**Purpose:** Section 1.1 of [RESEARCH_PLAN.md](../trackA/RESEARCH_PLAN.md) asserts that the proposed
 virtual interoceptive loop cannot be a literal recurrent wire. This note gives the
 architectural reason, states the constraints that follow, and converts them into
 falsifiable predictions that the experiments must respect.

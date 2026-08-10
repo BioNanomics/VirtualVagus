@@ -4,7 +4,7 @@
 message, gate decision, abstract, README edit, talk, and press response.
 
 The claim ladder itself is defined once, in Section 3 of
-[RESEARCH_PLAN.md](../RESEARCH_PLAN.md#3-claim-ladder). This file does **not** restate it. It
+[RESEARCH_PLAN.md](../trackA/RESEARCH_PLAN.md#3-claim-ladder). This file does **not** restate it. It
 defines the boundary the ladder sits inside, and the policy that makes the ladder binding.
 
 ---

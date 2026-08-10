@@ -65,7 +65,7 @@ Rules attached to this lifecycle:
    records which version replaced it and why. The history is the audit trail.
 2. Preregistered thresholds are committed before held-out inspection. A version whose
    thresholds were set after seeing its own held-out results is void
-   (see [claim-boundaries.md](../docs/claim-boundaries.md#44-preregistration-coupling)).
+   (see [claim-boundaries.md](../../docs/claim-boundaries.md#44-preregistration-coupling)).
 3. `REPEAT_ONCE` (a decision state defined in Section 4.2 of the plan, exercising the repeat
    allowance granted by Section 4.1) authorizes exactly one corrected re-run, and
    that re-run is always a **new version**. The repeat allowance is consumed per experiment,

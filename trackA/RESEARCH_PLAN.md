@@ -2,7 +2,7 @@
 
 ## Git-First Exploratory Research Plan
 
-**Project:** The Spoon Project ([README.md](README.md) holds the narrative charter; this file holds the protocol)  
+**Project:** The Spoon Project ([../README.md](../README.md) holds the narrative charter; this file holds the protocol)  
 **Repository:** `VirtualVagus`  
 **Python package:** `virtual_interoception`  
 **Status:** Draft research charter v0.2  
@@ -38,9 +38,9 @@ The strongest version of the hypothesis is not merely that bodily words influenc
 Amended 2026-08-10 ([issue #1](https://github.com/BioNanomics/VirtualVagus/issues/1)): the project runs two coordinated tracks.
 
 - **Track A — interoception ladder.** The original program, on the Pythia family (Section 5). Milestones 0–11 and gates G00–G11 are unchanged.
-- **Track B — J-space connection.** Tests whether the interoceptive mediator lies inside or outside the verbalization-poised (J) subspace, on the Gemma family, where fitted Jacobian-lens artifacts and validated emotion-vector recipes provide external anchors. Milestones B1–B2, gates GB1–GB2. Method review and evidence floor: [docs/j-space-global-workspace.md](docs/j-space-global-workspace.md).
+- **Track B — J-space connection.** Tests whether the interoceptive mediator lies inside or outside the verbalization-poised (J) subspace, on the Gemma family. Chartered separately in [../trackB/RESEARCH_PLAN.md](../trackB/RESEARCH_PLAN.md) (milestones B1–B2, gates GB1–GB2), which inherits this file's governance sections. Method review and evidence floor: [../docs/j-space-global-workspace.md](../docs/j-space-global-workspace.md).
 
-Track B opens only after gate G02 closes, so the authorized `EXP-003-v2` repeat stays first. Passive J-lens readout is never gate-eligible evidence in either track (see `j_space` in [docs/glossary.md](docs/glossary.md)).
+Track B opened on 2026-08-10, when gate G02 closed (`PIVOT`). Each track owns its configs, experiments, decisions, and results under its folder; `src/`, `tests/`, `data/`, and `docs/` are shared at the repository root (Section 6). Passive J-lens readout is never gate-eligible evidence in either track (see `j_space` in [../docs/glossary.md](../docs/glossary.md)).
 
 ---
 
@@ -216,17 +216,9 @@ Pythia is preferred because the suite was designed for interpretability and expo
 
 ### Track B — J-space connection (Gemma)
 
-| Role | Model | Purpose |
-|---|---|---|
-| Track B behavioral + extraction | Gemma 2 2B | Smallest model with a validated emotion-vector recipe (EmotionScope); behavioral battery partially Mac-runnable |
-| Track B lens anchor | Gemma-4-12B | Published fitted J-lenses and preregistered reliability campaign (`solarkyle/jspace`); validates our lens machinery; cluster-only |
-
-No J-space study exists below ~2B parameters, and passive J-lens readouts are already
-indistinguishable from shuffled-corpus controls at 2–4B
-([docs/j-space-global-workspace.md](docs/j-space-global-workspace.md)). Track B therefore
-does not run on the Pythia ladder; a Pythia lens fit may be registered only as a
-negative-control curiosity, never as gate evidence. Track B revisions are pinned in
-`configs/models/` when Milestone B1 opens.
+The Track B ladder is defined in [../trackB/RESEARCH_PLAN.md](../trackB/RESEARCH_PLAN.md).
+Track B does not run on the Pythia ladder; a Pythia lens fit may be registered only as a
+negative-control curiosity, never as gate evidence.
 
 ### 5.1 Memory discipline
 
@@ -249,68 +241,39 @@ negative-control curiosity, never as gate evidence. Track B revisions are pinned
 
 ## 6. Proposed repository
 
+Restructured 2026-08-10: each track owns its configs, experiments, decisions, and
+results; code, tests, corpus, and docs are shared at the root so there is one
+implementation of every operation and one dataset hash feeding both tracks.
+
 ```text
 VirtualVagus/
 ├── README.md
-├── RESEARCH_PLAN.md
 ├── pyproject.toml
 ├── uv.lock
 ├── Makefile
 ├── .gitignore
 ├── .pre-commit-config.yaml
 ├── .github/
-│   └── workflows/
-│       ├── ci.yml
-│       └── reproducibility.yml
-├── configs/
-│   ├── models/
-│   ├── datasets/
-│   ├── experiments/
-│   └── gates/
-├── data/
-│   ├── schema/
-│   ├── templates/
-│   ├── generated/
-│   ├── reviewed/
-│   └── splits/
-├── docs/
-│   ├── glossary.md
-│   ├── claim-boundaries.md
-│   ├── literature-matrix.md
-│   └── architecture-note.md
-├── experiments/
-│   ├── EXP-001-behavioral-factorial/
-│   │   ├── PROTOCOL.md
-│   │   ├── experiment.yaml
-│   │   └── README.md
-│   └── ...
-├── decisions/
-│   ├── GATE-00.md
-│   └── ...
+│   └── workflows/              # thin wrappers over the same scripts run locally
+├── configs/                    # shared machinery only: CI fixture model, parity tolerances
+├── data/                       # shared corpus: schema, templates, generated, splits
+├── docs/                       # shared normative docs and method reviews
+├── scripts/
 ├── src/
-│   └── virtual_interoception/
-│       ├── cli.py
-│       ├── config.py
-│       ├── manifests.py
-│       ├── models/
-│       ├── stimuli/
-│       ├── scoring/
-│       ├── activations/
-│       ├── probes/
-│       ├── interventions/
-│       ├── circuits/
-│       ├── statistics/
-│       └── reports/
+│   └── virtual_interoception/  # one shared package; track-specific modules, never copies
 ├── tests/
-│   ├── unit/
-│   ├── integration/
-│   ├── regression/
-│   └── fixtures/
-├── results/
-│   ├── manifests/
-│   ├── summaries/
-│   ├── figures/
-│   └── reports/
+├── trackA/                     # interoception ladder (Pythia)
+│   ├── RESEARCH_PLAN.md        # this file
+│   ├── configs/                # models/ and gates/ for Track A science
+│   ├── experiments/            # protocols, plus the shared template and version rule
+│   ├── decisions/              # GATE-00 …
+│   └── results/                # manifests, summaries, reports, calibration, figures
+├── trackB/                     # J-space connection (Gemma)
+│   ├── RESEARCH_PLAN.md        # Track B charter
+│   ├── configs/
+│   ├── experiments/
+│   ├── decisions/
+│   └── results/
 └── artifacts/                  # ignored or DVC-managed
 ```
 
@@ -338,7 +301,7 @@ Use neutral computational terms until stronger analogies are justified. The **Te
 is the formal vocabulary: backticked in markdown prose (`mobilization`), bare in code,
 configs, CSV columns, and probe names. The single-letter symbols are legacy notation that
 survives only inside frozen artifacts (executed protocols, gate decisions, results); usage
-rules live in [REFACTOR_PLAN.md](REFACTOR_PLAN.md).
+rules live in [../REFACTOR_PLAN.md](../REFACTOR_PLAN.md).
 
 | Term | Neutral name | Legacy symbol | Biological analogy only after validation |
 |---|---|---|---|
@@ -426,7 +389,7 @@ Prove that the Mac can run deterministic, testable activation and intervention e
 - [x] Add selective activation capture by layer, token, and hook name.
 - [x] Add a tiny-model CI fixture.
 - [x] Add regression fixtures containing expected token IDs, tensor shapes, and output hashes.
-- [x] Index every patch by `(layer, position)` and assert in a regression fixture that a patch whose source position is after its target position fails as a coding error rather than returning a null result ([architecture-note.md §4.2](docs/architecture-note.md#42-the-position-ordering-constraint)).
+- [x] Index every patch by `(layer, position)` and assert in a regression fixture that a patch whose source position is after its target position fails as a coding error rather than returning a null result ([architecture-note.md §4.2](../docs/architecture-note.md#42-the-position-ordering-constraint)).
 
 ### Gate G01 — Can the research be reproduced from Git?
 
@@ -614,7 +577,7 @@ Determine whether `event_appraisal`, `mobilization`, `body_state`, `attribution`
 - [ ] Measure probe selectivity, calibration, and layerwise stability.
 - [ ] Compare subspaces using canonical correlation or principal-angle analysis.
 - [ ] Record candidate layers and token positions without yet calling them a circuit.
-- [ ] Record $L_{\text{write}}(\text{body state})$ and $L_{\text{read}}(\text{action appraisal})$ for the candidate sites and evaluate the layer-ordering constraint ([architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint)).
+- [ ] Record $L_{\text{write}}(\text{body state})$ and $L_{\text{read}}(\text{action appraisal})$ for the candidate sites and evaluate the layer-ordering constraint ([architecture-note.md §4.1](../docs/architecture-note.md#41-the-layer-ordering-constraint)).
 
 ### Gate G03 — Are body state and appraisal represented separately enough to intervene on?
 
@@ -631,7 +594,7 @@ Determine whether `event_appraisal`, `mobilization`, `body_state`, `attribution`
 
 **PIVOT when:** only a general affective-salience variable is recoverable. Narrow the claim to salience and redesign downstream tests.
 
-**PIVOT also when:** the candidate sites violate $L_{\text{write}}(\text{body state}) \le L_{\text{read}}(\text{action appraisal})$. The within-pass semantic-temporal loop is then architecturally unavailable in this model regardless of effect size; restrict the remaining milestones to the autoregressive loop and record the restriction. This is the falsification route described in [architecture-note.md §4.1](docs/architecture-note.md#41-the-layer-ordering-constraint).
+**PIVOT also when:** the candidate sites violate $L_{\text{write}}(\text{body state}) \le L_{\text{read}}(\text{action appraisal})$. The within-pass semantic-temporal loop is then architecturally unavailable in this model regardless of effect size; restrict the remaining milestones to the autoregressive loop and record the restriction. This is the falsification route described in [architecture-note.md §4.1](../docs/architecture-note.md#41-the-layer-ordering-constraint).
 
 **STOP the structured-body-model claim when:** all successful probes collapse under cross-template or keyword-free evaluation.
 
@@ -845,7 +808,7 @@ Determine whether the phenomenon is stable, scale-dependent, seed-specific, or d
 - [ ] Track when separable `mobilization`/`body_state` and `action_appraisal` representations appear.
 - [ ] Track when causal mediation appears.
 - [ ] Compare layer locations using relative depth, not only absolute layer number.
-- [ ] Test one unrelated small model family only after the Pythia replication is complete. Track B (Milestones B1–B2) designates Gemma as that family; behavioral results from GB1 satisfy this item.
+- [ ] Test one unrelated small model family only after the Pythia replication is complete. Track B ([../trackB/RESEARCH_PLAN.md](../trackB/RESEARCH_PLAN.md), milestones B1–B2) designates Gemma as that family; behavioral results from GB1 satisfy this item.
 - [ ] Run checkpoint × size × seed sweeps as Slurm array jobs on Gilbreth (Section 5.2), one manifest per run.
 - [ ] Separate failure to replicate from failure due to different tokenization or weak task competence.
 
@@ -898,82 +861,12 @@ Determine whether sparse autoencoders expose interpretable features correspondin
 
 ---
 
-## Milestone B1 — Track B behavioral prerequisite and lens-machinery validation
+## Track B milestones — chartered separately
 
-### Objective
-
-Establish the behavioral phenomenon on the Track B family and validate the Jacobian-lens machinery against published artifacts before any J-space claim about interoception. Begins only after gate G02 closes.
-
-**Amendment (2026-08-10).** Gate G02 closed `PIVOT` on 2026-08-10
-([decisions/GATE-02-v2.md](decisions/GATE-02-v2.md), tag `gate/G02-pivot`), meeting this
-milestone's opening condition, and the principal opens Milestone B1 as of that date.
-GATE-02-v2 lists Track B under "still not authorized"; that list records what the gate's
-own evidence licenses, and this amendment is the separate opening act the plan requires —
-the two records are consistent. Scope of the opening, no wider:
-
-- the B1 checklist only; Milestone B2 still requires GB1 `CONTINUE`;
-- passive J-lens readout remains non-evidentiary everywhere (Section 1);
-- G02-equivalent behavioral thresholds for Gemma 2 2B are registered in `configs/gates/`
-  **before** the held-out split is scored;
-- criterion 5 (attribution attenuation) does **not** carry over as written: GATE-02-v2
-  confound 8 establishes the additive-filler design is confounded by construction,
-  independent of model family. GB1's behavioral criteria exclude it; attribution on the
-  Gemma family waits for the equal-sentence-count redesign authorized by the pivot.
-
-Opening protocol: [experiments/EXP-B01-gemma-behavioral/PROTOCOL.md](experiments/EXP-B01-gemma-behavioral/PROTOCOL.md) (`DRAFT`).
-
-### Checklist
-
-- [ ] Pin Gemma 2 2B and Gemma-4-12B model and tokenizer revisions in `configs/models/`.
-- [ ] Re-validate the stimulus corpus under the Gemma tokenizer: continuation tokenization normalization, banned-word coverage, and token-length balance.
-- [ ] Register G02-equivalent thresholds for Gemma 2 2B in `configs/gates/` before scoring the held-out split.
-- [ ] Run the behavioral battery on Gemma 2 2B (CUDA parity-gated or cluster CPU reference per Section 4.1).
-- [ ] Reproduce one published `solarkyle/jspace` Gemma-4-12B result with our lens-application code against their fitted lens, within a registered tolerance.
-- [ ] Fit a pilot J-lens (10–25 prompts × 128 tokens) and a token-shuffled-corpus control lens on Gemma 2 2B; record both as content-addressed artifacts with manifests.
-- [ ] Record where the shuffled control matches the pilot lens; passive readout scores are recorded as diagnostics only.
-
-### Gate GB1 — Does Track B have a behavioral phenomenon and trustworthy machinery?
-
-**CONTINUE only when all are true:**
-
-- [ ] Gemma 2 2B passes the registered G02-equivalent criteria on the held-out split, including the keyword-free subset.
-- [ ] The published-artifact reproduction matches within the registered tolerance.
-- [ ] The pilot lens is distinguishable from the shuffled-corpus control on at least one registered causal (not passive) diagnostic.
-
-**PIVOT when:** Gemma 2 2B fails behaviorally but a registered Gemma-4-12B check passes; continue Track B at 12B only.
-
-**STOP Track B when:** both Gemma models fail the behavioral prerequisite, or the machinery cannot reproduce published artifacts after one authorized repeat. Track A is unaffected.
-
----
-
-## Milestone B2 — J-space decomposition of the interoceptive mediator
-
-### Objective
-
-Test whether the `mobilization`/`body_state` mediator lies inside or outside the verbalization-poised (J) subspace, and whether its influence on appraisal is J-mediated, using the automatic-versus-flexible design. Begins after GB1; does not depend on Track A gates because Track B extracts its own directions on the Gemma family.
-
-### Checklist
-
-- [ ] Extract candidate `mobilization`/`body_state` directions on Gemma 2 2B with an EmotionScope-style recipe (conditioned mean difference, neutral-PC removal), with embedding-only and bag-of-words baselines.
-- [ ] Fit a confirmation-scale lens (500–1000 prompts × 128 tokens) plus shuffled-corpus, disjoint-corpus, and rotated-dictionary control lenses on Gilbreth.
-- [ ] Sparse-decompose the candidate direction into J and non-J components using both the sparse-cone (gradient pursuit, registered $k \le 25$) and strict local-orthogonal decompositions.
-- [ ] Run the norm-controlled intervention matrix: full direction, J component, non-J remainder, sign reversal, norm-matched random, shuffled-lens, and rotated-J controls; report equal-coefficient and equal-norm scalings separately.
-- [ ] Run the automatic-versus-flexible battery: identical body-state evidence under (a) natural continuation, (b) explicit report of the feeling, (c) an arbitrary context-specified rule applied to the feeling.
-- [ ] Track J-space entry of injected non-J components across layers and repeat interventions under downstream J-clamping.
-- [ ] Escalate the strongest registered result to Gemma-4-12B using the published lens.
-
-### Gate GB2 — Is the interoceptive mediator inside or outside the J subspace?
-
-Either answer is a result. **CONTINUE only when all are true:**
-
-- [ ] J and non-J intervention effects are distinguishable from norm-matched random, shuffled-lens, and rotated-J controls.
-- [ ] Any off-J (bypass) claim survives downstream J-clamping; any J-mediation claim shows clamp sensitivity.
-- [ ] The automatic-versus-flexible contrast was registered before held-out scoring, and at least one predicted dissociation is observed or cleanly falsified.
-- [ ] No conclusion rests on passive J-lens readout.
-
-**PIVOT when:** decomposition components are individually inert but the full direction is causal. Report a nonlinear or distributed interaction, not a J-space localization.
-
-**STOP the J-space connection when:** interventions cannot be distinguished from matched geometric controls at either model scale.
+Milestones B1–B2 and gates GB1–GB2, including the Milestone B1 opening amendment of
+2026-08-10, moved to [../trackB/RESEARCH_PLAN.md](../trackB/RESEARCH_PLAN.md) in the
+two-track restructure of the same date. Track B inherits this file's governance sections
+(3, 4, 7, 9, 10) unchanged.
 
 ---
 
@@ -1091,11 +984,8 @@ These controls are mandatory before a loop claim.
 | EXP-015 | SAE factorization | Pythia-160M | G10 |
 | EXP-016 | Clean-room release reproduction | Primary model | G11 |
 | EXP-017 | Conditional scale extension (only if the 410M trend is promising) | Pythia-1B / Pythia-1.4B | G09 |
-| EXP-B01 | Gemma tokenizer validation and behavioral battery | Gemma 2 2B | GB1 |
-| EXP-B02 | Published-lens machinery reproduction | Gemma-4-12B | GB1 |
-| EXP-B03 | Pilot lens fit with shuffled-corpus control | Gemma 2 2B | GB1 |
-| EXP-B04 | Mediator J-decomposition and intervention matrix | Gemma 2 2B | GB2 |
-| EXP-B05 | Automatic-versus-flexible interoception battery | Gemma 2 2B → Gemma-4-12B | GB2 |
+
+Track B experiments (EXP-B01–B05) are sequenced in [../trackB/RESEARCH_PLAN.md](../trackB/RESEARCH_PLAN.md).
 
 ---
 
@@ -1207,7 +1097,7 @@ Effects disappear under body-channel, causal-attribution, or keyword-free contro
 
 ### Outcome E — Small-model boundary
 
-The effect is absent in 70M–410M Pythia models despite adequate task competence. This establishes a scale/model boundary; Track B (Milestones B1–B2) is the chartered larger-model continuation.
+The effect is absent in 70M–410M Pythia models despite adequate task competence. This establishes a scale/model boundary; Track B ([../trackB/RESEARCH_PLAN.md](../trackB/RESEARCH_PLAN.md)) is the chartered larger-model continuation.
 
 ---
 
@@ -1247,7 +1137,7 @@ The effect is absent in 70M–410M Pythia models despite adequate task competenc
     https://github.com/amaljithkuttamath/jlens-replication
 
 12. Full J-space method review, evidence floor, and repository survey:  
-    [docs/j-space-global-workspace.md](docs/j-space-global-workspace.md)
+    [../docs/j-space-global-workspace.md](../docs/j-space-global-workspace.md)
 
 ---
 

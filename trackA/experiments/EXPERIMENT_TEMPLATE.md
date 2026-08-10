@@ -62,7 +62,7 @@ Version bumps are governed by the protocol-version rule in [README.md](README.md
 
 > `(layer, position)` pairs, hook names, and the selection rule that chose them. Source
 > position must be at or before target position — see
-> [architecture-note.md](../docs/architecture-note.md#42-the-position-ordering-constraint).
+> [architecture-note.md](../../docs/architecture-note.md#42-the-position-ordering-constraint).
 
 ## Controls
 
@@ -116,4 +116,4 @@ make experiment EXP=EXP-XXX MODEL=...
 ## Claim tier this experiment can support
 
 > The maximum tier a *pass* would permit, per
-> [claim-boundaries.md](../docs/claim-boundaries.md). Usually lower than it feels.
+> [claim-boundaries.md](../../docs/claim-boundaries.md). Usually lower than it feels.

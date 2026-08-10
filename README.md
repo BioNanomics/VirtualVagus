@@ -13,7 +13,7 @@ https://chatgpt.com/share/6a6fc73a-c7d8-83ea-b513-6c181705f428
 **Hypothesis, not discovery.**
 
 The protocol, gate criteria, falsification controls, and stop conditions live in
-[RESEARCH_PLAN.md](RESEARCH_PLAN.md). This file is the narrative charter; the plan is
+[RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md). This file is the narrative charter; the plan is
 authoritative for anything procedural.
 
 This repository begins with a slightly ridiculous question that may not be ridiculous at all:
@@ -291,7 +291,7 @@ We will start small enough to fit comfortably on a MacBook Pro with 16 GB of RAM
 unit-test-sized fixture model for the plumbing, **Pythia-160M as the primary discovery
 model**, and a larger sibling only if the effect survives. Models are run sequentially, never
 simultaneously. The full ladder, memory discipline, and pinned revisions are in
-[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 5.
+[RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md) Section 5.
 
 The point is not to run the smartest model available.
 
@@ -307,7 +307,7 @@ manifest; notebooks are not accepted as research artifacts.
 
 We want matched examples that separate external events, bodily arousal, interpretation, and
 action. These are illustrations only — the factorial design, body channels, banned-word
-controls, and grouped splits are specified in [RESEARCH_PLAN.md](RESEARCH_PLAN.md)
+controls, and grouped splits are specified in [RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md)
 Section 8, Milestone 2.
 
 | What it isolates | Example |
@@ -329,7 +329,7 @@ The model should not be allowed to solve the task by matching “racing heart”
 
 We are looking for separable internal representations of seven variables — `event_appraisal`,
 `mobilization`, `body_state`, `attribution`, `valence`, `action_appraisal`, and `persistence` —
-defined once in [RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 7. A simple
+defined once in [RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md) Section 7. A simple
 version of the proposed flow is:
 
 ```mermaid
@@ -385,7 +385,7 @@ documented defect; a second failure forces a pivot or a stop.
 The permitted claim is always the strongest tier supported by *passed* gates, never the
 strongest tier imagined at the beginning.
 
-Gate criteria, thresholds, and stop conditions: [RESEARCH_PLAN.md](RESEARCH_PLAN.md)
+Gate criteria, thresholds, and stop conditions: [RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md)
 Sections 3 and 8.
 
 ---
@@ -478,7 +478,7 @@ A dead virtual vagus is still a result.
 
 The controls that must be run before any loop claim — lexical, causal-attribution,
 representation, and intervention — are enumerated in
-[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 9.
+[RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md) Section 9.
 
 ---
 
@@ -495,7 +495,7 @@ representation, and intervention — are enumerated in
 
 The procedural rules that make these enforceable — clean worktrees, pinned revisions, content
 hashes, preregistered endpoints, no notebooks — are the reproducibility contract in
-[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Section 4.
+[RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md) Section 4.
 
 ---
 
@@ -522,7 +522,7 @@ activation tensors are content-addressed outside it. There is no `notebooks/` di
 every result comes from a versioned command.
 
 The directory layout and storage policy are defined once, in
-[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Sections 4.4 and 6.
+[RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md) Sections 4.4 and 6.
 
 ---
 
@@ -533,7 +533,7 @@ mechanism. Getting there needs the reproducible command-line platform, an advers
 set that separates arousal from interpretation, and a held-out replication.
 
 The experiment-by-experiment sequence and implementation backlog are in
-[RESEARCH_PLAN.md](RESEARCH_PLAN.md) Sections 11 and 14.
+[RESEARCH_PLAN.md](trackA/RESEARCH_PLAN.md) Sections 11 and 14.
 
 ---
 

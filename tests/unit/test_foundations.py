@@ -119,7 +119,7 @@ def test_a_protocol_pins_either_one_model_or_a_registered_list() -> None:
 
 def test_multi_model_protocol_resolves_only_registered_models() -> None:
     config = ExperimentConfig.model_validate(_MULTI_MODEL)
-    models = Path(__file__).resolve().parents[2] / "configs" / "models"
+    models = Path(__file__).resolve().parents[2] / "trackA" / "configs" / "models"
 
     resolved, raw, key = config.resolve_model("pythia-410m", models)
     assert key == "pythia-410m"

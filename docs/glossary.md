@@ -2,7 +2,7 @@
 
 **Status:** normative for this repository.
 **Scope:** defines the latent variables, structural terms, and evidence terms used by
-[RESEARCH_PLAN.md](../RESEARCH_PLAN.md). Where a term appears in a protocol, a config, a
+[RESEARCH_PLAN.md](../trackA/RESEARCH_PLAN.md). Where a term appears in a protocol, a config, a
 probe name, or a gate decision, it means what this file says it means.
 
 Every term below is a **computational** definition. None of them assert that the model has a
@@ -21,7 +21,7 @@ claim that the model carries it.
 
 Frozen artifacts (executed protocols, gate decisions, results) predate the word vocabulary
 and use the legacy single-letter symbols; the mapping is the Legacy-symbol column in
-[RESEARCH_PLAN.md Section 7](../RESEARCH_PLAN.md#7-experimental-vocabulary).
+[RESEARCH_PLAN.md Section 7](../trackA/RESEARCH_PLAN.md#7-experimental-vocabulary).
 
 ### `event_appraisal` — External event appraisal
 

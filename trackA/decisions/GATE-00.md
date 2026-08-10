@@ -29,15 +29,15 @@ Decision-state semantics: Section 4.2 of the same file.
 
 ### C1 — Claim narrowness
 
-The target claim is stated in Section 6 of [../docs/literature-matrix.md](../docs/literature-matrix.md):
+The target claim is stated in Section 6 of [../../docs/literature-matrix.md](../../docs/literature-matrix.md):
 **body state as an independently manipulable factor, and its bidirectional mediation** —
 not emotion representation. The broad claim is explicitly conceded to prior work (L01–L04).
 
 Narrowing is enforced structurally, not rhetorically:
 
 - The variables T, A, I, C, V, G are separately defined with separate falsification conditions
-  in [../docs/glossary.md](../docs/glossary.md).
-- [../docs/claim-boundaries.md](../docs/claim-boundaries.md) fixes a per-tier permitted verb,
+  in [../../docs/glossary.md](../../docs/glossary.md).
+- [../../docs/claim-boundaries.md](../../docs/claim-boundaries.md) fixes a per-tier permitted verb,
   so a Tier 2 result cannot be written up in Tier 3 language.
 - The primary endpoint is a *paired difference* under matched conditions
   ($\Delta_{body\rightarrow danger}$), not a classification score.
@@ -73,21 +73,21 @@ not merely an absence of evidence:
 
 | Route | Where | What it falsifies |
 |---|---|---|
-| Layer-ordering constraint $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ | [../docs/architecture-note.md](../docs/architecture-note.md#41-the-layer-ordering-constraint) | The within-pass loop, on architectural grounds, independent of effect size |
+| Layer-ordering constraint $L_{\text{write}}(A/I) \le L_{\text{read}}(G)$ | [../../docs/architecture-note.md](../../docs/architecture-note.md#41-the-layer-ordering-constraint) | The within-pass loop, on architectural grounds, independent of effect size |
 | Keyword-free subset | Milestone 2, Gate G02 | Reduces the phenomenon to lexical association (Outcome D) |
 | Cross-body-channel and cross-cause probe transfer | Milestone 3, Gate G03 | Body-state representation as a channel-specific word detector |
 | Attribution manipulation (S4/S5 vs S2) | Milestone 2, Gate G02 | H1's C variable; a pure word-association model predicts no attenuation |
-| Selectivity control matched in rank and norm | [../docs/glossary.md](../docs/glossary.md#selectivity-control), all causal milestones | Intervention effects attributable to perturbation magnitude rather than content |
+| Selectivity control matched in rank and norm | [../../docs/glossary.md](../../docs/glossary.md#selectivity-control), all causal milestones | Intervention effects attributable to perturbation magnitude rather than content |
 | Latent injection without body words (EXP-008) | Milestone 5 | The distinction between a carried state and attention over a visible token |
 
 Outcome D in Section 15 of the plan is a stated, publishable falsification of the biological
-reading, and [claim-boundaries.md](../docs/claim-boundaries.md#5-negative-and-partial-results)
+reading, and [claim-boundaries.md](../../docs/claim-boundaries.md#5-negative-and-partial-results)
 fixes the report structure so it does not branch on the result.
 
 ### C4 — Null-result commitment
 
 Not assertable from documents. The written commitment exists
-([claim-boundaries.md §5](../docs/claim-boundaries.md#5-negative-and-partial-results)), but
+([claim-boundaries.md §5](../../docs/claim-boundaries.md#5-negative-and-partial-results)), but
 the criterion is about the people, not the file. It requires a name and a date below.
 
 ---

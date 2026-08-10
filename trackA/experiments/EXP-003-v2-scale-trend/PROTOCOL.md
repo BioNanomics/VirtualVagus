@@ -141,7 +141,7 @@ sentence count. That only works if the clause is genuinely contentless, which GA
 showed the v1 clause was not.
 
 Seven candidate clauses are registered in
-[data/templates/slots.yaml](../../data/templates/slots.yaml) under
+[data/templates/slots.yaml](../../../data/templates/slots.yaml) under
 `neutral_filler_candidates`, including the v1 incumbent (`nf0_errand`) as the calibration's
 own control. Each matches the S4/S5 causes in shape (past perfect, protagonist subject) and
 length (9–11 words) and names a completed domestic action with no bearing on the event.
